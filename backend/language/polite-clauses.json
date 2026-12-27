@@ -1,0 +1,33 @@
+{
+  "topics": [
+    ["最近の出来事", "những chuyện xảy ra gần đây"],
+    ["最近あった出来事", "những chuyện xảy ra gần đây"],
+    ["昨日の出来事", "những chuyện xảy ra hôm qua"],
+    ["今日の出来事", "những chuyện xảy ra hôm nay"],
+    ["先週の出来事", "những chuyện xảy ra tuần trước"],
+    ["今週の出来事", "những chuyện xảy ra tuần này"],
+    ["先日の出来事", "chuyện xảy ra hôm nọ"],
+    ["日本での経験", "trải nghiệm của tôi ở Nhật Bản"],
+    ["今回の件", "việc lần này"],
+    ["私の考え", "ý kiến của tôi"],
+    ["今後の予定", "kế hoạch sắp tới"],
+    ["新しい計画", "kế hoạch mới"]
+  ],
+  "verbs": [
+    ["話させて", ["を", "について"], ["kể về", "nói về"]],
+    ["お話しさせて", ["を", "について"], ["kể về", "nói về"]],
+    ["説明させて", ["を", "について"], ["giải thích về"]],
+    ["ご説明させて", ["を", "について"], ["giải thích về"]],
+    ["紹介させて", ["を"], ["giới thiệu về"]],
+    ["報告させて", ["を", "について"], ["báo cáo về"]]
+  ],
+  "clauses": [
+    ["自己紹介させて", "tự giới thiệu"],
+    ["一つ質問させて", "hỏi một câu"],
+    ["資料を共有させて", "chia sẻ tài liệu"],
+    ["資料を確認させて", "kiểm tra tài liệu"],
+    ["もう一度説明させて", "giải thích lại một lần nữa"],
+    ["教室を使わせて", "sử dụng phòng học"],
+    ["明日は休ませて", "nghỉ ngày mai"]
+  ]
+}

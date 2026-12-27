@@ -1,0 +1,230 @@
+.dictionary-main {
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.dictionary-page h1 {
+  font-size: 26px;
+  margin: 0 0 12px;
+}
+.dictionary-page .search-panel {
+  padding: 0 16px 12px;
+  margin: 0 0 14px;
+}
+.dictionary-page .search-tabs {
+  height: 44px;
+  gap: clamp(10px, 3vw, 24px);
+}
+.dictionary-page .search-tabs button span {
+  padding: 0 3px;
+}
+.dictionary-page .search-tabs .draw-button {
+  margin-left: auto;
+  height: 32px;
+  min-height: 32px;
+  padding: 4px 8px;
+  white-space: nowrap;
+  color: var(--green);
+}
+.dictionary-page .search-field {
+  margin: 10px 0 0;
+  padding-block: 4px;
+}
+.dictionary-search-box {
+  position: relative;
+}
+.dictionary-search-box input {
+  min-width: 0;
+}
+.dictionary-clear-query {
+  color: var(--green);
+  font-size: 12px;
+}
+.dictionary-suggestions {
+  position: absolute;
+  z-index: 3;
+  inset: calc(100% + 5px) 0 auto;
+  max-height: min(310px, 50dvh);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 8px 20px #193b281c;
+}
+.dictionary-suggestion {
+  display: grid;
+  gap: 2px;
+  min-height: 44px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+.dictionary-suggestion + .dictionary-suggestion {
+  border-top: 1px solid var(--line);
+}
+.dictionary-suggestion:hover,
+.dictionary-suggestion[aria-selected="true"] {
+  background: #eaf3ed;
+}
+.suggestion-term {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 9px;
+  color: #245141;
+  font-size: 15px;
+}
+.suggestion-term span,
+.suggestion-meaning {
+  color: #54685b;
+  font-size: 13px;
+}
+.suggestion-meaning {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.dictionary-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(250px, 31%);
+  align-items: start;
+  gap: 14px;
+}
+.dictionary-results,
+.dictionary-history {
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+  padding: 12px 14px;
+}
+.dictionary-history {
+  position: sticky;
+  top: 12px;
+}
+.dictionary-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  min-height: 36px;
+}
+.dictionary-section-head h2 {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 0;
+  font-size: 16px;
+}
+.dictionary-section-head select,
+.history-clear {
+  font: inherit;
+  font-size: 12px;
+  color: var(--green);
+  padding: 6px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: white;
+}
+.history-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  max-height: clamp(145px, calc(100dvh - 290px), 330px);
+  overflow-y: auto;
+}
+.history-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 4px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  color: inherit;
+}
+.history-item:hover,
+.history-clear:hover {
+  background: #f0f5ef;
+}
+.history-text {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.history-text small,
+.history-empty {
+  color: #53685b;
+  font-size: 13px;
+}
+.history-empty {
+  margin: 6px 0 8px;
+}
+.dictionary-page .word-list {
+  gap: 6px;
+}
+.dictionary-page .word-open {
+  padding: 9px 12px;
+}
+.dictionary-page .japanese {
+  font-size: 22px;
+}
+.dictionary-mobile-tabs {
+  display: none;
+}
+.dictionary-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-top: 12px;
+}
+@media (max-width: 900px) {
+  .dictionary-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .dictionary-history {
+    position: static;
+  }
+  .dictionary-mobile-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+  .dictionary-mobile-tabs button {
+    flex: 1;
+    min-height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: white;
+  }
+  .dictionary-mobile-tabs button[aria-pressed="true"] {
+    background: #e8f1e8;
+    color: #174d3d;
+    font-weight: 700;
+  }
+  .dictionary-page[data-mobile-panel="results"] .dictionary-history,
+  .dictionary-page[data-mobile-panel="history"] .dictionary-results {
+    display: none;
+  }
+}
+
+.history-list li {
+  display: flex;
+  align-items: center;
+}
+.history-item {
+  flex: 1;
+  min-width: 0;
+}
+.history-remove {
+  padding: 12px;
+  font-size: 12px;
+  background: transparent;
+  border: 0;
+  color: var(--muted);
+  cursor: pointer;
+}

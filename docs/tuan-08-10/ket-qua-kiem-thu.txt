@@ -1,0 +1,17 @@
+Kotoba — kết quả tuần 8–10, ngày 23/11/2026
+
+Backend: dotnet test backend/Kotoba.sln — 22 passed, 0 failed, 0 skipped.
+Backend Release build — 0 warning, 0 error.
+Frontend: npm run format:check — passed.
+Frontend: npm run build — passed.
+Edge desktop 1440px và mobile 390px: tạo bộ/thẻ, reload, lật, chấm phím 4, lưu lịch nhắc, từ chối quyền, thêm từ JMdict — passed.
+Service worker: đăng ký và nhận push tổng hợp qua Chrome DevTools Protocol — passed.
+
+Kiểm thử PostgreSQL dùng database riêng được tạo/xóa tự động; validator Google chỉ thay trong test.
+Database thật đã migrate schema study sau khi sao lưu 124.682.361 bytes.
+Nguồn từ vựng vẫn JMdict. Không gọi dịch Anh → Việt, không nhập từ giả vào database thật.
+
+CHƯA nghiệm thu: FCM/Web Push thực khi đóng tab trên thiết bị thật; dùng thử với 3 người.
+Các hoạt động này có biểu mẫu/hướng dẫn, không gán kết quả hoàn thành khi chưa diễn ra.
+
+Ảnh/JSON/video của lần kiểm thử được lưu ở thư mục evidence cạnh tài liệu.

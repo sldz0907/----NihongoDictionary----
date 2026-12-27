@@ -1,0 +1,177 @@
+export const USE_SERVER_LANGUAGE =
+  import.meta.env.VITE_KOTOBA_SERVER_LANGUAGE === "1";
+
+export class AiUnavailableError extends Error {
+  constructor(message = "Dịch vụ AI tạm thời không khả dụng.") {
+    super(message);
+    this.name = "AiUnavailableError";
+  }
+}
+
+async function readJsonOrThrow(response) {
+  let data = null;
+  try {
+    data = await response.json();
+  } catch {
+    data = null;
+  }
+  if (!response.ok) {
+    if ([502, 503, 504].includes(response.status)) {
+      throw new AiUnavailableError(
+        data?.error?.message || "Dịch vụ AI đang tạm nghỉ.",
+      );
+    }
+    const err = new Error(
+      data?.error?.message || `Yêu cầu thất bại (${response.status}).`,
+    );
+    err.status = response.status;
+    throw err;
+  }
+  return data;
+}
+
+export async function translateRemote({ text, direction, signal }) {
+  const apiDirection = direction === "vi" ? "vi-ja" : "ja-vi";
+  let response;
+  try {
+    response = await fetch("/api/v1/language/translate", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, direction: apiDirection }),
+      signal,
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new AiUnavailableError();
+  }
+  const data = await readJsonOrThrow(response);
+  if (Array.isArray(data?.parts) && data.parts.length > 0) {
+    return data.parts.map((part) => ({
+      source: part.source ?? text,
+      text: part.text ?? "",
+      method: part.method ?? data.method ?? "nllb-200-ct2",
+      confidence: part.confidence ?? data.confidence ?? null,
+      issue: null,
+      parts: [],
+    }));
+  }
+  return [
+    {
+      source: data?.source ?? text,
+      text: data?.text ?? "",
+      method: data?.method ?? "nllb-200-ct2",
+      confidence: data?.confidence ?? null,
+      issue: data?.issue ?? null,
+      parts: [],
+    },
+  ];
+}
+
+export async function canvasToOcrBlob(file, turns = 0, cropRatio = 0) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const srcW = bitmap.width;
+    const srcH = bitmap.height;
+    const crop = Math.min(Math.max(cropRatio, 0), 0.35);
+    const sx = Math.round(srcW * crop);
+    const sy = Math.round(srcH * crop);
+    const sw = Math.max(1, srcW - sx * 2);
+    const sh = Math.max(1, srcH - sy * 2);
+
+    const rot = ((turns % 4) + 4) % 4;
+    const outW = rot % 2 === 1 ? sh : sw;
+    const outH = rot % 2 === 1 ? sw : sh;
+    const maxEdge = 2000;
+    const scale =
+      Math.max(outW, outH) > maxEdge ? maxEdge / Math.max(outW, outH) : 1;
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.max(1, Math.round(outW * scale));
+    canvas.height = Math.max(1, Math.round(outH * scale));
+    const ctx = canvas.getContext("2d");
+    ctx.translate(canvas.width / 2, canvas.height / 2);
+    ctx.rotate((rot * Math.PI) / 2);
+    const drawW = rot % 2 === 1 ? canvas.height : canvas.width;
+    const drawH = rot % 2 === 1 ? canvas.width : canvas.height;
+    ctx.drawImage(bitmap, sx, sy, sw, sh, -drawW / 2, -drawH / 2, drawW, drawH);
+
+    return await new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve(blob);
+          else reject(new Error("Không thể chuẩn bị ảnh để nhận dạng."));
+        },
+        "image/jpeg",
+        0.92,
+      );
+    });
+  } finally {
+    bitmap.close?.();
+  }
+}
+
+export async function ocrRemote({ file, turns = 0, crop = 0, signal }) {
+  const blob =
+    turns === 0 && crop === 0 && file.size <= 10 * 1024 * 1024
+      ? file
+      : await canvasToOcrBlob(file, turns, crop);
+  const form = new FormData();
+  form.append("image", blob, file.name || "scan.jpg");
+  let response;
+  try {
+    response = await fetch("/api/v1/language/ocr", {
+      method: "POST",
+      body: form,
+      signal,
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new AiUnavailableError();
+  }
+  const data = await readJsonOrThrow(response);
+  return {
+    text: data?.text ?? "",
+    lines: data?.lines ?? [],
+    confidence: data?.confidence ?? 0,
+    lowConfidenceCount: data?.lowConfidenceCount ?? 0,
+    ignoredNonJapaneseCount: data?.ignoredNonJapaneseCount ?? 0,
+    warnings: data?.warnings ?? [],
+    review:
+      (data?.lowConfidenceCount ?? 0) > 0 || (data?.confidence ?? 1) < 0.78,
+    limited: false,
+    latinRuns: 0,
+    engine: data?.engine ?? "rapidocr-ja",
+  };
+}
+
+export async function analyzeRemote({ text, signal }) {
+  let response;
+  try {
+    response = await fetch("/api/v1/language/analyze", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal,
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new AiUnavailableError();
+  }
+  return await readJsonOrThrow(response);
+}
+
+export async function fetchGrammar({ q = "", level = "", signal } = {}) {
+  const params = new URLSearchParams();
+  if (q.trim()) params.set("q", q.trim());
+  if (level.trim()) params.set("level", level.trim());
+  const qs = params.toString();
+  let response;
+  try {
+    response = await fetch(`/api/v1/grammar${qs ? `?${qs}` : ""}`, { signal });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new AiUnavailableError();
+  }
+  const data = await readJsonOrThrow(response);
+  if (!Array.isArray(data?.items)) throw new AiUnavailableError();
+  return data.items;
+}

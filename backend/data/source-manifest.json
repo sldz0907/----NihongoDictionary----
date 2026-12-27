@@ -1,0 +1,27 @@
+{
+  "policy": "JMdict for vocabulary and examples, KANJIDIC2 for character information, and KanjiVG for recognition templates. Vietnamese glosses are derived from JMdict. The OPUS-MT pilot stores unreviewed glosses as drafts and publishes reviewed glosses separately.",
+  "jmdict": {
+    "release": "3.6.2+20261116213322",
+    "formatVersion": "3.6.2",
+    "dictDate": "2026-11-16",
+    "commonOnly": false,
+    "filename": "jmdict-examples-eng-3.6.2.json",
+    "download": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261116213322/jmdict-examples-eng-3.6.2%2B20261116213322.json.zip",
+    "jsonSha256": "205e1dd8e40207a223b0a5c8d2cbdf757993072948029294f9eddf7e14efc59f",
+    "zipSha256": "477e868ef421caae5d796f2bffd626ad73fa3f7032a404b7d9d7944b0e8235c5",
+    "license": "https://www.edrdg.org/edrdg/licence.html",
+    "examples": "Examples included by JMdict carry Tatoeba source IDs. See https://www.edrdg.org/wiki/index.php/Tanaka_Corpus and https://tatoeba.org/en/terms_of_use."
+  },
+  "kanjidic2": {
+    "filename": "kanjidic2-en-3.6.2.json",
+    "dictDate": "2026-11-09",
+    "jsonSha256": "27058f4598b44f28d9d36eaaaf8b65b63a489ead78e91bc0fbb1cd0c892a9b50",
+    "license": "https://www.edrdg.org/edrdg/licence.html"
+  },
+  "kanjivg": {
+    "release": "r20250816",
+    "characters": 2136,
+    "license": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "attributionFile": "public/kanji-strokes.LICENSE.md"
+  }
+}

@@ -1,45 +1,33 @@
-# Kotoba Frontend — mở bằng Visual Studio Code
+# Kotoba — từ điển tiếng Nhật
 
-Thư mục này chứa toàn bộ mã frontend React + CSS, chạy độc lập với thư mục tài liệu và chưa cần backend C#.
+Kotoba dùng React, ASP.NET Core và PostgreSQL. Có tra từ vựng, Hán tự, vẽ Kanji, tra ngữ pháp, dịch câu Nhật ↔ Việt, phân tích ảnh và bộ thẻ với lịch ôn SM-2.
 
-## Mở và chạy
+Mở thư mục Kotoba trong VS Code, chạy:
 
-1. Trong VS Code chọn File → Open Folder → chọn thư mục Kotoba-Frontend. Hoặc mở file Kotoba.code-workspace.
-2. Mở Terminal → New Terminal. Terminal phải nằm trong thư mục có package.json.
-3. Chạy lần lượt:
-
-```sh
-npm ci
-npm run dev
+```powershell
+npm run dev:all
 ```
 
-Mở http://127.0.0.1:5174 theo URL terminal in ra. Cổng 5174 giúp không trùng bản frontend trước đang dùng 5173. Khi sửa file và lưu, Vite tự cập nhật trình duyệt.
+Mở http://localhost:5174. Máy mới cần `npm ci`, .NET/PostgreSQL và cấu hình theo [hướng dẫn backend](backend/README.md).
 
-Cần cài Node.js kèm npm trước khi chạy. Bản gốc đã được kiểm tra với Node.js 22.18.0. npm ci cần mạng ở lần cài đầu. Dừng server bằng Ctrl+C.
+Docker đóng gói frontend, API và các mô hình tự huấn luyện trong một dịch vụ HTTPS. [Cấu hình triển khai và khởi tạo dữ liệu](docs/trien-khai.md).
 
-## Các file cần biết
+## Cấu trúc dự án
 
-- src/main.jsx: khởi chạy ứng dụng.
-- src/App.jsx: điều phối các trang và dữ liệu mẫu.
-- src/pages/: trang tra từ, chi tiết, bộ thẻ, ôn, ảnh, tài khoản, nhắc học.
-- src/components/: form, hộp thoại, bảng vẽ, xem trước thẻ.
-- src/services/: mock API, localStorage và điều hướng URL.
-- src/data.js: từ điển mẫu và dữ liệu ban đầu.
-- src/styles.css: màu, chữ, bố cục và responsive.
-- index.html: HTML khởi đầu.
-- package.json và package-lock.json: thư viện, phiên bản và lệnh chạy.
-- vite.config.js: cấu hình Vite, cổng 5174.
+- `src/app` chứa khung giao diện và điều hướng. `src/features` chứa các tính năng React, gồm `src/features/language` cho phân tích ảnh, dịch câu và ngữ pháp. `src/shared` và `src/styles` chứa phần dùng chung.
+- `backend/src` chứa API, nghiệp vụ, kết nối PostgreSQL và công cụ nhập dữ liệu. `backend/tests` chứa kiểm thử .NET và server dùng khi kiểm thử trình duyệt.
+- `backend/data` chứa công cụ tạo bộ dữ liệu, bản dịch đã rà, truy vấn kiểm kê và kiểm thử dữ liệu. Corpus đầy đủ và cơ sở dữ liệu nằm riêng ngoài mã nguồn.
+- `scripts` chứa lệnh khởi động, tạo mẫu nét và các bài kiểm tra giao diện/nhận dạng. `public` chứa dữ liệu mẫu nét và giấy phép KanjiVG.
+- `docs` chứa báo cáo, kế hoạch dùng thử và bằng chứng theo mốc. Xem [mục lục tài liệu](docs/README.md).
 
-## Lệnh khác
+Mục từ, nghĩa và ví dụ chỉ dùng JMdict đầy đủ có ví dụ. KANJIDIC2 dùng cho thông tin chữ, KanjiVG dùng cho nhận dạng nét vẽ. Đã bỏ dữ liệu Yomitan, tài khoản mẫu và các màn học/ảnh bằng dữ liệu giả khỏi bản chạy.
 
-```sh
-npm run build
-npm run preview
-npm run format:check
-```
+Kotoba đã dịch thử nghĩa Anh của 3.000 mục từ JMdict bằng OPUS-MT chạy cục bộ. Các nghĩa đã rà soát có thể tra bằng tiếng Việt. Những nghĩa còn lại tiếp tục hiển thị bản tiếng Anh gốc. Xem [hồ sơ lô dịch thử](docs/viet-hoa-pilot.md).
 
-## Phạm vi bản thử
+Bộ thẻ hỗ trợ hai mặt, chuyển bộ và CSV. Ôn tập lưu lịch của từng thẻ, tổng lượt theo ngày và chống gửi đánh giá trùng.
 
-Có tra 6 từ mẫu, bảng vẽ với gợi ý cố định, bộ thẻ và ôn cơ bản, tài khoản mẫu, lưu cài nhắc, chỉnh ảnh và luồng phân tích mẫu. Google, OCR/NLP, nhận dạng nét và gửi nhắc chưa kết nối thật. Dữ liệu lưu trên trình duyệt; ở cổng 5174 sẽ có vùng dữ liệu riêng với cổng 5173. Ảnh không gửi lên máy chủ.
+Trong **Tra từ điển**, chọn **Ngữ pháp** hoặc **Dịch câu**. Mở **Phân tích ảnh** để chụp hoặc tải ảnh chữ in tiếng Nhật, nhận chữ, sửa văn bản rồi tra bản dịch, từ vựng và ngữ pháp. OCR và dịch dùng mô hình tự huấn luyện chạy trong trình duyệt. [Nguồn dữ liệu, số liệu kiểm thử và hướng dẫn huấn luyện lại](docs/mo-hinh-cuc-bo.md).
 
-Không cần chép node_modules hoặc dist từ bản cũ; npm ci sẽ cài đúng thư viện từ package-lock.json. Các script kiểm thử phụ thuộc đường dẫn máy cũ và tài liệu thiết kế vẫn ở workspace gốc, không cần để chạy frontend này.
+Xem [giải thích và nghiệm thu tuần 8–10](docs/tuan-08-10/README.md). Đã kiểm thử tự động và luồng trình duyệt; còn cần dùng thử với 3 người trước khi chốt toàn bộ tiêu chí nghiệm thu.
+
+Xem [nghiệm thu theo kế hoạch đến tuần 7](docs/tuan-07/README.md) và [danh mục nguồn dữ liệu](backend/data/source-manifest.json).

@@ -1,0 +1,5 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web"><PropertyGroup>  <UserSecretsId>3c3855fb-c03c-4a23-844c-23fa1efca15c</UserSecretsId>
+  </PropertyGroup><ItemGroup>
+  <ProjectReference Include="../Kotoba.Core/Kotoba.Core.csproj" />
+  <ProjectReference Include="../Kotoba.Infrastructure/Kotoba.Infrastructure.csproj" />
+</ItemGroup></Project>

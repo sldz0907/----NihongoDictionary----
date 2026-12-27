@@ -1,0 +1,230 @@
+{
+  "source": "jmdict",
+  "sourceOnly": true,
+  "version": "2026-11-16/3.6.2/205e1dd8e40207a223b0a5c8d2cbdf757993072948029294f9eddf7e14efc59f",
+  "sources": [
+    {
+      "code": "jmdict",
+      "name": "JMdict · EDRDG",
+      "url": "https://www.edrdg.org/edrdg/licence.html",
+      "license": "CC BY-SA 4.0",
+      "attribution": "JMdict © EDRDG. JSON chuyển đổi bởi scriptin/jmdict-simplified. Bản nguồn và SHA256 được ghi trong manifest. Ví dụ trong bản JMdict examples có mã Tatoeba gốc; xem https://www.edrdg.org/wiki/index.php/Tanaka_Corpus và https://tatoeba.org/en/terms_of_use."
+    }
+  ],
+  "kanji": [],
+  "relationsOnly": true,
+  "entries": [
+    {
+      "key": "1001010",
+      "senses": [
+        {
+          "key": "sense-2f78535a97d051dddc720f28-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1206730",
+      "senses": [
+        {
+          "key": "sense-9f09e08b24500566d7712f9f-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1283190",
+      "senses": [
+        {
+          "key": "sense-b3ab0455c47ed553e68b0851-0",
+          "relations": [
+            {
+              "entryKey": "1434180",
+              "senseKey": "sense-39235cdd8aa560ea484e4e12-0",
+              "kind": "antonym",
+              "note": "JMdict ant"
+            }
+          ]
+        },
+        {
+          "key": "sense-7bfa671ee00c2d6f5ee1956e-0",
+          "relations": []
+        },
+        {
+          "key": "sense-867783b31abcec5bdc7315ba-0",
+          "relations": []
+        },
+        {
+          "key": "sense-3cbcc1d42e98d7814518ea2f-0",
+          "relations": []
+        },
+        {
+          "key": "sense-15dc40ec8b6ed35a9680af3c-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1302680",
+      "senses": [
+        {
+          "key": "sense-978f65d3e0b2f4dd718824eb-0",
+          "relations": []
+        },
+        {
+          "key": "sense-4580bc8aa983299682ea118c-0",
+          "relations": []
+        },
+        {
+          "key": "sense-a4e80b98d19b52fd75ddcc81-0",
+          "relations": []
+        },
+        {
+          "key": "sense-8d6a37cba5983036ba70ef1d-0",
+          "relations": []
+        },
+        {
+          "key": "sense-e5baeb97f8a9c430fbfe0331-0",
+          "relations": []
+        },
+        {
+          "key": "sense-693430e992a964f206d20421-0",
+          "relations": []
+        },
+        {
+          "key": "sense-c31247141d91c5df78248e05-0",
+          "relations": []
+        },
+        {
+          "key": "sense-93c601711d63dc1d395ade7d-0",
+          "relations": []
+        },
+        {
+          "key": "sense-c64a742dc02e0723710c02dc-0",
+          "relations": []
+        },
+        {
+          "key": "sense-ccfa276bae3c0d9501fd1b80-0",
+          "relations": []
+        },
+        {
+          "key": "sense-64573d6d18859652904d160b-0",
+          "relations": []
+        },
+        {
+          "key": "sense-9dd0117bd08c42265f7c2c29-0",
+          "relations": []
+        },
+        {
+          "key": "sense-62de509df74e8cf61cf538f1-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1358490",
+      "senses": [
+        {
+          "key": "sense-0eacba9f61ac0322e809e5a2-0",
+          "relations": []
+        },
+        {
+          "key": "sense-6aba0c77b32d1d44cf708c37-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1369940",
+      "senses": [
+        {
+          "key": "sense-6cdd82d49a1641547da40e31-0",
+          "relations": []
+        },
+        {
+          "key": "sense-4a2e7db9ab9242f330f80daa-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1390020",
+      "senses": [
+        {
+          "key": "sense-4b2625a451c41a4268a94e8a-0",
+          "relations": []
+        },
+        {
+          "key": "sense-cd1415ab2bcadc8a5211e344-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1434180",
+      "senses": [
+        {
+          "key": "sense-39235cdd8aa560ea484e4e12-0",
+          "relations": [
+            {
+              "entryKey": "1283190",
+              "senseKey": "sense-b3ab0455c47ed553e68b0851-0",
+              "kind": "antonym",
+              "note": "JMdict ant"
+            }
+          ]
+        },
+        {
+          "key": "sense-1cf05a09a7c6052fa51f0e9b-0",
+          "relations": []
+        },
+        {
+          "key": "sense-67fbdbed7861cbcdf2f46d18-0",
+          "relations": []
+        },
+        {
+          "key": "sense-8d34aa061616800a9105e9d3-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1463770",
+      "senses": [
+        {
+          "key": "sense-0dbf00e9082637c6974dc135-0",
+          "relations": []
+        },
+        {
+          "key": "sense-b151613c3cab9869670fca7c-0",
+          "relations": []
+        },
+        {
+          "key": "sense-aa6a91da7bede4e955155fed-0",
+          "relations": []
+        },
+        {
+          "key": "sense-72162b23e056f34a207b9904-0",
+          "relations": []
+        },
+        {
+          "key": "sense-2ce0d4169246cc4063e204e1-0",
+          "relations": []
+        },
+        {
+          "key": "sense-742c3bfcf5bca3625598a633-0",
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1582710",
+      "senses": [
+        {
+          "key": "sense-5d2331660599d912395a584d-0",
+          "relations": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3255 @@
+{
+  "source": "jmdict",
+  "sourceOnly": true,
+  "version": "2026-11-16/3.6.2/205e1dd8e40207a223b0a5c8d2cbdf757993072948029294f9eddf7e14efc59f",
+  "sources": [
+    {
+      "code": "jmdict",
+      "name": "JMdict · EDRDG",
+      "url": "https://www.edrdg.org/edrdg/licence.html",
+      "license": "CC BY-SA 4.0",
+      "attribution": "JMdict © EDRDG. JSON chuyển đổi bởi scriptin/jmdict-simplified. Bản nguồn và SHA256 được ghi trong manifest. Ví dụ trong bản JMdict examples có mã Tatoeba gốc; xem https://www.edrdg.org/wiki/index.php/Tanaka_Corpus và https://tatoeba.org/en/terms_of_use."
+    }
+  ],
+  "kanji": [],
+  "relationsOnly": false,
+  "entries": [
+    {
+      "key": "1001010",
+      "forms": [
+        {
+          "kind": "reading",
+          "text": "うっかり"
+        },
+        {
+          "kind": "reading",
+          "text": "ウッカリ"
+        }
+      ],
+      "pairs": [],
+      "senses": [
+        {
+          "key": "sense-2f78535a97d051dddc720f28-0",
+          "pos": [
+            "Trạng từ",
+            "adverb taking the 'to' particle",
+            "Danh từ / động từ suru"
+          ],
+          "note": "onomatopoeic or mimetic word",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "2f78535a97d051dddc720f28663302cd23026f19f543150927ccd1f279e9d018",
+            "occurrence": 0,
+            "fingerprint": "337480f96db7e80965783b02e6b741d2c46226fda8870c60ba9db4dbfee4bf25",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "adv",
+                "adv-to",
+                "vs"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [
+                "on-mim"
+              ],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "carelessly"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "thoughtlessly"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "inadvertently"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "161315"
+                  },
+                  "text": "うっかり",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "うっかりそれを忘れるところだったわ。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "I almost forgot all about that."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "carelessly"
+            },
+            {
+              "lang": "en",
+              "text": "thoughtlessly"
+            },
+            {
+              "lang": "en",
+              "text": "inadvertently"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:161315",
+              "japanese": "うっかりそれを忘れるところだったわ。",
+              "english": "I almost forgot all about that.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1206730",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "学校"
+        },
+        {
+          "kind": "written",
+          "text": "學校"
+        },
+        {
+          "kind": "reading",
+          "text": "がっこう"
+        }
+      ],
+      "pairs": [
+        [
+          "学校",
+          "がっこう"
+        ],
+        [
+          "學校",
+          "がっこう"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-9f09e08b24500566d7712f9f-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "9f09e08b24500566d7712f9f6b79068d49b41d48531146bf343d32390e27e3fc",
+            "occurrence": 0,
+            "fingerprint": "bd2dfa88859ff1aa73bd620e2b4c8e82c4b6dfd393dc4a2660530eeb0ec54145",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "school"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "222600"
+                  },
+                  "text": "学校",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "この学校はたくさんの生徒がいます。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "This school has many students."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "school"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:222600",
+              "japanese": "この学校はたくさんの生徒がいます。",
+              "english": "This school has many students.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1283190",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "高い"
+        },
+        {
+          "kind": "written",
+          "text": "高価い"
+        },
+        {
+          "kind": "written",
+          "text": "高ーい"
+        },
+        {
+          "kind": "reading",
+          "text": "たかい"
+        },
+        {
+          "kind": "reading",
+          "text": "たかーい"
+        },
+        {
+          "kind": "reading",
+          "text": "たっけー"
+        },
+        {
+          "kind": "reading",
+          "text": "たっかーい"
+        }
+      ],
+      "pairs": [
+        [
+          "高い",
+          "たかい"
+        ],
+        [
+          "高価い",
+          "たかい"
+        ],
+        [
+          "高ーい",
+          "たかい"
+        ],
+        [
+          "高い",
+          "たかーい"
+        ],
+        [
+          "高価い",
+          "たかーい"
+        ],
+        [
+          "高ーい",
+          "たかーい"
+        ],
+        [
+          "高い",
+          "たっけー"
+        ],
+        [
+          "高価い",
+          "たっけー"
+        ],
+        [
+          "高ーい",
+          "たっけー"
+        ],
+        [
+          "高い",
+          "たっかーい"
+        ],
+        [
+          "高価い",
+          "たっかーい"
+        ],
+        [
+          "高ーい",
+          "たっかーい"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-b3ab0455c47ed553e68b0851-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "b3ab0455c47ed553e68b085125799a6000926cbd2fa6238d982055e5fd2ac08f",
+            "occurrence": 0,
+            "fingerprint": "09922f4b545601917e2d7ca53a8a529f070c1407429e71efe33099653764ef2e",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [
+                [
+                  "低い",
+                  1
+                ]
+              ],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "high"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "tall"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "179572"
+                  },
+                  "text": "高い",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "銀行はリスクの高い顧客へのローンには高い金利をつける。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Banks charge higher interest on loans to risky customers."
+                    }
+                  ]
+                },
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "84930"
+                  },
+                  "text": "高い",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "富士山は日本で一番高い山です。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Mt. Fuji is the highest mountain in Japan."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "high"
+            },
+            {
+              "lang": "en",
+              "text": "tall"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:179572",
+              "japanese": "銀行はリスクの高い顧客へのローンには高い金利をつける。",
+              "english": "Banks charge higher interest on loans to risky customers.",
+              "reviewStatus": "source"
+            },
+            {
+              "key": "tatoeba:84930",
+              "japanese": "富士山は日本で一番高い山です。",
+              "english": "Mt. Fuji is the highest mountain in Japan.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-7bfa671ee00c2d6f5ee1956e-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "7bfa671ee00c2d6f5ee1956edb9d0a2812dcf5860e78b91e2cf6c41f4500496f",
+            "occurrence": 0,
+            "fingerprint": "ea1fe63ccd044e2e99e3c0c3340ad68585a58648a02f0595163dd121a650e3ea",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "expensive"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "high-priced"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "204136"
+                  },
+                  "text": "高い",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "そんな高い車を買う余裕はありません。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "I can't afford to buy such an expensive car."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "expensive"
+            },
+            {
+              "lang": "en",
+              "text": "high-priced"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:204136",
+              "japanese": "そんな高い車を買う余裕はありません。",
+              "english": "I can't afford to buy such an expensive car.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-867783b31abcec5bdc7315ba-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "867783b31abcec5bdc7315ba5f084a77648ecb33a2dece2dcc4d2e93bb2dee67",
+            "occurrence": 0,
+            "fingerprint": "bfff19f66cfc940c98865ebfee1fa2051ae7ddf1869ad4f8336552b5e6ff3597",
+            "upstreamIndex": 3,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "high (level)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "above average (in degree, quality, etc.)"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "145364"
+                  },
+                  "text": "高い",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "新しい製造過程は高い歩留まりを可能にする。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "The new production process achieves a high yield."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "high (level)"
+            },
+            {
+              "lang": "en",
+              "text": "above average (in degree, quality, etc.)"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:145364",
+              "japanese": "新しい製造過程は高い歩留まりを可能にする。",
+              "english": "The new production process achieves a high yield.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-3cbcc1d42e98d7814518ea2f-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "3cbcc1d42e98d7814518ea2f021fcd9c30ccad2d696fdae06246bc298c8fa96a",
+            "occurrence": 0,
+            "fingerprint": "edd19cb8fef411c5491d248abc5551196446bfbb673be1c39e476e03fd73561d",
+            "upstreamIndex": 4,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "loud"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "loud"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-15dc40ec8b6ed35a9680af3c-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "15dc40ec8b6ed35a9680af3c098482e94abdc84e03e3d39a762a78e2e11f66e2",
+            "occurrence": 0,
+            "fingerprint": "817e6c1055132ae0d675be6203a34f07035d809fc5c6c464a56b806e609247a1",
+            "upstreamIndex": 5,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "high-pitched"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "shrill"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "high-pitched"
+            },
+            {
+              "lang": "en",
+              "text": "shrill"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1302680",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "山"
+        },
+        {
+          "kind": "reading",
+          "text": "やま"
+        },
+        {
+          "kind": "reading",
+          "text": "ヤマ"
+        }
+      ],
+      "pairs": [
+        [
+          "山",
+          "やま"
+        ],
+        [
+          "山",
+          "ヤマ"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-978f65d3e0b2f4dd718824eb-0",
+          "pos": [
+            "Danh từ",
+            "Lượng từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "978f65d3e0b2f4dd718824eb137b0ad25c16cae9f21565025cb868fe2f590317",
+            "occurrence": 0,
+            "fingerprint": "f970c135b442a641e9b981fc880b6589301d1b8c85e833678b6584d6738c7f5d",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "n",
+                "ctr"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "mountain"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "hill"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "173254"
+                  },
+                  "text": "山",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "高い山の頂上は空気が薄い。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "The air is thin at the top of a high mountain."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "mountain"
+            },
+            {
+              "lang": "en",
+              "text": "hill"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:173254",
+              "japanese": "高い山の頂上は空気が薄い。",
+              "english": "The air is thin at the top of a high mountain.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-4580bc8aa983299682ea118c-0",
+          "pos": [
+            "Danh từ",
+            "Lượng từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "4580bc8aa983299682ea118c5fb9acca687c53d18a620541e45594c2200acb55",
+            "occurrence": 0,
+            "fingerprint": "602f54db17051f1a748a07a8c6de01781b12da1fcdb30a2a230e8e0145d7283c",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "n",
+                "ctr"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "mine"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "mine"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-a4e80b98d19b52fd75ddcc81-0",
+          "pos": [
+            "Danh từ",
+            "Lượng từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "a4e80b98d19b52fd75ddcc8183765cfaf0be320dc91a1a22300efed1d56fdf72",
+            "occurrence": 0,
+            "fingerprint": "5b3f81da37634fef40e0d3ff6ab84078b3d58a8125706c47ad165d583204fb00",
+            "upstreamIndex": 3,
+            "raw": {
+              "partOfSpeech": [
+                "n",
+                "ctr"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "(mountain) forest"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "(mountain) forest"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-8d6a37cba5983036ba70ef1d-0",
+          "pos": [
+            "Danh từ",
+            "Lượng từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "8d6a37cba5983036ba70ef1d2e34c37b0b7dc25c9bf456ccfeeed51d8a036d78",
+            "occurrence": 0,
+            "fingerprint": "37bb562a4bd5cc9d2e636da605c718e38cf5ca73df69d0d153e0d3948f9a07df",
+            "upstreamIndex": 4,
+            "raw": {
+              "partOfSpeech": [
+                "n",
+                "ctr"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "heap"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "pile"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "stack"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "mountain"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "141208"
+                  },
+                  "text": "山",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "洗濯物の山を見ながら、私はため息をついた。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Looking at the pile of laundry, I sighed."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "heap"
+            },
+            {
+              "lang": "en",
+              "text": "pile"
+            },
+            {
+              "lang": "en",
+              "text": "stack"
+            },
+            {
+              "lang": "en",
+              "text": "mountain"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:141208",
+              "japanese": "洗濯物の山を見ながら、私はため息をついた。",
+              "english": "Looking at the pile of laundry, I sighed.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-e5baeb97f8a9c430fbfe0331-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "e5baeb97f8a9c430fbfe03319ad28ce6566a038782ab720a7b9d0500470d005d",
+            "occurrence": 0,
+            "fingerprint": "eef0cc352ca7dfa768d8221f0c7eb3016205d5a1c9139a87b0786c4dbba08dc1",
+            "upstreamIndex": 5,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "protruding or high part of an object"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "crown (of a hat)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "thread (of a screw)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "tread (of a tire)"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "protruding or high part of an object"
+            },
+            {
+              "lang": "en",
+              "text": "crown (of a hat)"
+            },
+            {
+              "lang": "en",
+              "text": "thread (of a screw)"
+            },
+            {
+              "lang": "en",
+              "text": "tread (of a tire)"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-693430e992a964f206d20421-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "693430e992a964f206d20421352d3c6937150af6b7984eb98c574cc43a9c511f",
+            "occurrence": 0,
+            "fingerprint": "e89fd1bf6ab13a4214b868db126581150c9ed8a47bd4773afcca319604555dd0",
+            "upstreamIndex": 6,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "climax"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "peak"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "critical point"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "climax"
+            },
+            {
+              "lang": "en",
+              "text": "peak"
+            },
+            {
+              "lang": "en",
+              "text": "critical point"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-c31247141d91c5df78248e05-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "c31247141d91c5df78248e05489fc504beefe35a35187ce1263b168704d584d4",
+            "occurrence": 0,
+            "fingerprint": "483a1b05991b37b3835dd6f6d473dc670a612e5b260a81b906e7ccc2b7aff9b3",
+            "upstreamIndex": 7,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "guess"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "speculation"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "gamble"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "228107"
+                  },
+                  "text": "やま",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "うまくあの先生のやまを当てたわね。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "You've sure got the teacher's number."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "guess"
+            },
+            {
+              "lang": "en",
+              "text": "speculation"
+            },
+            {
+              "lang": "en",
+              "text": "gamble"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:228107",
+              "japanese": "うまくあの先生のやまを当てたわね。",
+              "english": "You've sure got the teacher's number.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-93c601711d63dc1d395ade7d-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": "slang · word usually written using kana alone · police and crime reporter jargon; usu. written as ヤマ",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "93c601711d63dc1d395ade7de5d1c4d136d3d2fa86410effeb4d519ab3dd7042",
+            "occurrence": 0,
+            "fingerprint": "82684a297efd7091b8fc493451481f5c87a181cde5a405285f66b09422731e9b",
+            "upstreamIndex": 8,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [
+                "sl",
+                "uk"
+              ],
+              "info": [
+                "police and crime reporter jargon; usu. written as ヤマ"
+              ],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "(criminal) case"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "crime"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "(criminal) case"
+            },
+            {
+              "lang": "en",
+              "text": "crime"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-c64a742dc02e0723710c02dc-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "c64a742dc02e0723710c02dc5cc8e3fe2f43d4070914027987d4800516bd06f1",
+            "occurrence": 0,
+            "fingerprint": "438c1ea5ba1d112d59922a91bb26685621cb522e8c49d298f55309eca116244a",
+            "upstreamIndex": 9,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "mountain climbing"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "mountaineering"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "mountain climbing"
+            },
+            {
+              "lang": "en",
+              "text": "mountaineering"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-ccfa276bae3c0d9501fd1b80-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "ccfa276bae3c0d9501fd1b8046d9ca07eea2398d378cbbef8937a8651c1aef6f",
+            "occurrence": 0,
+            "fingerprint": "5c9fa801360f574b1ae4a56b7c01e423fe0ace5e05cf99ae4976f2358541faa2",
+            "upstreamIndex": 10,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [
+                [
+                  "山鉾"
+                ]
+              ],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "festival float (esp. one mounted with a decorative halberd)"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "festival float (esp. one mounted with a decorative halberd)"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-64573d6d18859652904d160b-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": "card games",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "64573d6d18859652904d160b30eec4b2b371a2de3b9389aa1b56e2fcb5e67d6f",
+            "occurrence": 0,
+            "fingerprint": "1a8a6ca133d1c8ae4deb7d7cc3b3a182f381693cb7b3ddaa6c3002358e74754b",
+            "upstreamIndex": 11,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [
+                [
+                  "山札",
+                  1
+                ]
+              ],
+              "antonym": [],
+              "field": [
+                "cards"
+              ],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "deck (from which players draw cards)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "draw pile"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "stock"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "deck (from which players draw cards)"
+            },
+            {
+              "lang": "en",
+              "text": "draw pile"
+            },
+            {
+              "lang": "en",
+              "text": "stock"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-9dd0117bd08c42265f7c2c29-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": "mahjong",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "9dd0117bd08c42265f7c2c294e25a11263c161854e1848dd2aa62ffe8a876e20",
+            "occurrence": 0,
+            "fingerprint": "83b4acdbbd3cc16440678dbba847b20a3ec1f17a4aa26f851dc41b33c3ab4d55",
+            "upstreamIndex": 12,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [
+                "mahj"
+              ],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "wall"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "wall tile"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "wall"
+            },
+            {
+              "lang": "en",
+              "text": "wall tile"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-62de509df74e8cf61cf538f1-0",
+          "pos": [
+            "noun, used as a prefix"
+          ],
+          "note": "before the name of a plant or animal",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "62de509df74e8cf61cf538f1300c30412fe037c07c7cf9f3099e17bded4ead2d",
+            "occurrence": 0,
+            "fingerprint": "9a4b3e618bd025e91bfd012835f4276c16df3c58af21ee93ff04374314b9e3b6",
+            "upstreamIndex": 13,
+            "raw": {
+              "partOfSpeech": [
+                "n-pref"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [
+                "before the name of a plant or animal"
+              ],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "wild"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "wild"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1358490",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "食事"
+        },
+        {
+          "kind": "reading",
+          "text": "しょくじ"
+        }
+      ],
+      "pairs": [
+        [
+          "食事",
+          "しょくじ"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-0eacba9f61ac0322e809e5a2-0",
+          "pos": [
+            "Danh từ",
+            "Danh từ / động từ suru",
+            "Nội động từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "0eacba9f61ac0322e809e5a231a3e70b32b1e446e1291f32edc36b54d234d9c9",
+            "occurrence": 0,
+            "fingerprint": "19aacc6d9775437065696c3bda0291e5b4d27fa08761736f15d9aba842bc5267",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "n",
+                "vs",
+                "vi"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "meal (e.g. lunch, dinner)"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "233476"
+                  },
+                  "text": "食事",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "あなたのロボットは食事の支度、掃除、皿洗いその他の家事ができるでしょう。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Your robot will prepare meals, clean, wash dishes, and perform other household tasks."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "meal (e.g. lunch, dinner)"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:233476",
+              "japanese": "あなたのロボットは食事の支度、掃除、皿洗いその他の家事ができるでしょう。",
+              "english": "Your robot will prepare meals, clean, wash dishes, and perform other household tasks.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-6aba0c77b32d1d44cf708c37-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "6aba0c77b32d1d44cf708c37e82ca85589bb378003cef7bc1d01cc1bb075d39b",
+            "occurrence": 0,
+            "fingerprint": "53dc3146e3f81284bd1d49fb73f2764a6b2f60f290bc39a29ec1a525cdb949c2",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "diet"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "91340"
+                  },
+                  "text": "食事",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "彼女はやせるために食事を制限した。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "She went on a reducing diet."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "diet"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:91340",
+              "japanese": "彼女はやせるために食事を制限した。",
+              "english": "She went on a reducing diet.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1369940",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "尋ねる"
+        },
+        {
+          "kind": "written",
+          "text": "訊ねる"
+        },
+        {
+          "kind": "reading",
+          "text": "たずねる"
+        }
+      ],
+      "pairs": [
+        [
+          "尋ねる",
+          "たずねる"
+        ],
+        [
+          "訊ねる",
+          "たずねる"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-6cdd82d49a1641547da40e31-0",
+          "pos": [
+            "Động từ nhóm 2",
+            "Ngoại động từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "6cdd82d49a1641547da40e31c4a1cae9569e86169c7b0a98adc94a0e6b90e3dc",
+            "occurrence": 0,
+            "fingerprint": "938a691ae2fe16258f98cafb5d42bb802d6ad6d2a1427d60f03df383c9206d7a",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "v1",
+                "vt"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to ask"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to enquire"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to inquire"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "154221"
+                  },
+                  "text": "尋ねた",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "私は彼にどこへ駐車したら良いか尋ねた。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "I asked him where I should park my car."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "to ask"
+            },
+            {
+              "lang": "en",
+              "text": "to enquire"
+            },
+            {
+              "lang": "en",
+              "text": "to inquire"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:154221",
+              "japanese": "私は彼にどこへ駐車したら良いか尋ねた。",
+              "english": "I asked him where I should park my car.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-4a2e7db9ab9242f330f80daa-0",
+          "pos": [
+            "Động từ nhóm 2",
+            "Ngoại động từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "4a2e7db9ab9242f330f80daa4cfc7074183ab86d499f55886c4913f2d9d39a93",
+            "occurrence": 0,
+            "fingerprint": "026f8b935415175917315f3a1c5f6fd0fa71eb10d751319165fdcc8c320332f6",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "v1",
+                "vt"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to search"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to look for"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to look into"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "to investigate"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "to search"
+            },
+            {
+              "lang": "en",
+              "text": "to look for"
+            },
+            {
+              "lang": "en",
+              "text": "to look into"
+            },
+            {
+              "lang": "en",
+              "text": "to investigate"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1390020",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "川"
+        },
+        {
+          "kind": "written",
+          "text": "河"
+        },
+        {
+          "kind": "reading",
+          "text": "かわ"
+        },
+        {
+          "kind": "reading",
+          "text": "がわ"
+        }
+      ],
+      "pairs": [
+        [
+          "川",
+          "かわ"
+        ],
+        [
+          "河",
+          "かわ"
+        ],
+        [
+          "川",
+          "がわ"
+        ],
+        [
+          "河",
+          "がわ"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-4b2625a451c41a4268a94e8a-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [
+            [
+              "reading",
+              "かわ"
+            ]
+          ],
+          "sourcePayload": {
+            "signature": "4b2625a451c41a4268a94e8a1a8f1520606b4af93a90fe340c564dbab181e591",
+            "occurrence": 0,
+            "fingerprint": "f4a09a492aa6a9e3acc4bc5c1d65b4257ff4ca4b107404ff70995079888aa092",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "かわ"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "river"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "stream"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "220818"
+                  },
+                  "text": "川",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "この川はあの川の３倍長い。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "This river is three times longer than that one."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "river"
+            },
+            {
+              "lang": "en",
+              "text": "stream"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:220818",
+              "japanese": "この川はあの川の３倍長い。",
+              "english": "This river is three times longer than that one.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-cd1415ab2bcadc8a5211e344-0",
+          "pos": [
+            "Hậu tố"
+          ],
+          "note": "suffix used with the names of rivers",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "cd1415ab2bcadc8a5211e344eccf16e0ec5e3f1124b2df934196f872c6eae658",
+            "occurrence": 0,
+            "fingerprint": "67245e5cb894c1339a4819e1c1ca96c4c4c526f231f224f3194012e4e4e1d937",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "suf"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [
+                "suffix used with the names of rivers"
+              ],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "River"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "the ... river"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "145696"
+                  },
+                  "text": "川",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "信濃川と阿賀野川ではどちらが長いですか。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Which is longer, the Shinano River or the Agano River?"
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "River"
+            },
+            {
+              "lang": "en",
+              "text": "the ... river"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:145696",
+              "japanese": "信濃川と阿賀野川ではどちらが長いですか。",
+              "english": "Which is longer, the Shinano River or the Agano River?",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1434180",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "低い"
+        },
+        {
+          "kind": "reading",
+          "text": "ひくい"
+        },
+        {
+          "kind": "reading",
+          "text": "ひっくい"
+        }
+      ],
+      "pairs": [
+        [
+          "低い",
+          "ひくい"
+        ],
+        [
+          "低い",
+          "ひっくい"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-39235cdd8aa560ea484e4e12-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "39235cdd8aa560ea484e4e125224d2e1ccdff5283d1708f7833f2cba6d6e9343",
+            "occurrence": 0,
+            "fingerprint": "d6bef600683026c4d502d50a0bba2403163e7bd0b251e1a3c847ea8a732cc688",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [
+                [
+                  "高い",
+                  1
+                ]
+              ],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "low (rank, degree, value, content, quality, etc.)"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "222523"
+                  },
+                  "text": "低い",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "この机は私にはちょっと低い。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "This desk is a little low for me."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "low (rank, degree, value, content, quality, etc.)"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:222523",
+              "japanese": "この机は私にはちょっと低い。",
+              "english": "This desk is a little low for me.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-1cf05a09a7c6052fa51f0e9b-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "1cf05a09a7c6052fa51f0e9b0a556d2545101a9181efc36c11959a015aa5669c",
+            "occurrence": 0,
+            "fingerprint": "a617502078d0f6f989dd9e32f48cffee893e836c1cdfd95d01e821a4bbe5f0b4",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "low (position)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "close to the ground"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "low (position)"
+            },
+            {
+              "lang": "en",
+              "text": "close to the ground"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-67fbdbed7861cbcdf2f46d18-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "67fbdbed7861cbcdf2f46d1890e9e41a4a16b08dbeeb792963444408381a2724",
+            "occurrence": 0,
+            "fingerprint": "72c60e1bac47497a5ce9218f6264ba321c33b510079efa9ee2361f5319fd3a46",
+            "upstreamIndex": 3,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "short (height)"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "short (height)"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        },
+        {
+          "key": "sense-8d34aa061616800a9105e9d3-0",
+          "pos": [
+            "Tính từ đuôi i"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "8d34aa061616800a9105e9d3beaacc92492a1dcc56948495e63b7fd4f2a0768f",
+            "occurrence": 0,
+            "fingerprint": "24084a8ca6000a9736a51eadbcca071186e31c41d803e0741d11fd5d61b017d5",
+            "upstreamIndex": 4,
+            "raw": {
+              "partOfSpeech": [
+                "adj-i"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "deep (voice)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "in a low key"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "low (volume)"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "deep (voice)"
+            },
+            {
+              "lang": "en",
+              "text": "in a low key"
+            },
+            {
+              "lang": "en",
+              "text": "low (volume)"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1463770",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "日"
+        },
+        {
+          "kind": "reading",
+          "text": "ひ"
+        }
+      ],
+      "pairs": [
+        [
+          "日",
+          "ひ"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-0dbf00e9082637c6974dc135-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "0dbf00e9082637c6974dc135a8aca03613c5231e6b8ff9c3fbd4004234e97e51",
+            "occurrence": 0,
+            "fingerprint": "d30ebbf84b9b39a7689452b1579d8b2cb0b8f37b2b24db6770cbb309caf69117",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "day"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "days"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "219955"
+                  },
+                  "text": "日",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "この服は寒い冬の日には向かない。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "These clothes are not appropriate for a cold winter day."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "day"
+            },
+            {
+              "lang": "en",
+              "text": "days"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:219955",
+              "japanese": "この服は寒い冬の日には向かない。",
+              "english": "These clothes are not appropriate for a cold winter day.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-b151613c3cab9869670fca7c-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "b151613c3cab9869670fca7c5e759041ae020978fdaf6d74e137a9fb61b9c242",
+            "occurrence": 0,
+            "fingerprint": "69578f859589cde3add8a14e475bc21bd6e6f3f3066001e4311f066513dbf0b8",
+            "upstreamIndex": 2,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "sun"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "sunshine"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "sunlight"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "220020"
+                  },
+                  "text": "日",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "この部屋はあまり日が当たらない。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "This room does not get much sun."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "sun"
+            },
+            {
+              "lang": "en",
+              "text": "sunshine"
+            },
+            {
+              "lang": "en",
+              "text": "sunlight"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:220020",
+              "japanese": "この部屋はあまり日が当たらない。",
+              "english": "This room does not get much sun.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-aa6a91da7bede4e955155fed-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "aa6a91da7bede4e955155fedc7918d194305133fb60ed28de2fb821e678c0166",
+            "occurrence": 0,
+            "fingerprint": "f4fc2093bad94476d1e6ff864d8033752075221b4d004e027878a4233dbffde4",
+            "upstreamIndex": 3,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "(the) day"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "daytime"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "daylight"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "124386"
+                  },
+                  "text": "日",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "冬が近づくにつれて日が短くなる。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "The days grow shorter as winter approaches."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "(the) day"
+            },
+            {
+              "lang": "en",
+              "text": "daytime"
+            },
+            {
+              "lang": "en",
+              "text": "daylight"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:124386",
+              "japanese": "冬が近づくにつれて日が短くなる。",
+              "english": "The days grow shorter as winter approaches.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-72162b23e056f34a207b9904-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "72162b23e056f34a207b9904806095e9dcab2dea040369763415b76900c4e632",
+            "occurrence": 0,
+            "fingerprint": "648468596d2c9ccdd231dd4c64af9079160eda73374c312ebe2a056e1f6a1984",
+            "upstreamIndex": 4,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "date"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "deadline"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "185381"
+                  },
+                  "text": "日",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "会議の日を決めなさい。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Fix a date for the meeting."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "date"
+            },
+            {
+              "lang": "en",
+              "text": "deadline"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:185381",
+              "japanese": "会議の日を決めなさい。",
+              "english": "Fix a date for the meeting.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-2ce0d4169246cc4063e204e1-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "2ce0d4169246cc4063e204e12e5112d0bbfc9ef0d9d65ef0f1d9c1c75045aee0",
+            "occurrence": 0,
+            "fingerprint": "93f0fe1735a05dac3bf77ef7e005a27eb097980a629bc3588a0143907240d0ac",
+            "upstreamIndex": 5,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "(past) days"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "time (e.g. of one's childhood)"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "191656"
+                  },
+                  "text": "日",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "われわれは過ぎし日の事を、必ずしも愛情とは言えないまでも少なくとも一種の憧れを持ってふりかえるのである。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "We look back on days gone by, if not always with affections, at any rate with a kind of wistfulness."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "(past) days"
+            },
+            {
+              "lang": "en",
+              "text": "time (e.g. of one's childhood)"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:191656",
+              "japanese": "われわれは過ぎし日の事を、必ずしも愛情とは言えないまでも少なくとも一種の憧れを持ってふりかえるのである。",
+              "english": "We look back on days gone by, if not always with affections, at any rate with a kind of wistfulness.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        },
+        {
+          "key": "sense-742c3bfcf5bca3625598a633-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": "as 〜した日には, 〜と来た日には, etc.",
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "742c3bfcf5bca3625598a633f1146352383f6316d782694564dc163cb5919295",
+            "occurrence": 0,
+            "fingerprint": "97f3953298f9823b07f01a167a26a9ab62f39a4ea118552959a1be7cff81064c",
+            "upstreamIndex": 6,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [
+                "as 〜した日には, 〜と来た日には, etc."
+              ],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "case (esp. unfortunate)"
+                },
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "event"
+                }
+              ],
+              "examples": []
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "case (esp. unfortunate)"
+            },
+            {
+              "lang": "en",
+              "text": "event"
+            }
+          ],
+          "examples": [],
+          "relations": []
+        }
+      ]
+    },
+    {
+      "key": "1582710",
+      "forms": [
+        {
+          "kind": "written",
+          "text": "日本"
+        },
+        {
+          "kind": "reading",
+          "text": "にほん"
+        },
+        {
+          "kind": "reading",
+          "text": "にっぽん"
+        }
+      ],
+      "pairs": [
+        [
+          "日本",
+          "にほん"
+        ],
+        [
+          "日本",
+          "にっぽん"
+        ]
+      ],
+      "senses": [
+        {
+          "key": "sense-5d2331660599d912395a584d-0",
+          "pos": [
+            "Danh từ"
+          ],
+          "note": null,
+          "applicableForms": [],
+          "sourcePayload": {
+            "signature": "5d2331660599d912395a584d70297024599f8284f11bdf82341a15c2665cc191",
+            "occurrence": 0,
+            "fingerprint": "f492f2be332c78260802cc6b81dde6989e8cd241d7f40ab8b387366cd2492eb1",
+            "upstreamIndex": 1,
+            "raw": {
+              "partOfSpeech": [
+                "n"
+              ],
+              "appliesToKanji": [
+                "*"
+              ],
+              "appliesToKana": [
+                "*"
+              ],
+              "related": [],
+              "antonym": [],
+              "field": [],
+              "dialect": [],
+              "misc": [],
+              "info": [],
+              "languageSource": [],
+              "gloss": [
+                {
+                  "lang": "eng",
+                  "gender": null,
+                  "type": null,
+                  "text": "Japan"
+                }
+              ],
+              "examples": [
+                {
+                  "source": {
+                    "type": "tatoeba",
+                    "value": "122419"
+                  },
+                  "text": "日本",
+                  "sentences": [
+                    {
+                      "lang": "jpn",
+                      "text": "日本は中国の東方にある。"
+                    },
+                    {
+                      "lang": "eng",
+                      "text": "Japan is to the east of China."
+                    }
+                  ]
+                }
+              ]
+            },
+            "translationStatus": "missing",
+            "sourceVersion": "3.6.2",
+            "dictDate": "2026-11-16"
+          },
+          "glosses": [
+            {
+              "lang": "en",
+              "text": "Japan"
+            }
+          ],
+          "examples": [
+            {
+              "key": "tatoeba:122419",
+              "japanese": "日本は中国の東方にある。",
+              "english": "Japan is to the east of China.",
+              "reviewStatus": "source"
+            }
+          ],
+          "relations": []
+        }
+      ]
+    }
+  ]
+}

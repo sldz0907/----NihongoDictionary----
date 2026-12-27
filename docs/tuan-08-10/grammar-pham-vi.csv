@@ -1,0 +1,31 @@
+id,mau,mo_ta,pham_vi
+G01,～です,Là / cách nói lịch sự,Dự kiến giai đoạn NLP
+G02,～ではありません,Phủ định danh từ,Dự kiến giai đoạn NLP
+G03,～ます,Động từ lịch sự,Dự kiến giai đoạn NLP
+G04,～ません,Phủ định lịch sự,Dự kiến giai đoạn NLP
+G05,～ました,Quá khứ lịch sự,Dự kiến giai đoạn NLP
+G06,～ませんでした,Phủ định quá khứ lịch sự,Dự kiến giai đoạn NLP
+G07,～たい,Muốn làm gì,Dự kiến giai đoạn NLP
+G08,～たくない,Không muốn làm gì,Dự kiến giai đoạn NLP
+G09,～てください,Yêu cầu làm gì,Dự kiến giai đoạn NLP
+G10,～ないでください,Yêu cầu đừng làm gì,Dự kiến giai đoạn NLP
+G11,～てもいい,Được phép làm gì,Dự kiến giai đoạn NLP
+G12,～てはいけない,Không được làm gì,Dự kiến giai đoạn NLP
+G13,～ている,Đang làm / trạng thái tiếp diễn,Dự kiến giai đoạn NLP
+G14,～たことがある,Đã từng làm gì,Dự kiến giai đoạn NLP
+G15,～たほうがいい,Nên làm gì,Dự kiến giai đoạn NLP
+G16,～ないほうがいい,Không nên làm gì,Dự kiến giai đoạn NLP
+G17,～なければならない,Phải làm gì,Dự kiến giai đoạn NLP
+G18,～なくてもいい,Không cần làm gì,Dự kiến giai đoạn NLP
+G19,～ことができる,Có thể làm gì,Dự kiến giai đoạn NLP
+G20,～つもりだ,Dự định làm gì,Dự kiến giai đoạn NLP
+G21,～予定だ,Có kế hoạch làm gì,Dự kiến giai đoạn NLP
+G22,～と思う,Nghĩ rằng,Dự kiến giai đoạn NLP
+G23,～と言う,Nói rằng,Dự kiến giai đoạn NLP
+G24,～前に,Trước khi,Dự kiến giai đoạn NLP
+G25,～た後で,Sau khi,Dự kiến giai đoạn NLP
+G26,～ながら,Vừa làm việc này vừa làm việc khác,Dự kiến giai đoạn NLP
+G27,～たり～たりする,Liệt kê hoạt động tiêu biểu,Dự kiến giai đoạn NLP
+G28,～から,Vì / bởi vì,Dự kiến giai đoạn NLP
+G29,～ので,Vì / giải thích nguyên nhân,Dự kiến giai đoạn NLP
+G30,～のに,Mặc dù,Dự kiến giai đoạn NLP

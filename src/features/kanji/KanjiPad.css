@@ -1,0 +1,166 @@
+.image-kanji-pad .kanji-help {
+  margin: 0 0 12px;
+  color: #526454;
+}
+.image-kanji-pad .kanji-pad {
+  width: min(100%, 420px);
+  height: auto;
+  aspect-ratio: 1;
+  margin: 12px auto;
+  touch-action: none;
+  background-color: #fff;
+  background-image:
+    linear-gradient(
+      to right,
+      transparent calc(50% - 0.5px),
+      #e1e9e3 50%,
+      transparent calc(50% + 0.5px)
+    ),
+    linear-gradient(
+      to bottom,
+      transparent calc(50% - 0.5px),
+      #e1e9e3 50%,
+      transparent calc(50% + 0.5px)
+    );
+}
+.kanji-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}
+.kanji-tools > span {
+  font-size: 13px;
+  color: #526454;
+  margin-right: auto;
+}
+.kanji-tools button {
+  padding: 8px 10px;
+  min-height: 40px;
+  font-size: 12px;
+}
+.kanji-live-status {
+  min-height: 24px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: #526454;
+}
+.image-kanji-pad .candidate-list {
+  gap: 6px;
+  margin: 10px 0;
+}
+.image-kanji-pad .candidate-list button {
+  padding: 6px;
+  min-width: 42px;
+  min-height: 46px;
+}
+.image-kanji-pad .candidate-list button[aria-pressed="true"] {
+  background: #e6f0e9;
+  border-color: #246a55;
+  color: #174c3b;
+  box-shadow: inset 0 0 0 1px #246a55;
+}
+.kanji-suggestion-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+.kanji-suggestion-heading h3 {
+  font-size: 16px;
+}
+.kanji-word-suggestions {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.kanji-word-suggestions ul {
+  list-style: none;
+  margin: 8px 0;
+  padding: 0;
+  max-height: 230px;
+  overflow: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.kanji-word-item {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  text-align: left;
+  background: white;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  color: inherit;
+}
+.kanji-word-item:hover {
+  background: #f0f6f2;
+}
+.kanji-word-item > span {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.kanji-word-item b {
+  font-size: 21px;
+}
+.kanji-word-item span span {
+  font-size: 13px;
+  color: #526454;
+}
+.kanji-word-item small {
+  display: block;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 3px;
+}
+@media (max-width: 480px) {
+  .kanji-tools > span {
+    width: 100%;
+    text-align: center;
+    margin: 0;
+  }
+  .image-kanji-pad .candidate-list {
+    justify-content: center;
+  }
+}
+
+.kanji-modal {
+  width: min(900px, calc(100vw - 32px));
+}
+.image-kanji-pad {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 0 22px;
+}
+.image-kanji-pad .kanji-help,
+.kanji-attribution {
+  grid-column: 1/-1;
+}
+.kanji-drawing,
+.kanji-results {
+  min-width: 0;
+}
+.kanji-results-title {
+  font-size: 15px;
+  margin: 8px 0;
+}
+.kanji-word-suggestions ul {
+  max-height: 300px;
+}
+@media (max-width: 650px) {
+  .image-kanji-pad {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .image-kanji-pad .kanji-pad {
+    max-width: 340px;
+  }
+  .kanji-results-title {
+    margin-top: 12px;
+  }
+  .kanji-word-suggestions ul {
+    max-height: 200px;
+  }
+}
