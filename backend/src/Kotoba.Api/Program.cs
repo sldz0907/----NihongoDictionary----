@@ -37,7 +37,7 @@ var aiBaseUrl = builder.Configuration["AiService:BaseUrl"] ?? "http://127.0.0.1:
 builder.Services.AddHttpClient("AiService", client =>
 {
     client.BaseAddress = new Uri(aiBaseUrl);
-    client.Timeout = TimeSpan.FromSeconds(45);
+    client.Timeout = TimeSpan.FromSeconds(120);
 });
 builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
@@ -133,7 +133,7 @@ api.MapGet("/health", async (HttpContext ctx, NpgsqlDataSource source, IHttpClie
             try
             {
                 using var aiCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                aiCts.CancelAfter(TimeSpan.FromSeconds(2));
+                aiCts.CancelAfter(TimeSpan.FromSeconds(4));
                 var aiClient = httpFactory.CreateClient("AiService");
                 using var aiResp = await aiClient.GetAsync("/health", aiCts.Token);
                 if (aiResp.IsSuccessStatusCode) aiStatus = "ready";

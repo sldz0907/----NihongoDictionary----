@@ -115,7 +115,12 @@ internal static partial class LanguageEndpoints
             using var resp = await client.PostAsync("/api/ai/ocr", content, ct);
             var body = await resp.Content.ReadAsStringAsync(ct);
             if (!resp.IsSuccessStatusCode)
-                return ApiError.Result(ctx, (int)resp.StatusCode, "AI_OCR_ERROR", "Không thể nhận diện chữ trong ảnh lúc này.");
+            {
+                var status = (int)resp.StatusCode;
+                if (status is 404 or 502 or 503 or 504 or >= 520)
+                    return ApiError.Result(ctx, 503, "AI_UNAVAILABLE", "Dịch vụ AI đang tạm nghỉ.");
+                return ApiError.Result(ctx, status, "AI_OCR_ERROR", "Không thể nhận diện chữ trong ảnh lúc này.");
+            }
             return Results.Content(body, "application/json; charset=utf-8");
         }
         catch (HttpRequestException)
@@ -155,7 +160,12 @@ internal static partial class LanguageEndpoints
             using var resp = await client.PostAsync(path, content, ct);
             var body = await resp.Content.ReadAsStringAsync(ct);
             if (!resp.IsSuccessStatusCode)
-                return ApiError.Result(ctx, (int)resp.StatusCode, "AI_ERROR", "Dịch vụ AI gặp lỗi khi xử lý yêu cầu.");
+            {
+                var status = (int)resp.StatusCode;
+                if (status is 404 or 502 or 503 or 504 or >= 520)
+                    return ApiError.Result(ctx, 503, "AI_UNAVAILABLE", "Dịch vụ AI đang tạm nghỉ.");
+                return ApiError.Result(ctx, status, "AI_ERROR", "Dịch vụ AI gặp lỗi khi xử lý yêu cầu.");
+            }
             return Results.Content(body, "application/json; charset=utf-8");
         }
         catch (HttpRequestException)

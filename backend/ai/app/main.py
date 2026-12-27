@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
@@ -20,9 +21,26 @@ logging.basicConfig(
 logger = logging.getLogger("kotoba-ai")
 
 
+def _warmup_models() -> None:
+    steps = (
+        ("db", db.health),
+        ("analyzer", analyzer._ensure_loaded),
+        ("ocr", ocr_engine._ensure_loaded),
+        ("fugumt", translator._ensure_fugu),
+        ("vinai", translator._ensure_vinai),
+    )
+    for name, fn in steps:
+        try:
+            fn()
+            logger.info("Warmup finished: %s", name)
+        except Exception as exc:
+            logger.warning("Warmup skipped for %s: %s", name, exc)
+
+
 @asynccontextmanager
 async def lifespan(_app: FastAPI):
-    logger.info("Kotoba AI service starting on localhost ...")
+    logger.info("Kotoba AI service starting ...")
+    threading.Thread(target=_warmup_models, name="kotoba-warmup", daemon=True).start()
     yield
     db.close()
     logger.info("Kotoba AI service stopped.")
@@ -45,6 +63,11 @@ class TranslateRequest(BaseModel):
 
 class AnalyzeRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=4000)
+
+
+@app.get("/")
+def root():
+    return {"service": "kotoba-ai", "status": "ready"}
 
 
 @app.get("/health")

@@ -340,8 +340,10 @@ def verify_load() -> None:
 
 if __name__ == "__main__":
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    ensure_fugumt_ja2en()
     ensure_nllb()
     ensure_vinai_en2vi()
     ensure_ocr()
-    verify_load()
+    if "--no-verify" not in sys.argv:
+        verify_load()
     print("[done] All models downloaded and verified.")
