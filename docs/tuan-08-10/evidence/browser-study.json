@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "stats": {
+    "due": 1,
+    "cards": 2,
+    "nextDueAt": "2026-11-24T04:00:00+07:00",
+    "studyDays": [
+      "2026-11-23"
+    ],
+    "reviewedToday": 1,
+    "streak": 1,
+    "today": "2026-11-23"
+  },
+  "serviceWorkerPush": "synthetic notification verified",
+  "errors": []
+}

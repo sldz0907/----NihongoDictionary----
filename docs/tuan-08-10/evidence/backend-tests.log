@@ -1,0 +1,13 @@
+  Determining projects to restore...
+  All projects are up-to-date for restore.
+  Kotoba.Core -> D:\Kotoba-local\study-artifacts\bin\Kotoba.Core\debug\Kotoba.Core.dll
+  Kotoba.Infrastructure -> D:\Kotoba-local\study-artifacts\bin\Kotoba.Infrastructure\debug\Kotoba.Infrastructure.dll
+  Kotoba.Api -> D:\Kotoba-local\study-artifacts\bin\Kotoba.Api\debug\Kotoba.Api.dll
+  Kotoba.Tests -> D:\Kotoba-local\study-artifacts\bin\Kotoba.Tests\debug\Kotoba.Tests.dll
+Test run for D:\Kotoba-local\study-artifacts\bin\Kotoba.Tests\debug\Kotoba.Tests.dll (.NETCoreApp,Version=v10.0)
+VSTest version 18.0.1 (x64)
+
+Starting test execution, please wait...
+A total of 1 test files matched the specified pattern.
+
+Passed!  - Failed:     0, Passed:    22, Skipped:     0, Total:    22, Duration: 1 s - Kotoba.Tests.dll (net10.0)
