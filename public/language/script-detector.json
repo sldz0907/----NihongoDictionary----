@@ -1,1 +1,0 @@
-{"labels": ["ja", "latin", "neutral"], "width": 112, "height": 28, "trainingWindows": 14000, "heldOutWindows": 2000, "epoch": 8, "heldOutAccuracy": [0.9775000214576721, 0.9800000190734863, 0.9200000166893005]}

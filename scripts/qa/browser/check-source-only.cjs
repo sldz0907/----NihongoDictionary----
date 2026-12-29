@@ -368,13 +368,13 @@ async function draw(page, pad, strokes, touch = false) {
       baseURL: process.env.KOTOBA_TEST_URL || "http://localhost:5174",
     });
     const fp = await failure.newPage();
-    await failure.route("**/kanji-strokes.json", (r) => r.abort());
+    await failure.route("**/kanji-model/char_classifier.onnx", (r) => r.abort());
     await fp.goto("/dictionary");
     await fp.getByRole("button", { name: "Vẽ Kanji", exact: true }).click();
     const fm = fp.getByRole("dialog");
     await draw(fp, fm.getByLabel("Bảng vẽ Kanji"), mountain);
     await fm.getByRole("alert").waitFor();
-    await failure.unroute("**/kanji-strokes.json");
+    await failure.unroute("**/kanji-model/char_classifier.onnx");
     await fm
       .getByRole("button", { name: "Thử lại nhận dạng", exact: true })
       .click();

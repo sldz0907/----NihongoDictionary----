@@ -2,17 +2,12 @@ import { useRef, useState } from "react";
 import { Camera, Languages } from "lucide-react";
 import DictionaryTabs from "../dictionary/DictionaryTabs";
 import TranslationResult from "./TranslationResult";
-import {
-  AiUnavailableError,
-  translateRemote,
-  USE_SERVER_LANGUAGE,
-} from "./languageApi";
+import { translateRemote } from "./languageApi";
 import {
   TRANSLATION_LIMIT,
   JAPANESE,
   translationInputError,
 } from "./languageText";
-import { useLanguageWorker } from "./useLanguageWorker";
 
 export default function TranslationPage({ go, initialDirection, initialText }) {
   const [direction, setDirection] = useState(() => {
@@ -27,12 +22,10 @@ export default function TranslationPage({ go, initialDirection, initialText }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const abortRef = useRef(null);
-  const { run, cancel } = useLanguageWorker();
 
   function stop() {
     abortRef.current?.abort();
     abortRef.current = null;
-    cancel();
     setBusy(false);
   }
 
@@ -60,21 +53,13 @@ export default function TranslationPage({ go, initialDirection, initialText }) {
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      if (USE_SERVER_LANGUAGE) {
-        try {
-          setItems(
-            await translateRemote({
-              text,
-              direction,
-              signal: controller.signal,
-            }),
-          );
-          return;
-        } catch (remoteErr) {
-          if (!(remoteErr instanceof AiUnavailableError)) throw remoteErr;
-        }
-      }
-      setItems(await run("translate", { text, direction }));
+      setItems(
+        await translateRemote({
+          text,
+          direction,
+          signal: controller.signal,
+        }),
+      );
     } catch (failure) {
       if (failure.name !== "AbortError") setError(failure.message);
     } finally {

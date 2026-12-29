@@ -8,8 +8,6 @@ COPY public/ ./public/
 # Render supplies this public OAuth client ID at build time.
 ARG VITE_GOOGLE_CLIENT_ID
 ENV VITE_GOOGLE_CLIENT_ID=${VITE_GOOGLE_CLIENT_ID}
-ARG VITE_KOTOBA_SERVER_LANGUAGE
-ENV VITE_KOTOBA_SERVER_LANGUAGE=${VITE_KOTOBA_SERVER_LANGUAGE}
 RUN npm run build
 
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS backend

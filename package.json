@@ -7,7 +7,6 @@
     "dev": "vite --host localhost",
     "dev:all": "node scripts/dev.mjs",
     "ai:tunnel": "powershell -ExecutionPolicy Bypass -File scripts/start-ai-tunnel.ps1",
-    "host:public": "node scripts/selfhost.mjs",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
     "format": "prettier --write src package.json vite.config.js index.html",

@@ -62,9 +62,18 @@ try {
 
   if ($useNgrok) {
     $ngrokCmd = Get-Command ngrok -ErrorAction SilentlyContinue
-    $ngrok = if ($ngrokCmd) { $ngrokCmd.Source } else { 'D:\Kotoba-local\tools\ngrok.exe' }
-    if (-not (Test-Path $ngrok)) {
-      throw 'ngrok not found. Install ngrok or place ngrok.exe at D:\Kotoba-local\tools\ngrok.exe'
+    $ngrok = if ($ngrokCmd) {
+      $ngrokCmd.Source
+    } elseif (Test-Path 'D:\Kotoba-local\tools\ngrok.exe') {
+      'D:\Kotoba-local\tools\ngrok.exe'
+    } elseif (Test-Path (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links\ngrok.exe')) {
+      Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Links\ngrok.exe'
+    } else {
+      Get-ChildItem -Path (Join-Path $env:LOCALAPPDATA 'Microsoft\WinGet\Packages\Ngrok.Ngrok_*') -Filter 'ngrok.exe' -Recurse -ErrorAction SilentlyContinue |
+        Select-Object -First 1 -ExpandProperty FullName
+    }
+    if (-not $ngrok -or -not (Test-Path $ngrok)) {
+      throw 'ngrok not found. Install via winget (Ngrok.Ngrok) or place ngrok.exe at D:\Kotoba-local\tools\ngrok.exe'
     }
 
     $localNgrokConfig = Join-Path $env:LOCALAPPDATA 'ngrok\ngrok.yml'

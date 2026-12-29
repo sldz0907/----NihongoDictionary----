@@ -8,18 +8,10 @@ import {
   X,
 } from "lucide-react";
 import CameraCapture from "./CameraCapture";
-import TranslationResult from "./TranslationResult";
 import { IMAGE_TYPES, openAnalysisImage } from "./analysisImage";
-import { vocabularyInText } from "./analysisVocabulary";
 import { extractJapanese } from "./japaneseText";
-import {
-  AiUnavailableError,
-  analyzeRemote,
-  ocrRemote,
-  USE_SERVER_LANGUAGE,
-} from "./languageApi";
-import { ANALYSIS_LIMIT, grammarInText } from "./languageText";
-import { useLanguageWorker } from "./useLanguageWorker";
+import { analyzeRemote, ocrRemote } from "./languageApi";
+import { ANALYSIS_LIMIT } from "./languageText";
 
 function MiniLookupPopover({ state, onClose }) {
   const ref = useRef(null);
@@ -233,59 +225,6 @@ function InteractiveSentence({ sentence, sentenceIndex, activeKey, onSelect }) {
   );
 }
 
-function LocalLookups({ grammar, vocabulary, vocabularyError }) {
-  return (
-    <div className="language-grid analysis-results">
-      <section className="panel language-panel">
-        <h2>Mẫu ngữ pháp</h2>
-        {grammar.length ? (
-          <ul className="analysis-matches">
-            {grammar.map(({ item, text }) => (
-              <li key={item.id}>
-                <strong lang="ja">{item.title}</strong>{" "}
-                <span className="grammar-level">{item.level}</span>
-                <p>{item.meaning}</p>
-                <p className="small muted">
-                  {item.structure} · <span lang="ja">{text}</span>
-                </p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          <p className="muted">Chưa thấy mẫu nào trong kho ngữ pháp Kotoba.</p>
-        )}
-      </section>
-      <section className="panel language-panel">
-        <h2>Gợi ý từ vựng</h2>
-        {vocabularyError && <p className="notice">{vocabularyError}</p>}
-        {vocabulary.length ? (
-          <ul className="analysis-matches">
-            {vocabulary.map(({ word, reading, meaning, meaningLanguage }) => (
-              <li key={word}>
-                <a
-                  href={`/dictionary?${new URLSearchParams({ q: word, direction: "ja" })}`}
-                  lang="ja"
-                >
-                  {word}
-                </a>
-                {reading && reading !== word && (
-                  <span className="small muted" lang="ja">
-                    {" "}
-                    {reading}
-                  </span>
-                )}
-                <p lang={meaningLanguage}>{meaning}</p>
-              </li>
-            ))}
-          </ul>
-        ) : (
-          !vocabularyError && <p className="muted">Chưa thấy mục từ phù hợp.</p>
-        )}
-      </section>
-    </div>
-  );
-}
-
 function AnalysisResults({ result }) {
   const [popover, setPopover] = useState(null);
 
@@ -296,54 +235,45 @@ function AnalysisResults({ result }) {
   }
 
   return (
-    <>
-      <section className="panel language-panel reading-results-panel">
-        <div className="reading-results-header">
-          <h2>Kết quả phân tích</h2>
-          {result.remoteSentences?.length > 0 && (
-            <div className="reading-legend" aria-hidden="true">
-              <span>
-                <i className="legend-dot dot-vocab" /> Từ vựng
-              </span>
-              <span>
-                <i className="legend-dot dot-grammar" /> Ngữ pháp
-              </span>
-            </div>
-          )}
-        </div>
-
-        {result.translationError ? (
-          <p className="notice error">{result.translationError}</p>
-        ) : result.remoteSentences?.length ? (
-          <ol className="reading-list">
-            {result.remoteSentences.map((sent, idx) => (
-              <li key={idx} className="reading-item">
-                <InteractiveSentence
-                  sentence={sent}
-                  sentenceIndex={idx}
-                  activeKey={popover?.key}
-                  onSelect={handleSelect}
-                />
-                {sent.translation && (
-                  <p className="reading-translation" lang="vi">
-                    {sent.translation}
-                  </p>
-                )}
-              </li>
-            ))}
-          </ol>
-        ) : (
-          <TranslationResult
-            items={result.translation}
-            direction="ja"
-            showSource
-          />
+    <section className="panel language-panel reading-results-panel">
+      <div className="reading-results-header">
+        <h2>Kết quả phân tích</h2>
+        {result.remoteSentences?.length > 0 && (
+          <div className="reading-legend" aria-hidden="true">
+            <span>
+              <i className="legend-dot dot-vocab" /> Từ vựng
+            </span>
+            <span>
+              <i className="legend-dot dot-grammar" /> Ngữ pháp
+            </span>
+          </div>
         )}
+      </div>
 
-        <MiniLookupPopover state={popover} onClose={() => setPopover(null)} />
-      </section>
-      {result.grammar && <LocalLookups {...result} />}
-    </>
+      {result.remoteSentences?.length ? (
+        <ol className="reading-list">
+          {result.remoteSentences.map((sent, idx) => (
+            <li key={idx} className="reading-item">
+              <InteractiveSentence
+                sentence={sent}
+                sentenceIndex={idx}
+                activeKey={popover?.key}
+                onSelect={handleSelect}
+              />
+              {sent.translation && (
+                <p className="reading-translation" lang="vi">
+                  {sent.translation}
+                </p>
+              )}
+            </li>
+          ))}
+        </ol>
+      ) : (
+        <p className="muted">Không có câu tiếng Nhật để phân tích.</p>
+      )}
+
+      <MiniLookupPopover state={popover} onClose={() => setPopover(null)} />
+    </section>
   );
 }
 
@@ -363,7 +293,6 @@ export default function AnalysisPage({ go }) {
   const nativeCapture = useRef(null);
   const sequence = useRef(0);
   const abortRef = useRef(null);
-  const { run, cancel } = useLanguageWorker();
 
   useEffect(
     () => () => {
@@ -380,14 +309,12 @@ export default function AnalysisPage({ go }) {
     sequence.current++;
     abortRef.current?.abort();
     abortRef.current = null;
-    cancel();
     setTask("");
   }
 
   async function select(file) {
     if (!file) return;
     abortRef.current?.abort();
-    cancel();
     const id = ++sequence.current;
     setTask("");
     setOpeningImage(true);
@@ -433,23 +360,11 @@ export default function AnalysisPage({ go }) {
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      let output;
-      if (USE_SERVER_LANGUAGE) {
-        try {
-          output = await ocrRemote({
-            file: image.file,
-            turns,
-            crop: crop / 100,
-            signal: controller.signal,
-          });
-        } catch (remoteErr) {
-          if (!(remoteErr instanceof AiUnavailableError)) throw remoteErr;
-        }
-      }
-      output ??= await run("ocr", {
+      const output = await ocrRemote({
         file: image.file,
         turns,
         crop: crop / 100,
+        signal: controller.signal,
       });
       if (id !== sequence.current) return;
       const japanese = extractJapanese(output.text);
@@ -492,33 +407,12 @@ export default function AnalysisPage({ go }) {
     const controller = new AbortController();
     abortRef.current = controller;
     try {
-      if (USE_SERVER_LANGUAGE) {
-        try {
-          const data = await analyzeRemote({
-            text: japanese,
-            signal: controller.signal,
-          });
-          if (id !== sequence.current) return;
-          setResult({ remoteSentences: data.sentences || [], translation: [] });
-          return;
-        } catch (remoteErr) {
-          if (!(remoteErr instanceof AiUnavailableError)) throw remoteErr;
-        }
-      }
-
-      const grammar = grammarInText(japanese);
-      const [translation, vocabulary] = await Promise.allSettled([
-        run("translateDocument", { text: japanese }),
-        vocabularyInText(japanese),
-      ]);
-      if (id !== sequence.current) return;
-      setResult({
-        remoteSentences: [],
-        grammar,
-        translation: translation.value ?? [],
-        translationError: translation.reason?.message,
-        vocabulary: vocabulary.value ?? [],
+      const data = await analyzeRemote({
+        text: japanese,
+        signal: controller.signal,
       });
+      if (id !== sequence.current) return;
+      setResult({ remoteSentences: data.sentences || [] });
     } catch (err) {
       if (id === sequence.current && err.name !== "AbortError") {
         setTextError(err.message);
