@@ -41,6 +41,7 @@ builder.Services.AddHttpClient("AiService", client =>
 {
     client.BaseAddress = aiUri ?? new Uri("http://127.0.0.1:8001");
     client.Timeout = TimeSpan.FromSeconds(120);
+    client.DefaultRequestHeaders.TryAddWithoutValidation("ngrok-skip-browser-warning", "1");
 });
 builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
@@ -70,9 +71,9 @@ builder.Services.AddAntiforgery(o =>
     o.Cookie.SameSite = SameSiteMode.Strict;
 });
 var app = builder.Build();
-if (builder.Configuration["RENDER"] == "true")
+if (builder.Configuration["RENDER"] == "true" || builder.Configuration["KOTOBA_HTTPS_PROXY"] == "true")
 {
-    // Render redirects public HTTP traffic to HTTPS before proxying it to Kestrel.
+    // Reverse proxies (Render, Cloudflare Tunnel, ngrok) terminate TLS before proxying HTTP to Kestrel.
     app.Use((context, next) =>
     {
         context.Request.Scheme = "https";

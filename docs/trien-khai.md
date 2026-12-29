@@ -10,8 +10,21 @@
 | `Google__ClientId` | Client ID web ở Google Cloud dùng để xác minh đăng nhập. |
 | `VITE_GOOGLE_CLIENT_ID` | Cùng Client ID, được truyền khi build frontend. |
 | `DataProtection__KeyRingPath` | Đường dẫn có quyền ghi trên đĩa lưu trữ bền vững nếu cần duy trì phiên đăng nhập qua các lần thay container. |
-| `AiService__BaseUrl` | URL công khai của AI backend (ví dụ Cloudflare Quick Tunnel khi chạy `npm run ai:tunnel` trên máy cá nhân). |
+| `AiService__BaseUrl` | URL công khai của AI backend (khuyên dùng **ngrok Static Domain** cố định `https://<domain>.ngrok-free.app` khi chạy `npm run ai:tunnel` trên máy cá nhân; dán 1 lần duy nhất). |
 | `VITE_KOTOBA_SERVER_LANGUAGE` | Đặt `1` (hoặc `true`) khi build frontend để ưu tiên gọi dịch câu / OCR / phân tích qua backend API thay vì chỉ chạy cục bộ trên trình duyệt. |
+
+### Kết nối Render với AI cá nhân bằng ngrok Static Domain cố định (khuyên dùng)
+
+1. Tạo tài khoản miễn phí tại [dashboard.ngrok.com](https://dashboard.ngrok.com/signup) → lấy **Your Authtoken** và tạo 1 tên miền cố định miễn phí tại **Domains → New Domain**.
+2. Thêm 2 dòng vào `backend/ai/.env.local` (tệp cục bộ không đẩy lên Git):
+   ```env
+   NGROK_AUTHTOKEN=<your-authtoken>
+   NGROK_DOMAIN=<ten-co-dinh>.ngrok-free.app
+   ```
+3. Đặt **`AiService__BaseUrl=https://<ten-co-dinh>.ngrok-free.app`** trên Render **1 lần duy nhất**. Backend ASP.NET Core tự gửi header `ngrok-skip-browser-warning: 1` nên không bao giờ hiện trang cảnh báo *Visit Site*.
+4. Mỗi khi muốn bật AI cá nhân, chạy `npm run ai:tunnel` (nếu bỏ trống `NGROK_DOMAIN`, script tự rơi về Cloudflare Quick Tunnel).
+
+**Tự động cập nhật khi sửa code:** mọi lệnh `git push origin main` sẽ tự deploy giao diện React + ASP.NET Core 10 lên Render; thay đổi trong `backend/ai/` có hiệu lực ngay khi khởi động lại `npm run ai:tunnel` mà không cần đổi URL.
 
 Khi tạo web service trên Render, chọn Docker, đặt đường dẫn Dockerfile là `./Dockerfile` và đường dẫn kiểm tra là `/api/v1/health`. Dịch vụ dùng biến `PORT` của nền tảng. Khi có migration EF Core mới, chạy `dotnet import/Kotoba.Import.dll migrate` (qua Pre-Deploy command hoặc chạy trực tiếp bằng `DATABASE_URL`). Khai báo URL HTTPS của website trong **Authorized JavaScript origins** của Google OAuth Client. [Tài liệu Docker trên Render](https://render.com/docs/docker) · [Tài liệu Google Identity Services](https://developers.google.com/identity/gsi/web/guides/get-google-api-clientid).
 
@@ -30,3 +43,15 @@ Chuẩn bị một PostgreSQL riêng cho Kotoba. Sau khi migration thành công,
 Để nạp bảng ngữ pháp, cài `psycopg[binary]`, đặt `KOTOBA_DB_DSN` bằng chuỗi kết nối PostgreSQL của môi trường triển khai rồi chạy `python backend/data/grammar/seed_grammar.py` từ một bản checkout riêng. Script cập nhật hai tệp JSON ngữ pháp cùng lúc với việc nạp dữ liệu.
 
 Sau khi có địa chỉ HTTPS, kiểm tra `/api/v1/health`, kết quả tra `日本` và `ăn`, rồi thử tải ảnh Nhật–Việt và dịch một câu ở hai chiều. Kiểm tra Google đăng nhập và lưu thẻ bằng tài khoản thử nghiệm.
+
+## Tự host trọn bộ trên máy cá nhân (không dùng Render)
+
+Nếu không muốn dùng Render hoặc bị giới hạn RAM miễn phí, chạy trọn bộ PostgreSQL + Python AI (`8001`) + React (`dist/` bật `VITE_KOTOBA_SERVER_LANGUAGE=1`) + ASP.NET Core 10 (`8080`) và mở ra HTTPS công khai qua Cloudflare Tunnel bằng 1 lệnh:
+
+```powershell
+npm run host:public
+```
+
+- Lệnh hỗ trợ `--skip-build` (dùng lại `dist/` và `Kotoba.Api.dll` đã build) và `--port <số cổng>` (mặc định `8080`).
+- Mặc định dùng Cloudflare Quick Tunnel (cấp URL `https://*.trycloudflare.com` tạm thời). Nếu có tên miền riêng trên Cloudflare, đặt biến môi trường `CLOUDFLARED_TUNNEL_TOKEN` để dùng Named Tunnel với tên miền cố định.
+- Lưu ý: tắt máy tính hoặc đóng cửa sổ lệnh sẽ tắt trang web công khai. Nếu muốn dùng Google Sign-In trên URL tạm, cần khai báo origin tương ứng trong **Authorized JavaScript origins** của Google OAuth Client.
