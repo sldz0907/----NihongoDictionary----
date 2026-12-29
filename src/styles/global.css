@@ -216,14 +216,25 @@ svg {
 
 .brand {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  text-align: left;
+  margin: 0 6px 34px;
+  padding: 4px 2px;
+  color: var(--dark);
+}
+
+.brand-top {
+  display: flex;
   align-items: center;
   gap: 12px;
-  text-align: left;
-  margin: 0 6px 38px;
-  padding: 4px 2px;
-  font-size: 1.65rem;
+}
+
+.brand-name {
+  font-size: 2rem;
   font-weight: 800;
-  line-height: 1.05;
+  line-height: 1;
   letter-spacing: -0.04em;
   color: var(--dark);
 }
@@ -253,11 +264,12 @@ svg {
 
 .brand-caption {
   display: block;
-  margin-top: 4px;
-  font-size: 0.7rem;
+  margin-top: 0;
+  font-size: 0.72rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.13em;
   color: var(--muted);
+  white-space: nowrap;
 }
 
 .nav-label {

@@ -196,12 +196,13 @@ export default function App() {
           onClick={() => go("search")}
           aria-label="Kotoba — trang tra từ"
         >
-          <span className="brand-mark">
-            言<span>•</span>
+          <span className="brand-top">
+            <span className="brand-mark">
+              言<span>•</span>
+            </span>
+            <span className="brand-name">kotoba</span>
           </span>
-          <span>
-            kotoba<span className="brand-caption">TỪNG TỪ, MỖI NGÀY</span>
-          </span>
+          <span className="brand-caption">TỪNG TỪ, MỖI NGÀY</span>
         </button>
         <div className="nav-label">TỪ ĐIỂN TIẾNG NHẬT</div>
         <nav>
