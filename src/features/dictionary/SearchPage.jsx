@@ -72,9 +72,10 @@ export default function SearchPage({
       <h1>Tra từ điển</h1>
       <DictionaryTabs active={mode} go={go} />
       {mode === "kanjiLookup" ? (
-        <section className="panel">
+        <section className="panel kanji-lookup-panel">
           <h2>Tra Hán tự</h2>
           <form
+            className="kanji-lookup-form"
             onSubmit={(e) => {
               e.preventDefault();
               const char = new FormData(e.currentTarget)
@@ -83,8 +84,8 @@ export default function SearchPage({
               if (char && [...char].length === 1) go("kanji", char);
             }}
           >
-            <label>
-              Chữ Hán{" "}
+            <label className="kanji-lookup-input-wrap">
+              <span>Chữ Hán</span>
               <input
                 aria-label="Chữ Hán cần tra"
                 name="character"
@@ -92,13 +93,15 @@ export default function SearchPage({
                 maxLength={2}
                 placeholder="例：日"
               />
-            </label>{" "}
-            <button className="primary">Xem chữ Hán</button>
+            </label>
+            <div className="kanji-lookup-actions">
+              <button className="primary">Xem chữ Hán</button>
+              <button type="button" className="secondary" onClick={onDraw}>
+                <Pencil size={15} />
+                Vẽ Kanji
+              </button>
+            </div>
           </form>
-          <button className="secondary" onClick={onDraw}>
-            <Pencil size={15} />
-            Vẽ Kanji
-          </button>
         </section>
       ) : (
         <>

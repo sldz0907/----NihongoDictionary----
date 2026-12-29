@@ -31,8 +31,6 @@ internal static class HistoryEndpoints
                 INSERT INTO auth.lookup_history(user_id,entry_id) SELECT @user,@entry
                 WHERE EXISTS(SELECT 1 FROM dictionary.published_senses WHERE entry_id=@entry)
                 ON CONFLICT(user_id,entry_id) DO UPDATE SET opened_at=now();
-                DELETE FROM auth.lookup_history WHERE user_id=@user AND entry_id NOT IN
-                (SELECT entry_id FROM auth.lookup_history WHERE user_id=@user ORDER BY opened_at DESC LIMIT 30);
                 """,connection,tx);
             cmd.Parameters.AddWithValue("user",User(ctx));cmd.Parameters.AddWithValue("entry",entryId);
             await cmd.ExecuteNonQueryAsync(ct);await tx.CommitAsync(ct);return Results.NoContent();

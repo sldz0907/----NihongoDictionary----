@@ -24,6 +24,7 @@ import ReviewPage from "../features/study/ReviewPage";
 import AnalysisPage from "../features/language/AnalysisPage";
 import GrammarPage from "../features/language/GrammarPage";
 import TranslationPage from "../features/language/TranslationPage";
+import ProfilePage from "../features/account/ProfilePage";
 import { learning } from "../features/study/learningApi";
 import "../features/study/study.css";
 import "../features/language/language.css";
@@ -310,7 +311,7 @@ export default function App() {
             (accountBusy ? (
               <p role="status">Đang kiểm tra tài khoản…</p>
             ) : !user ? (
-              <section className="panel">
+              <section className="panel auth-gate-panel">
                 <h1>Đăng nhập để học với bộ thẻ</h1>
                 <p>Bộ thẻ và lịch ôn được lưu riêng theo tài khoản.</p>
                 <GoogleSignIn
@@ -334,49 +335,18 @@ export default function App() {
               />
             ))}
           {["profile", "login"].includes(route.page) && (
-            <section className="panel login-page">
-              <h1>{user ? "Tài khoản" : "Đăng nhập Google"}</h1>
-              {accountBusy ? (
-                <p role="status">Đang kiểm tra tài khoản…</p>
-              ) : user ? (
-                <>
-                  <h2>{user.displayName}</h2>
-                  {user.email && <p>{user.email}</p>}
-                  <p>Lịch sử mở mục từ được lưu theo tài khoản của bạn.</p>
-                  {study && (
-                    <>
-                      <p>
-                        {study.cards} thẻ đã lưu · {study.due} thẻ đến hạn ·{" "}
-                        {study.reviewedToday} lượt ôn hôm nay.
-                      </p>
-                      <p>
-                        {study.streak} ngày học liên tiếp ·{" "}
-                        {study.studyDays?.length || 0} ngày đã học.
-                      </p>
-                    </>
-                  )}
-                  <button className="secondary" onClick={logout}>
-                    Đăng xuất
-                  </button>
-                </>
-              ) : (
-                <>
-                  <p>Đăng nhập để giữ lịch sử tra từ trên các thiết bị.</p>
-                  <GoogleSignIn onSuccess={login} />
-                  <button className="text-button" onClick={() => go("search")}>
-                    Tiếp tục tra từ không đăng nhập
-                  </button>
-                </>
-              )}
-              {accountError && (
-                <p role="alert" className="notice error">
-                  {accountError}
-                </p>
-              )}
-            </section>
+            <ProfilePage
+              user={user}
+              study={study}
+              accountBusy={accountBusy}
+              accountError={accountError}
+              onLogin={login}
+              onLogout={logout}
+              go={go}
+            />
           )}
           {!titles[route.page] && (
-            <section className="panel">
+            <section className="panel not-found-panel">
               <h1>Không tìm thấy trang</h1>
               <button className="secondary" onClick={() => go("search")}>
                 Về tra từ

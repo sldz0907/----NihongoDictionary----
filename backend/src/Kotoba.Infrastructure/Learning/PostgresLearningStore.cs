@@ -168,16 +168,28 @@ public sealed class PostgresLearningStore(NpgsqlDataSource db,IDictionaryStore d
               SELECT s.* FROM study.card_schedules s JOIN study.cards c ON c.id=s.card_id
               WHERE s.user_id=@user AND (@deck::uuid IS NULL OR c.deck_id=@deck)
             )
-            SELECT jsonb_build_object('cards',(SELECT count(*) FROM schedules),
-            'due',(SELECT count(*) FROM schedules s WHERE {ReviewEligibility.Sql}),
-            'nextDueAt',(SELECT min(s.due_at) FROM schedules s WHERE NOT {ReviewEligibility.Sql}),
-            'timeZone',@zone,
-            'reviewedToday',coalesce((SELECT review_count FROM study.review_days WHERE user_id=@user AND local_day=@day),0),
-            'studyDays',coalesce((SELECT jsonb_agg(local_day ORDER BY local_day DESC) FROM
-                (SELECT local_day FROM study.review_days WHERE user_id=@user ORDER BY local_day DESC LIMIT 3660) d),'[]'))::text
-            """,connection);Args(cmd,("user",user),("deck",deck),("now",now),("learnAhead",ReviewEligibility.Cutoff(now)),("day",today),("zone",zone.Id));var raw=await Read<JsonElement>(cmd,ct);
+            SELECT jsonb_build_object(
+              'cards',(SELECT count(*) FROM schedules),
+              'decks',(SELECT count(*) FROM study.decks WHERE user_id=@user),
+              'due',(SELECT count(*) FROM schedules s WHERE {ReviewEligibility.Sql}),
+              'nextDueAt',(SELECT min(s.due_at) FROM schedules s WHERE NOT {ReviewEligibility.Sql}),
+              'timeZone',@zone,
+              'reviewedToday',coalesce((SELECT review_count FROM study.review_days WHERE user_id=@user AND local_day=@day),0),
+              'totalReviews',coalesce((SELECT sum(review_count) FROM study.review_days WHERE user_id=@user),0),
+              'lookupCount',(SELECT count(*) FROM auth.lookup_history WHERE user_id=@user),
+              'dailyReviews',coalesce((SELECT jsonb_agg(jsonb_build_object('date',to_char(local_day,'YYYY-MM-DD'),'count',review_count) ORDER BY local_day ASC) FROM
+                  (SELECT local_day,review_count FROM study.review_days WHERE user_id=@user AND local_day>=@chartStart ORDER BY local_day ASC) r),'[]'),
+              'studyDays',coalesce((SELECT jsonb_agg(local_day ORDER BY local_day DESC) FROM
+                  (SELECT local_day FROM study.review_days WHERE user_id=@user ORDER BY local_day DESC LIMIT 3660) d),'[]'))::text
+            """,connection);Args(cmd,("user",user),("deck",deck),("now",now),("learnAhead",ReviewEligibility.Cutoff(now)),("day",today),("chartStart",today.AddDays(-89)),("zone",zone.Id));var raw=await Read<JsonElement>(cmd,ct);
         var days=raw.GetProperty("studyDays").EnumerateArray().Select(d=>DateOnly.Parse(d.GetString()!,System.Globalization.CultureInfo.InvariantCulture)).ToHashSet();
         var cursor=days.Contains(today)?today:today.AddDays(-1);var streak=0;while(days.Contains(cursor)){streak++;cursor=cursor.AddDays(-1);}
-        var result=System.Text.Json.Nodes.JsonNode.Parse(raw.GetRawText())!;result["streak"]=streak;result["today"]=today.ToString("yyyy-MM-dd");return JsonSerializer.SerializeToElement(result,Json);
+        var longestStreak=0;var run=0;DateOnly? prevDay=null;
+        foreach(var d in days.OrderBy(x=>x)){run=prevDay is not null && d==prevDay.Value.AddDays(1)?run+1:1;if(run>longestStreak)longestStreak=run;prevDay=d;}
+        var result=System.Text.Json.Nodes.JsonNode.Parse(raw.GetRawText())!;
+        result["streak"]=streak;
+        result["longestStreak"]=longestStreak;
+        result["today"]=today.ToString("yyyy-MM-dd");
+        return JsonSerializer.SerializeToElement(result,Json);
     }
 }
