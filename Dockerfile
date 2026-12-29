@@ -31,4 +31,4 @@ COPY --from=backend /publish/import ./import/
 COPY --from=frontend /source/dist ./wwwroot/
 EXPOSE 8080
 USER $APP_UID
-ENTRYPOINT ["/bin/sh", "-c", "dotnet import/Kotoba.Import.dll migrate && exec dotnet Kotoba.Api.dll"]
+ENTRYPOINT ["dotnet", "Kotoba.Api.dll"]

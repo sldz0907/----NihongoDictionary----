@@ -1,5 +1,10 @@
+const serverLanguageFlag = String(
+  import.meta.env.VITE_KOTOBA_SERVER_LANGUAGE ?? "",
+)
+  .trim()
+  .toLowerCase();
 export const USE_SERVER_LANGUAGE =
-  import.meta.env.VITE_KOTOBA_SERVER_LANGUAGE === "1";
+  serverLanguageFlag === "1" || serverLanguageFlag === "true";
 
 export class AiUnavailableError extends Error {
   constructor(message = "Dịch vụ AI tạm thời không khả dụng.") {

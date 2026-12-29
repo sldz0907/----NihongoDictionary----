@@ -79,16 +79,28 @@ try {
 
   if (-not $tunnelUrl) { throw 'Timed out waiting for trycloudflare.com URL.' }
 
+  $renderHealthUrl = if ($env:KOTOBA_RENDER_HEALTH_URL) { $env:KOTOBA_RENDER_HEALTH_URL } else { 'https://kotoba-dht9.onrender.com/api/v1/health' }
+
   Write-Host ''
   Write-Host '============================================================' -ForegroundColor Green
   Write-Host "  Tunnel URL (AiService__BaseUrl): $tunnelUrl" -ForegroundColor Cyan
   Write-Host '  Update on Render Env:' -ForegroundColor Yellow
   Write-Host '    https://dashboard.render.com/web/srv-dcocvvqvcj2c7384f0p0/env' -ForegroundColor White
+  Write-Host '  Quick check after update:' -ForegroundColor Yellow
+  Write-Host '    https://kotoba-dht9.onrender.com/api/v1/health/ai' -ForegroundColor White
+  Write-Host "  Render keep-alive: HEAD $renderHealthUrl every 5 min" -ForegroundColor Gray
   Write-Host '  Press Ctrl+C to stop AI server and tunnel.' -ForegroundColor Gray
   Write-Host '============================================================' -ForegroundColor Green
   Write-Host ''
 
+  $lastKeepAlive = [DateTime]::MinValue
   while (-not $cfProc.HasExited) {
+    if (([DateTime]::UtcNow - $lastKeepAlive).TotalSeconds -ge 300) {
+      $lastKeepAlive = [DateTime]::UtcNow
+      try {
+        Invoke-WebRequest -Uri $renderHealthUrl -Method Head -UseBasicParsing -TimeoutSec 10 | Out-Null
+      } catch { }
+    }
     Start-Sleep -Seconds 2
   }
 } finally {

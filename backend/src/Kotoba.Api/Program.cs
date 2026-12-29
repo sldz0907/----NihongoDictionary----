@@ -33,10 +33,13 @@ builder.Services.AddSingleton(TimeProvider.System);
 builder.Services.AddSingleton<PostgresLearningStore>();
 builder.Services.AddSingleton<IUserStore, PostgresUserStore>();
 builder.Services.AddSingleton<IGoogleIdentityVerifier>(_ => new GoogleIdentityVerifier(builder.Configuration["Google:ClientId"] ?? ""));
-var aiBaseUrl = builder.Configuration["AiService:BaseUrl"] ?? "http://127.0.0.1:8001";
+var aiBaseUrl = builder.Configuration["AiService:BaseUrl"]?.Trim();
+if (string.IsNullOrWhiteSpace(aiBaseUrl)) aiBaseUrl = "http://127.0.0.1:8001";
+var aiConfigured = Uri.TryCreate(aiBaseUrl, UriKind.Absolute, out var aiUri)
+    && !aiUri.IsLoopback;
 builder.Services.AddHttpClient("AiService", client =>
 {
-    client.BaseAddress = new Uri(aiBaseUrl);
+    client.BaseAddress = aiUri ?? new Uri("http://127.0.0.1:8001");
     client.Timeout = TimeSpan.FromSeconds(120);
 });
 builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
@@ -121,30 +124,34 @@ app.Use(async (context, next) =>
 app.UseAuthentication();
 app.UseAuthorization();
 var api = app.MapGroup("/api/v1");
-api.MapGet("/health", async (HttpContext ctx, NpgsqlDataSource source, IHttpClientFactory httpFactory, CancellationToken ct) =>
+api.MapMethods("/ping", ["GET", "HEAD"], (HttpContext ctx) =>
+    HttpMethods.IsHead(ctx.Request.Method) ? Results.Ok() : Results.Ok(new { status = "ok" }));
+api.MapMethods("/health", ["GET", "HEAD"], async (HttpContext ctx, NpgsqlDataSource source, CancellationToken ct) =>
 {
     try
     {
         await using var command = source.CreateCommand("SELECT to_regclass('dictionary.published_senses') IS NOT NULL AND to_regclass('auth.users') IS NOT NULL AND to_regclass('study.card_schedules') IS NOT NULL");
         command.CommandTimeout = 3;
         if (await command.ExecuteScalarAsync(ct) is true)
-        {
-            var aiStatus = "unavailable";
-            try
-            {
-                using var aiCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
-                aiCts.CancelAfter(TimeSpan.FromSeconds(4));
-                var aiClient = httpFactory.CreateClient("AiService");
-                using var aiResp = await aiClient.GetAsync("/health", aiCts.Token);
-                if (aiResp.IsSuccessStatusCode) aiStatus = "ready";
-            }
-            catch (Exception) { }
-            return Results.Ok(new { status = "ready", ai = aiStatus });
-        }
+            return HttpMethods.IsHead(ctx.Request.Method) ? Results.Ok() : Results.Ok(new { status = "ready" });
     }
     catch (NpgsqlException) { }
     catch (TimeoutException) { }
     return ApiError.Result(ctx, 503, "DB_UNAVAILABLE", "Cơ sở dữ liệu chưa sẵn sàng.");
+});
+api.MapGet("/health/ai", async (IHttpClientFactory httpFactory, CancellationToken ct) =>
+{
+    var aiStatus = "unavailable";
+    try
+    {
+        using var aiCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
+        aiCts.CancelAfter(TimeSpan.FromSeconds(3));
+        var aiClient = httpFactory.CreateClient("AiService");
+        using var aiResp = await aiClient.GetAsync("/health", aiCts.Token);
+        if (aiResp.IsSuccessStatusCode) aiStatus = "ready";
+    }
+    catch (Exception) { }
+    return Results.Ok(new { status = aiStatus, configured = aiConfigured });
 });
 api.MapAuth();
 api.MapDictionary();

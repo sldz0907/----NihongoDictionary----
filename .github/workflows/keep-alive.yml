@@ -2,7 +2,7 @@ name: Keep Kotoba Alive
 
 on:
   schedule:
-    - cron: "*/10 * * * *"
+    - cron: "*/5 * * * *"
   workflow_dispatch:
 
 permissions: {}
@@ -18,6 +18,6 @@ jobs:
     steps:
       - name: Ping Kotoba health endpoint
         run: |
-          curl --fail --silent --show-error --max-time 75 --retry 2 --retry-delay 5 \
+          curl --fail --silent --show-error --max-time 60 --retry 2 --retry-delay 5 \
             "https://kotoba-dht9.onrender.com/api/v1/health"
           echo ""
