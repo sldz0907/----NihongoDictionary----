@@ -23,6 +23,31 @@ VINAI_EN2VI_DIR = MODELS_DIR / "vinai-en2vi-ct2"
 OCR_DIR = MODELS_DIR / "ocr"
 
 
+def ensure_ppocrv5() -> Path:
+    OCR_DIR.mkdir(parents=True, exist_ok=True)
+    targets = [
+        ("PaddlePaddle/PP-OCRv5_mobile_det_onnx", "inference.onnx", OCR_DIR / "ppocrv5_mobile_det.onnx"),
+        ("PaddlePaddle/PP-OCRv5_mobile_rec_onnx", "inference.onnx", OCR_DIR / "ppocrv5_mobile_rec.onnx"),
+        ("PaddlePaddle/PP-OCRv5_server_rec_onnx", "inference.onnx", OCR_DIR / "ppocrv5_server_rec.onnx"),
+        ("PaddlePaddle/PP-OCRv5_server_rec_onnx", "inference.yml", OCR_DIR / "ppocrv5_server_rec.yml"),
+    ]
+    for repo, remote, dest in targets:
+        if not dest.exists():
+            print(f"[ocr-v5] Downloading {repo}/{remote} ...")
+            cached = hf_hub_download(repo_id=repo, filename=remote)
+            shutil.copy2(cached, dest)
+    yml_path = OCR_DIR / "ppocrv5_server_rec.yml"
+    dict_path = OCR_DIR / "ppocrv5_dict.txt"
+    if yml_path.exists() and not dict_path.exists():
+        import yaml
+
+        cfg = yaml.safe_load(yml_path.read_text(encoding="utf-8"))
+        chars = cfg["PostProcess"]["character_dict"]
+        dict_path.write_text("\n".join(str(c) for c in chars) + "\n", encoding="utf-8")
+        print(f"[ocr-v5] Wrote {len(chars)} tokens to {dict_path.name}")
+    return OCR_DIR
+
+
 def ensure_fugumt_ja2en() -> Path:
     FUGUMT_JA2EN_DIR.mkdir(parents=True, exist_ok=True)
     if (FUGUMT_JA2EN_DIR / "model.bin").exists() and (FUGUMT_JA2EN_DIR / "source.spm").exists():
@@ -340,6 +365,7 @@ def verify_load() -> None:
 
 if __name__ == "__main__":
     os.environ.setdefault("HF_HUB_DISABLE_SYMLINKS_WARNING", "1")
+    ensure_ppocrv5()
     ensure_fugumt_ja2en()
     ensure_nllb()
     ensure_vinai_en2vi()

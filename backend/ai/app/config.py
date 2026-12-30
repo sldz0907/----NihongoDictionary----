@@ -15,6 +15,10 @@ VINAI_EN2VI_DIR = Path(
     os.getenv("KOTOBA_VINAI_EN2VI_DIR", str(MODELS_DIR / "vinai-en2vi-ct2"))
 )
 OCR_DIR = Path(os.getenv("KOTOBA_OCR_DIR", str(MODELS_DIR / "ocr")))
+OCR_V5_DET = OCR_DIR / "ppocrv5_mobile_det.onnx"
+OCR_V5_REC_MOBILE = OCR_DIR / "ppocrv5_mobile_rec.onnx"
+OCR_V5_REC_SERVER = OCR_DIR / "ppocrv5_server_rec.onnx"
+OCR_V5_DICT = OCR_DIR / "ppocrv5_dict.txt"
 
 CPU_INTRA_THREADS = int(os.getenv("KOTOBA_CPU_INTRA_THREADS", "4"))
 CPU_INTER_THREADS = int(os.getenv("KOTOBA_CPU_INTER_THREADS", "1"))

@@ -12,7 +12,14 @@ import cv2
 import numpy as np
 from PIL import Image, ImageOps
 
-from app.config import OCR_DIR
+from app.config import (
+    CPU_INTRA_THREADS,
+    OCR_DIR,
+    OCR_V5_DET,
+    OCR_V5_DICT,
+    OCR_V5_REC_MOBILE,
+    OCR_V5_REC_SERVER,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -29,8 +36,39 @@ _ITEM_START_RE = re.compile(
 _INLINE_CHOICE_SPLIT_RE = re.compile(
     r"^(?:[1-9１-９①-⑩]\s*[.．)）\s]|[（(][1-9１-９a-dA-D][）)])"
 )
-_CONTINUATION_START_RE = re.compile(
-    r"^(?:に|を|が|は|で|と|も|の|て|から|ので|けど|けれど|なって|しまう|ます|です|でした|ました|ません)"
+_HEADING_OR_SALUTATION_RE = re.compile(
+    r"(?:(?:様|さん|各位|お客様|お客さま|皆さま|皆様|みなさん|みんな)へ|様|殿|より|各位|お知らせ|ご注意|注意|お願い|店主|店長|スタッフ|一同|営業時間|定休日)[。．!！]?$"
+)
+_MID_WORD_END_RE = re.compile(r"(?:[てでをとにはがもへの]|から|ので|けど|けれど|ため|よう|さん|くん|ちゃん)$")
+
+# Fast deterministic repair for common OCR large-kana misreads inside long hiragana runs
+_COMMON_SMALL_KANA_FIXES: tuple[tuple[str, str], ...] = (
+    ("ゆうびんきよく", "ゆうびんきょく"),
+    ("びよういん", "びょういん"),
+    ("ぶんしよう", "ぶんしょう"),
+    ("べんきよう", "べんきょう"),
+    ("しゆくだい", "しゅくだい"),
+    ("じゆぎよう", "じゅぎょう"),
+    ("じどうしや", "じどうしゃ"),
+    ("きようしつ", "きょうしつ"),
+    ("としよかん", "としょかん"),
+    ("しよくどう", "しょくどう"),
+    ("きつさてん", "きっさてん"),
+    ("ぎゆうにゆう", "ぎゅうにゅう"),
+    ("きゆうきゆう", "きゅうきゅう"),
+    ("にゆういん", "にゅういん"),
+    ("りようり", "りょうり"),
+    ("ちよつと", "ちょっと"),
+    ("いっしよ", "いっしょ"),
+    ("りよこう", "りょこう"),
+    ("しやしん", "しゃしん"),
+    ("かいしや", "かいしゃ"),
+    ("でんしや", "でんしゃ"),
+    ("びようき", "びょうき"),
+    ("ちゆうい", "ちゅうい"),
+    ("しゆみ", "しゅみ"),
+    ("きつて", "きって"),
+    ("ざつし", "ざっし"),
 )
 
 # Small-kana / sokuon OCR correction maps
@@ -244,29 +282,52 @@ def _filter_furigana_and_noise(boxes: list[dict[str, Any]], median_h: float) -> 
             continue
         if len(txt) <= 1 and box["confidence"] < 0.35:
             continue
-        is_kana_or_tiny = bool(_KANA_ONLY_RE.match(txt)) or (len(txt) <= 2 and box["h"] < 0.55 * median_h)
-        if is_kana_or_tiny and box["h"] < 0.90 * median_h:
+        is_kana_only = bool(_KANA_ONLY_RE.match(txt))
+        is_ruby_candidate = (
+            is_kana_only and box["h"] < 0.90 * median_h
+        ) or (
+            len(txt) <= 4
+            and box["w"] <= 3.2 * median_h
+            and box["h"] <= 0.84 * median_h
+        )
+        if is_ruby_candidate:
             is_ruby = False
             for j, other in enumerate(boxes):
                 if i == j or other["h"] <= box["h"] * 1.08:
                     continue
-                if other["y1"] <= box["y1"] + 0.1 * median_h:
+                if other["y1"] <= box["y1"] + 0.08 * median_h:
                     continue
-                if _horizontal_overlap(box, other) >= 0.25:
-                    gap = other["y1"] - box["y2"]
-                    if box["h"] <= 0.74 * median_h and -0.40 * median_h <= gap <= 0.75 * median_h:
+                gap = other["y1"] - box["y2"]
+                overlap = _horizontal_overlap(box, other)
+                if overlap >= 0.45 and -0.45 * median_h <= gap <= 0.40 * median_h and other["w"] >= box["w"] * 1.35:
+                    is_ruby = True
+                    break
+                if is_kana_only and overlap >= 0.20:
+                    if box["h"] <= 0.74 * median_h and -0.45 * median_h <= gap <= 0.78 * median_h:
                         is_ruby = True
                         break
                     if (
                         len(txt) <= 3
-                        and box["confidence"] < 0.75
-                        and -0.40 * median_h <= gap <= 0.15 * median_h
+                        and box["confidence"] < 0.78
+                        and -0.45 * median_h <= gap <= 0.20 * median_h
                         and box["h"] <= 0.90 * other["h"]
                     ):
                         is_ruby = True
                         break
+                if (
+                    not is_kana_only
+                    and len(txt) <= 2
+                    and overlap >= 0.20
+                    and other["h"] >= box["h"] * 1.15
+                    and other["w"] >= box["w"] * 1.15
+                    and -0.45 * median_h <= gap <= 0.68 * median_h
+                ):
+                    is_ruby = True
+                    break
             if is_ruby:
                 continue
+        if len(txt) == 1 and box["h"] < 0.66 * median_h and box["confidence"] < 0.80:
+            continue
         kept.append(box)
     return kept
 
@@ -341,6 +402,9 @@ class JapaneseOcr:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._engine = None
+        self._server_rec = None
+        self._server_rec_attempted = False
+        self._engine_name = "ppocrv5-ja"
         self._ready = False
         self._sudachi_tokenizer = None
         self._sudachi_mode = None
@@ -384,6 +448,9 @@ class JapaneseOcr:
 
     def _fix_small_kana_ocr(self, text: str) -> str:
         text = _fix_illegal_leading_small_kana(text)
+        for wrong, right in _COMMON_SMALL_KANA_FIXES:
+            if wrong in text:
+                text = text.replace(wrong, right)
         tokenizer, mode = self._ensure_tokenizer()
         if tokenizer is None:
             return text
@@ -417,6 +484,80 @@ class JapaneseOcr:
     def is_loaded(self) -> bool:
         return self._ready
 
+    def _ensure_server_rec(self):
+        if self._server_rec_attempted:
+            return self._server_rec
+        self._server_rec_attempted = True
+        if not (OCR_V5_REC_SERVER.exists() and OCR_V5_DICT.exists()):
+            return None
+        try:
+            from rapidocr_onnxruntime.ch_ppocr_rec import TextRecognizer
+
+            rec_cfg = {
+                "model_path": str(OCR_V5_REC_SERVER),
+                "rec_keys_path": str(OCR_V5_DICT),
+                "rec_img_shape": [3, 48, 320],
+                "rec_batch_num": 1,
+                "intra_op_num_threads": max(1, CPU_INTRA_THREADS),
+                "inter_op_num_threads": 1,
+                "use_cuda": False,
+                "use_dml": False,
+                "use_cann": False,
+            }
+            self._server_rec = TextRecognizer(rec_cfg)
+            logger.info("Hybrid PP-OCRv5 server crop recognizer ready.")
+        except Exception as exc:
+            logger.warning("Hybrid server rec unavailable (will rely on mobile): %s", exc)
+            self._server_rec = None
+        return self._server_rec
+
+    def _refine_low_conf_boxes(self, bgr: np.ndarray, boxes: list[dict[str, Any]]) -> list[dict[str, Any]]:
+        """Re-recognize ONLY weak boxes (0.45 <= conf < 0.90) using PP-OCRv5 server rec."""
+        if self._engine_name != "ppocrv5-ja":
+            return boxes
+        weak = [
+            b for b in boxes
+            if 0.45 <= b["confidence"] < 0.90
+            and len(b["text"].strip()) >= 2
+            and _JP_CORE_RE.search(b["text"])
+        ]
+        if not weak:
+            return boxes
+        server_rec = self._ensure_server_rec()
+        if server_rec is None:
+            return boxes
+        h_img, w_img = bgr.shape[:2]
+        pad = 4
+        crops: list[np.ndarray] = []
+        valid_weak: list[dict[str, Any]] = []
+        for b in weak:
+            x1 = max(0, int(b["x1"]) - pad)
+            y1 = max(0, int(b["y1"]) - pad)
+            x2 = min(w_img, int(b["x2"]) + pad)
+            y2 = min(h_img, int(b["y2"]) + pad)
+            if x2 - x1 < 8 or y2 - y1 < 8:
+                continue
+            crops.append(bgr[y1:y2, x1:x2])
+            valid_weak.append(b)
+        if not crops:
+            return boxes
+        try:
+            with self._lock:
+                rec_out, _ = server_rec(crops)
+            for b, (cand_text, cand_score) in zip(valid_weak, rec_out):
+                cand_text = str(cand_text).strip()
+                cand_score = float(cand_score)
+                if cand_text and _JP_CORE_RE.search(cand_text) and cand_score > b["confidence"]:
+                    logger.info(
+                        "Hybrid server rec upgraded '%s' (%.3f) -> '%s' (%.3f)",
+                        b["text"], b["confidence"], cand_text, cand_score,
+                    )
+                    b["text"] = cand_text
+                    b["confidence"] = round(cand_score, 4)
+        except Exception as exc:
+            logger.debug("Hybrid server rec crop pass failed: %s", exc)
+        return boxes
+
     def _ensure_loaded(self) -> None:
         if self._ready:
             return
@@ -425,31 +566,52 @@ class JapaneseOcr:
                 return
             from rapidocr_onnxruntime import RapidOCR
 
-            det = OCR_DIR / "ch_PP-OCRv4_det_infer.onnx"
-            rec = OCR_DIR / "japan_rec.onnx"
-            keys = OCR_DIR / "japan_dict.txt"
             cls = OCR_DIR / "ch_ppocr_mobile_v2.0_cls_infer.onnx"
+            use_v5_mobile = OCR_V5_DET.exists() and OCR_V5_REC_MOBILE.exists() and OCR_V5_DICT.exists()
+            use_v5_server = OCR_V5_DET.exists() and OCR_V5_REC_SERVER.exists() and OCR_V5_DICT.exists()
+            if use_v5_mobile or use_v5_server:
+                rec_path = OCR_V5_REC_MOBILE if use_v5_mobile else OCR_V5_REC_SERVER
+                logger.info("Loading PP-OCRv5 (%s) from %s ...", rec_path.name, OCR_DIR)
+                kwargs: dict[str, Any] = {
+                    "det_model_path": str(OCR_V5_DET),
+                    "rec_model_path": str(rec_path),
+                    "rec_keys_path": str(OCR_V5_DICT),
+                    "rec_img_shape": [3, 48, 320],
+                    "intra_op_num_threads": max(1, CPU_INTRA_THREADS),
+                    "inter_op_num_threads": 1,
+                    "det_db_thresh": 0.25,
+                    "det_db_box_thresh": 0.45,
+                    "det_db_unclip_ratio": 1.55,
+                    "text_score": 0.35,
+                }
+                self._engine_name = "ppocrv5-ja"
+            else:
+                det = OCR_DIR / "ch_PP-OCRv4_det_infer.onnx"
+                rec = OCR_DIR / "japan_rec.onnx"
+                keys = OCR_DIR / "japan_dict.txt"
+                if not (det.exists() and rec.exists() and keys.exists()):
+                    raise RuntimeError(
+                        f"Japanese OCR ONNX models missing at {OCR_DIR}. Run scripts/setup_models.py first."
+                    )
+                logger.info("Loading RapidOCR Japanese v3/v4 fallback from %s ...", OCR_DIR)
+                kwargs = {
+                    "det_model_path": str(det),
+                    "rec_model_path": str(rec),
+                    "rec_keys_path": str(keys),
+                    "intra_op_num_threads": max(1, CPU_INTRA_THREADS),
+                    "det_db_thresh": 0.25,
+                    "det_db_box_thresh": 0.45,
+                    "det_db_unclip_ratio": 1.6,
+                    "text_score": 0.35,
+                }
+                self._engine_name = "rapidocr-ja"
 
-            if not (det.exists() and rec.exists() and keys.exists()):
-                raise RuntimeError(
-                    f"Japanese OCR ONNX models missing at {OCR_DIR}. Run scripts/setup_models.py first."
-                )
-            logger.info("Loading RapidOCR Japanese from %s ...", OCR_DIR)
-            kwargs: dict[str, Any] = {
-                "det_model_path": str(det),
-                "rec_model_path": str(rec),
-                "rec_keys_path": str(keys),
-                "det_db_thresh": 0.25,
-                "det_db_box_thresh": 0.45,
-                "det_db_unclip_ratio": 1.6,
-                "text_score": 0.35,
-            }
             if cls.exists():
                 kwargs["cls_model_path"] = str(cls)
                 kwargs["use_cls"] = True
             self._engine = RapidOCR(**kwargs)
             self._ready = True
-            logger.info("RapidOCR Japanese ready.")
+            logger.info("OCR engine ready: %s", self._engine_name)
 
     def _preprocess(self, image_bytes: bytes) -> tuple[np.ndarray, float]:
         img = Image.open(io.BytesIO(image_bytes))
@@ -577,84 +739,101 @@ class JapaneseOcr:
         if not cleaned:
             cleaned = jp_filtered
 
-        grouped = _group_into_lines(cleaned, median_h)
-        lines_out: list[dict[str, Any]] = []
-        assembled: list[str] = []
-        prev_y2 = None
-        prev_x1 = None
-        prev_x2 = None
-        prev_text = ""
-        prev_was_para_start = False
+        # Hybrid refinement: run PP-OCRv5 server rec ONLY on weak main-line boxes (0.45 <= conf < 0.90)
+        cleaned = self._refine_low_conf_boxes(bgr, cleaned)
 
+        grouped = _group_into_lines(cleaned, median_h)
+        # Pre-compute segment rows to know body right margin before deciding paragraph wraps vs intentional newlines
+        row_segments: list[tuple[list[dict[str, Any]], int, str, float, float, float, float, float]] = []
         for ln in grouped:
             segments = _split_line_segments(ln, median_h)
             for seg_idx, seg in enumerate(segments):
                 raw_text = _join_segment_text(seg)
                 if not raw_text:
                     continue
-                text = self._fix_small_kana_ocr(raw_text)
+                text = self._fix_small_kana_ocr(raw_text).replace("，", "、")
                 avg_conf = round(sum(b["confidence"] for b in seg) / len(seg), 4)
                 y1 = min(b["y1"] for b in seg)
                 y2 = max(b["y2"] for b in seg)
                 x1 = min(b["x1"] for b in seg)
                 x2 = max(b["x2"] for b in seg)
+                seg_h = max(b["h"] for b in seg)
+                row_segments.append((seg, seg_idx, text, avg_conf, x1, y1, x2, y2, seg_h))
 
-                lines_out.append(
-                    {
-                        "text": text,
-                        "confidence": avg_conf,
-                        "box": [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)],
-                    }
+        long_x2 = sorted(r[6] for r in row_segments if r[1] == 0 and len(r[2]) >= 8)
+        body_right_margin = (
+            long_x2[min(len(long_x2) - 1, int(len(long_x2) * 0.8))]
+            if long_x2
+            else max((r[6] for r in row_segments), default=0.0)
+        )
+
+        lines_out: list[dict[str, Any]] = []
+        assembled: list[str] = []
+        prev_y2 = None
+        prev_x1 = None
+        prev_x2 = None
+        prev_h = median_h
+        prev_text = ""
+        prev_was_para_start = False
+
+        for _seg, seg_idx, text, avg_conf, x1, y1, x2, y2, seg_h in row_segments:
+            lines_out.append(
+                {
+                    "text": text,
+                    "confidence": avg_conf,
+                    "box": [round(x1, 1), round(y1, 1), round(x2, 1), round(y2, 1)],
+                }
+            )
+
+            if not assembled:
+                assembled.append(text)
+                prev_was_para_start = True
+            elif seg_idx > 0:
+                assembled.append("\n" + text)
+                prev_was_para_start = True
+            else:
+                gap_y = (y1 - prev_y2) if prev_y2 is not None else 999.0
+                indent_delta = abs(x1 - prev_x1) if prev_x1 is not None else 0.0
+                is_std_para_wrap = (
+                    prev_was_para_start
+                    and prev_x1 is not None
+                    and (prev_x1 - x1) > 0.4 * median_h
+                    and (prev_x1 - x1) <= 2.2 * median_h
                 )
-
-                if not assembled:
-                    assembled.append(text)
-                    prev_was_para_start = True
-                elif seg_idx > 0:
-                    # Multiple segments on same visual row (exam choices / columns) -> keep separate lines!
+                prev_is_heading = bool(_HEADING_OR_SALUTATION_RE.search(prev_text)) or prev_h > median_h * 1.18
+                prev_ends_comma = prev_text.endswith(("、", "，"))
+                prev_reached_margin = (
+                    prev_x2 is not None
+                    and body_right_margin > 0
+                    and prev_x2 >= body_right_margin - 2.0 * median_h
+                )
+                prev_ends_mid_word = bool(_MID_WORD_END_RE.search(prev_text))
+                should_merge = (
+                    not _SENTENCE_END_RE.search(prev_text)
+                    and not prev_is_heading
+                    and len(prev_text) >= 4
+                    and gap_y <= 1.05 * median_h
+                    and not _ITEM_START_RE.match(text)
+                    and (prev_reached_margin or prev_ends_mid_word or prev_ends_comma)
+                    and (indent_delta <= 1.4 * median_h or is_std_para_wrap or prev_ends_comma)
+                    and bool(_JP_CHAR_RE.search(prev_text[-1]))
+                    and bool(_JP_CHAR_RE.search(text[0]))
+                )
+                if should_merge:
+                    assembled[-1] += text
+                    prev_was_para_start = False
+                else:
                     assembled.append("\n" + text)
                     prev_was_para_start = True
-                else:
-                    gap_y = (y1 - prev_y2) if prev_y2 is not None else 999.0
-                    indent_delta = abs(x1 - prev_x1) if prev_x1 is not None else 0.0
-                    cur_xc = (x1 + x2) / 2.0
-                    prev_xc = ((prev_x1 + prev_x2) / 2.0) if (prev_x1 is not None and prev_x2 is not None) else cur_xc
-                    is_center_aligned = abs(cur_xc - prev_xc) <= 1.8 * median_h
-                    is_grammatical_cont = bool(_CONTINUATION_START_RE.match(text))
-                    is_std_para_wrap = (
-                        prev_was_para_start
-                        and prev_x1 is not None
-                        and (prev_x1 - x1) > 0.4 * median_h
-                        and (prev_x1 - x1) <= 2.2 * median_h
-                    )
-                    should_merge = (
-                        not _SENTENCE_END_RE.search(prev_text)
-                        and len(prev_text) >= 6
-                        and gap_y <= 1.25 * median_h
-                        and not _ITEM_START_RE.match(text)
-                        and (
-                            indent_delta <= 1.2 * median_h
-                            or is_std_para_wrap
-                            or is_center_aligned
-                            or is_grammatical_cont
-                        )
-                        and bool(_JP_CHAR_RE.search(prev_text[-1]))
-                        and bool(_JP_CHAR_RE.search(text[0]))
-                    )
-                    if should_merge:
-                        assembled[-1] += text
-                        prev_was_para_start = False
-                    else:
-                        assembled.append("\n" + text)
-                        prev_was_para_start = True
 
-                prev_y2 = y2
-                prev_x1 = x1
-                prev_x2 = x2
-                prev_text = text
+            prev_y2 = y2
+            prev_x1 = x1
+            prev_x2 = x2
+            prev_h = seg_h
+            prev_text = text
 
         full_text = "".join(assembled).strip()
-        full_text = full_text.replace("｡", "。").replace("､", "、")
+        full_text = full_text.replace("｡", "。").replace("､", "、").replace("，", "、")
         # One final cross-line pass in case a kana word wrapped across line breaks
         full_text = "\n".join(self._fix_small_kana_ocr(line) for line in full_text.splitlines())
 
@@ -674,7 +853,7 @@ class JapaneseOcr:
             "lowConfidenceCount": low_conf,
             "ignoredNonJapaneseCount": ignored_non_jp,
             "warnings": warnings,
-            "engine": "rapidocr-ja",
+            "engine": self._engine_name,
         }
 
 

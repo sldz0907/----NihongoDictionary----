@@ -69,6 +69,18 @@ def _disambiguate_en_pivot(src_ja: str, en_text: str) -> str:
             en = "passage"
         else:
             en = re.sub(r"\ba\s+little\s+sentence\b", "a sentence slightly", en, flags=re.IGNORECASE)
+    # ヤン -> keep "Yan" (avoid VinAI turning FuguMT's "Yang" into "Dương")
+    if "ヤン" in src_ja:
+        en = re.sub(r"\b(?:Mr\.?\s+|Ms\.?\s+)?Yang\b", "Yan", en)
+    # お会計 / 会計 -> "the bill" (avoid "tài khoản")
+    if "会計" in src_ja:
+        en = re.sub(r"\b(?:your\s+|the\s+)?account\b", "the bill", en, flags=re.IGNORECASE)
+    # 持ち越す -> "carry over" (more natural than "carry on")
+    if "持ち越" in src_ja:
+        en = re.sub(r"\bcarry\s+on\b", "carry over", en, flags=re.IGNORECASE)
+    # Spatial 前は + shop/place -> "In front, there is..." (avoid "Before, it was...")
+    if "前は" in src_ja and re.search(r"(?:花屋|はなや|魚屋|さかなや|パン屋|パンや|薬屋|くすりや|肉屋|にくや|店|駅|病院|郵便局|公園|学校|家|隣|となり)", src_ja):
+        en = re.sub(r"^(?:Before|Previously),\s+it\s+was\b", "In front, there is", en, flags=re.IGNORECASE)
     return en
 
 
@@ -83,7 +95,7 @@ class KotobaTranslator:
     """3-tier CTranslate2 INT8 NMT pipeline:
     1A. Exact match in PostgreSQL `dictionary.sense_examples` (`method='example'`)
     1B. Exact single-word / short term in PostgreSQL `dictionary.entry_forms` (`method='dictionary'`)
-    2.  `ja-vi`: `FuguMT-ja-en` CT2 INT8 -> homonym disambiguation -> `VinAI-Translate-en2vi-v2` CT2 INT8 (`method='fugumt-vinai'`)
+    2.  `ja-vi`: hiragana->kanji normalization -> `FuguMT-ja-en` CT2 INT8 -> pivot disambiguation -> `VinAI-Translate-en2vi-v2` CT2 INT8 (`method='fugumt-vinai'`)
         `vi-ja`: `NLLB-200` CT2 INT8 (`method='nllb-200-ct2'`)
     3.  Fallback: `NLLB-200` pivot/direct if FuguMT or VinAI is unavailable.
     """
@@ -184,8 +196,18 @@ class KotobaTranslator:
         except Exception as exc:
             logger.debug("Could not build kana->kanji map: %s", exc)
         fallbacks = {
+            "ゆうびんきょく": "郵便局",
+            "びょういん": "病院",
+            "りょうり": "料理",
+            "さかな": "魚",
+            "れいぞうこ": "冷蔵庫",
+            "きって": "切手",
+            "となり": "隣",
+            "ところ": "所",
+            "ともだち": "友達",
             "友だち": "友達",
             "買いもの": "買い物",
+            "かいもの": "買い物",
             "パンや": "パン屋",
             "はなや": "花屋",
             "さかなや": "魚屋",
@@ -196,20 +218,98 @@ class KotobaTranslator:
             "ゆうがた": "夕方",
             "あそび": "遊び",
             "とりにく": "鶏肉",
+            "ぶたにく": "豚肉",
+            "ぎゅうにく": "牛肉",
             "でかけ": "出かけ",
+            "きょうしつ": "教室",
+            "としょかん": "図書館",
+            "しょくどう": "食堂",
+            "きっさてん": "喫茶店",
+            "ぎんこう": "銀行",
+            "こうえん": "公園",
+            "びじゅつかん": "美術館",
+            "くうこう": "空港",
+            "ちかてつ": "地下鉄",
+            "じてんしゃ": "自転車",
+            "じどうしゃ": "自動車",
+            "ひこうき": "飛行機",
+            "でんしゃ": "電車",
+            "しんぶん": "新聞",
+            "ざっし": "雑誌",
+            "じしょ": "辞書",
+            "てがみ": "手紙",
+            "しゃしん": "写真",
+            "でんわ": "電話",
+            "てんき": "天気",
+            "ぶんしょう": "文章",
+            "びょうき": "病気",
+            "くすり": "薬",
+            "やさい": "野菜",
+            "くだもの": "果物",
+            "ぎゅうにゅう": "牛乳",
+            "おちゃ": "お茶",
+            "おさけ": "お酒",
+            "おかね": "お金",
+            "じかん": "時間",
+            "しごと": "仕事",
+            "べんきょう": "勉強",
+            "しゅくだい": "宿題",
+            "りょこう": "旅行",
+            "さんぽ": "散歩",
+            "うんどう": "運動",
+            "せんせい": "先生",
+            "がくせい": "学生",
+            "かいしゃ": "会社",
+            "がっこう": "学校",
+            "だいがく": "大学",
+            "かぞく": "家族",
+            "りょうしん": "両親",
+            "きょうだい": "兄弟",
         }
-        for k, v in fallbacks.items():
-            mapping.setdefault(k, v)
+        # High-priority textbook kana words should override ambiguous DB entries
+        mapping.update(fallbacks)
         self._kana_to_kanji = mapping
         return mapping
 
     def _normalize_hiragana_for_mt(self, text: str) -> str:
-        if _kanji_ratio(text) >= 0.22:
+        if _kanji_ratio(text) >= 0.35:
             return text
         kmap = self._ensure_kana_map()
         tokenizer, mode = self._ensure_tokenizer()
         if not kmap or tokenizer is None:
             return text
+        # Pre-apply unambiguous long compound kana terms before token split
+        for kana, kanji in (
+            ("ゆうびんきょく", "郵便局"),
+            ("れいぞうこ", "冷蔵庫"),
+            ("ぎゅうにゅう", "牛乳"),
+            ("びじゅつかん", "美術館"),
+            ("としょかん", "図書館"),
+            ("きっさてん", "喫茶店"),
+            ("とりにく", "鶏肉"),
+            ("ぶたにく", "豚肉"),
+            ("ぎゅうにく", "牛肉"),
+            ("買いもの", "買い物"),
+            ("かいもの", "買い物"),
+            ("びょういん", "病院"),
+            ("りょうり", "料理"),
+            ("ゆうがた", "夕方"),
+            ("べんりな", "便利な"),
+            ("友だち", "友達"),
+            ("ともだち", "友達"),
+            ("パンや", "パン屋"),
+            ("はなや", "花屋"),
+            ("さかなや", "魚屋"),
+            ("くすりや", "薬屋"),
+            ("にくや", "肉屋"),
+            ("きってを", "切手を"),
+            ("さかなを", "魚を"),
+            ("さかなが", "魚が"),
+            ("さかなの", "魚の"),
+            ("さかなと", "魚と"),
+        ):
+            if kana in text:
+                text = text.replace(kana, kanji)
         tokens = list(tokenizer.tokenize(text, mode))
         out: list[str] = []
         i = 0
@@ -505,6 +605,8 @@ class KotobaTranslator:
                 for idx, src, (_, en_score), (vi_text, vi_score) in zip(
                     pending_indices, pending_sents, en_items, vi_items
                 ):
+                    if "ヤン" in src:
+                        vi_text = re.sub(r"\bDiêm(?:\s+Tích\s+Sơn)?\b", "Yan", vi_text)
                     c_en = _score_to_confidence(en_score)
                     c_vi = _score_to_confidence(vi_score)
                     results[idx] = {

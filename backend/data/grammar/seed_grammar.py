@@ -1697,6 +1697,7 @@ def _strip_vi(text: str) -> str:
 
 def build_seed() -> list[dict]:
     from extra_grammar_catalog import EXTRA_CATALOG
+    from extra_grammar_n1_plus import EXTRA_GRAMMAR_N1_PLUS
 
     existing = json.loads(FRONTEND_GRAMMAR.read_text(encoding="utf-8"))
     by_id: dict[str, dict] = {}
@@ -1708,7 +1709,7 @@ def build_seed() -> list[dict]:
         by_id[item["id"]] = item
         items.append(item)
 
-    for entry in [*EXTRA_GRAMMAR, *EXTRA_CATALOG]:
+    for entry in [*EXTRA_GRAMMAR, *EXTRA_CATALOG, *EXTRA_GRAMMAR_N1_PLUS]:
         item = dict(entry)
         item.setdefault("lemmaRule", "")
         if entry["id"] in by_id:
