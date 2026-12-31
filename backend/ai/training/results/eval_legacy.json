@@ -1,0 +1,143 @@
+{
+  "engine": "legacy",
+  "ja_vi": {
+    "samples": 80,
+    "bleu": 32.75,
+    "chrf_pp": 48.04,
+    "cjk_leak_rate_pct": 0.0,
+    "total_time_s": 44.71,
+    "avg_latency_ms": 558.9
+  },
+  "vi_ja": {
+    "samples": 80,
+    "bleu": 18.65,
+    "chrf_pp": 14.6,
+    "missing_jp_rate_pct": 0.0,
+    "total_time_s": 57.34,
+    "avg_latency_ms": 716.7
+  },
+  "hard_ja_vi": [
+    {
+      "label": "pro_drop",
+      "source": "あまり気にせず話せる日本人として活用してください",
+      "output": "Hãy sử dụng nó như một người Nhật có thể nói mà không phải lo lắng quá nhiều",
+      "method": "fugumt-vinai"
+    },
+    {
+      "label": "polite_notice",
+      "source": "ただし、お会計だけは忘れないでください。",
+      "output": "Tuy nhiên, xin đừng quên hóa đơn.",
+      "method": "fugumt-vinai"
+    },
+    {
+      "label": "reading_yan",
+      "source": "ヤンさんのうちは町の中のべんりなところにあります。",
+      "output": "Ngôi nhà của Yan nằm ở vị trí thuận tiện trong thị trấn.",
+      "method": "fugumt-vinai"
+    },
+    {
+      "label": "business",
+      "source": "お忙しいところ恐れ入りますが、ご確認のほどよろしくお願いいたします。",
+      "output": "Tôi e là anh sẽ bận, nhưng cảm ơn anh đã xác nhận.",
+      "method": "fugumt-vinai"
+    },
+    {
+      "label": "medicine",
+      "source": "食後に1日3回、1錠ずつ水またはぬるま湯で服用してください。",
+      "output": "Uống ba lần một ngày sau khi ăn, mỗi lần một viên trong nước hoặc nước ấm.",
+      "method": "fugumt-vinai"
+    }
+  ],
+  "hard_vi_ja": [
+    {
+      "label": "casual_invite",
+      "source": "Hôm nay trời mát quá, tối nay chúng ta đi ăn ramen gần ga nhé?",
+      "output": "今日は寒いので 駅近くのラーメンを食べましょうか?",
+      "method": "nllb-200-ct2"
+    },
+    {
+      "label": "apology_late",
+      "source": "Xin lỗi vì tàu điện bị trễ nên tôi sẽ đến muộn khoảng 15 phút.",
+      "output": "電車が遅れてるので15分遅れてきます。",
+      "method": "nllb-200-ct2"
+    },
+    {
+      "label": "student_app",
+      "source": "Ứng dụng từ điển này đọc được chữ tiếng Nhật trong ảnh rất tiện lợi.",
+      "output": "この辞書アプリは写真の日本語の文字を読むのに便利です。",
+      "method": "nllb-200-ct2"
+    }
+  ],
+  "hard_passage": {
+    "time_s": 2.84,
+    "items": [
+      {
+        "source": "忘年会のお客様へ",
+        "output": "Kính gửi quý khách hàng của Bữa tiệc cuối năm",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "今年も一年、お疲れ様でした。",
+        "output": "Cảm ơn bạn đã làm việc chăm chỉ trong năm nay.",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "辛かったことも、嫌な思い出も、来年まで持ち越さないでください。",
+        "output": "Đừng mang theo bất kỳ khó khăn hoặc ký ức tồi tệ nào cho đến năm sau.",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "全部忘れて帰ってください。",
+        "output": "Xin hãy quên mọi thứ và về nhà đi.",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "ただし、お会計だけは忘れないでください。",
+        "output": "Tuy nhiên, xin đừng quên hóa đơn.",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "去年、3人忘れました。",
+        "output": "Năm ngoái tôi quên mất ba người.",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "おかげで私は、去年の嫌な思い出を今年まで持ち越しています。",
+        "output": "Nhờ điều này, tôi đã mang theo những ký ức xấu của năm ngoái cho đến năm nay.",
+        "method": "fugumt-vinai"
+      },
+      {
+        "source": "店主",
+        "output": "chủ cửa hàng",
+        "method": "fugumt-vinai"
+      }
+    ]
+  },
+  "sample_predictions_ja_vi": [
+    {
+      "ja": "辛い食べ物が嫌いです。",
+      "ref": "Tôi ghét đồ ăn cay.",
+      "hyp": "Tôi không thích đồ ăn nóng."
+    },
+    {
+      "ja": "このレポートは間違いだらけです。",
+      "ref": "Báo cáo này đầy rẫy lỗi sai.",
+      "hyp": "Báo cáo này đầy những sai lầm."
+    },
+    {
+      "ja": "寝不足のせいで頭が重い。",
+      "ref": "Do thiếu ngủ nên đầu nặng trĩu.",
+      "hyp": "Đầu óc tôi nặng nề vì thiếu ngủ."
+    },
+    {
+      "ja": "そのご要望にはお応えしかねます。",
+      "ref": "Chúng tôi khó có thể đáp ứng yêu cầu đó.",
+      "hyp": "Tôi không thể đáp ứng yêu cầu đó."
+    },
+    {
+      "ja": "この説明はとてもわかりやすいです。",
+      "ref": "Lời giải thích này rất dễ hiểu.",
+      "hyp": "Lời giải thích này rất dễ hiểu."
+    }
+  ]
+}

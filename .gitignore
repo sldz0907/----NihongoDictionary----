@@ -11,3 +11,6 @@ TestResults/
 .venv/
 __pycache__/
 backend/ai/models/
+backend/ai/training/data/
+backend/ai/training/outputs/
+*.gguf

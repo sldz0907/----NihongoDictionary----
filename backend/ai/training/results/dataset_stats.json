@@ -1,0 +1,55 @@
+{
+  "seed": 42,
+  "raw_counts": {
+    "sense_examples": 5768,
+    "grammar_points": 872,
+    "corrections_single": 50,
+    "corrections_passage": 5,
+    "distilled_overrides": 0
+  },
+  "dropped_counts": {
+    "duplicate": 395
+  },
+  "unique_ja_groups": 6279,
+  "base_pairs": {
+    "train": 5655,
+    "val": 312,
+    "test": 312,
+    "total": 6279
+  },
+  "chatml_examples": {
+    "train": 11821,
+    "val": 624,
+    "test": 624,
+    "train_directions": {
+      "vi-ja": 5753,
+      "ja-vi": 6068
+    },
+    "train_task_types": {
+      "single": 11506,
+      "passage": 315
+    },
+    "curated_passage_examples": 15,
+    "synthetic_passage_examples": 300
+  },
+  "source_breakdown": {
+    "train": {
+      "corrections": 49,
+      "grammar_points": 765,
+      "sense_examples": 4841
+    },
+    "val": {
+      "grammar_points": 43,
+      "sense_examples": 269
+    },
+    "test": {
+      "grammar_points": 43,
+      "sense_examples": 269
+    }
+  },
+  "leakage_check": {
+    "train_val_overlap": 0,
+    "train_test_overlap": 0,
+    "val_test_overlap": 0
+  }
+}

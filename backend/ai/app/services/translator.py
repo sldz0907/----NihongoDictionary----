@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import math
 import re
@@ -11,7 +12,15 @@ from app.config import (
     CPU_INTRA_THREADS,
     FUGUMT_JA2EN_DIR,
     NLLB_DIR,
+    TRANSLATOR_BACKEND,
     VINAI_EN2VI_DIR,
+    resolve_gguf_model_path,
+)
+from training.prompts import (
+    STOP_TOKENS,
+    build_chat_messages,
+    format_qwen3_no_think,
+    strip_qwen3_artifacts,
 )
 
 logger = logging.getLogger(__name__)
@@ -117,19 +126,164 @@ class KotobaTranslator:
         self._vinai_ready = False
         self._vinai_missing = False
 
+        self._gguf = None
+        self._gguf_path = None
+        self._gguf_ready = False
+        self._gguf_missing = False
+
         self._kana_to_kanji: dict[str, str] | None = None
         self._sudachi_tokenizer = None
         self._sudachi_mode = None
 
     def is_loaded(self) -> bool:
-        return self._fugu_ready or self._nllb_ready
+        return self._gguf_ready or self._fugu_ready or self._nllb_ready
+
+    def _gguf_enabled(self, force_backend: str | None = None) -> bool:
+        backend = (force_backend or TRANSLATOR_BACKEND or "auto").strip().lower()
+        if backend == "legacy":
+            return False
+        if backend == "gguf":
+            return resolve_gguf_model_path() is not None
+        return resolve_gguf_model_path() is not None
 
     def active_engine(self) -> str:
+        if TRANSLATOR_BACKEND != "legacy":
+            gguf_path = resolve_gguf_model_path()
+            if self._gguf_ready and self._gguf_path is not None:
+                return f"kotoba-javi-lora-gguf ({self._gguf_path.name})"
+            if gguf_path is not None:
+                return f"kotoba-javi-lora-gguf (lazy: {gguf_path.name})"
         if self._fugu_ready and self._vinai_ready:
             return "fugumt-vinai"
         if FUGUMT_JA2EN_DIR.exists() and VINAI_EN2VI_DIR.exists():
             return "fugumt-vinai (lazy)"
         return "nllb-vinai"
+
+    def _ensure_gguf(self) -> bool:
+        if self._gguf_ready:
+            return True
+        gguf_path = resolve_gguf_model_path()
+        if gguf_path is None:
+            self._gguf_missing = True
+            return False
+        if self._gguf_missing and self._gguf_path == gguf_path:
+            return False
+        with self._lock:
+            if self._gguf_ready and self._gguf_path == gguf_path:
+                return True
+            try:
+                from llama_cpp import Llama
+
+                logger.info("Loading fine-tuned GGUF model: %s", gguf_path.name)
+                self._gguf = Llama(
+                    model_path=str(gguf_path),
+                    n_ctx=2048,
+                    n_threads=CPU_INTRA_THREADS,
+                    n_batch=256,
+                    verbose=False,
+                )
+                self._gguf_path = gguf_path
+                self._gguf_ready = True
+                self._gguf_missing = False
+                return True
+            except Exception as exc:
+                logger.warning("Failed to load GGUF model %s: %s", gguf_path, exc)
+                self._gguf_path = gguf_path
+                self._gguf_missing = True
+                return False
+
+    @staticmethod
+    def _has_excessive_repetition(text: str) -> bool:
+        if len(text) < 24:
+            return False
+        return bool(re.search(r"(.{6,20}?)\1{3,}", text))
+
+    def _passes_guardrail(self, src: str, out: str, direction: str) -> bool:
+        if not out:
+            return False
+        if self._has_excessive_repetition(out):
+            return False
+        if direction == "ja-vi":
+            if len(_JP_CHAR_RE.findall(out)) > 2:
+                return False
+            if len(out) > max(len(src) * 14, 140):
+                return False
+        else:
+            if not _JP_CHAR_RE.search(out):
+                return False
+            if len(out) > max(len(src) * 6, 100):
+                return False
+        return True
+
+    def _run_gguf_single(self, text: str, direction: str) -> str | None:
+        if not self._ensure_gguf() or self._gguf is None:
+            return None
+        messages = build_chat_messages(text, direction=direction)
+        prompt = format_qwen3_no_think(messages, add_generation_prompt=True)
+        max_tokens = min(max(len(text) * 4 + 64, 96), 512)
+        try:
+            with self._lock:
+                resp = self._gguf.create_completion(
+                    prompt=prompt,
+                    max_tokens=max_tokens,
+                    temperature=0.05,
+                    repeat_penalty=1.12,
+                    stop=list(STOP_TOKENS),
+                )
+            raw = resp["choices"][0]["text"]
+            cleaned = strip_qwen3_artifacts(raw)
+            if direction == "ja-vi":
+                cleaned = _clean_vi_output(cleaned)
+            if not self._passes_guardrail(text, cleaned, direction):
+                logger.warning("GGUF output rejected by guardrail (%s); falling back.", direction)
+                return None
+            return cleaned
+        except Exception as exc:
+            logger.warning("GGUF single inference failed: %s", exc)
+            return None
+
+    def _run_gguf_passage_aligned(
+        self,
+        sentences: list[str],
+        direction: str = "ja-vi",
+    ) -> list[str] | None:
+        if direction != "ja-vi" or not (2 <= len(sentences) <= 12):
+            return None
+        total_chars = sum(len(s) for s in sentences)
+        if total_chars > 1200:
+            return None
+        if not self._ensure_gguf() or self._gguf is None:
+            return None
+        messages = build_chat_messages(sentences, direction=direction, passage=True)
+        prompt = format_qwen3_no_think(messages, add_generation_prompt=True)
+        max_tokens = min(max(total_chars * 5 + 160, 256), 1200)
+        try:
+            with self._lock:
+                resp = self._gguf.create_completion(
+                    prompt=prompt,
+                    max_tokens=max_tokens,
+                    temperature=0.05,
+                    repeat_penalty=1.1,
+                    stop=list(STOP_TOKENS),
+                )
+            raw = strip_qwen3_artifacts(resp["choices"][0]["text"])
+            start = raw.find("[")
+            end = raw.rfind("]")
+            if start < 0 or end <= start:
+                return None
+            parsed = json.loads(raw[start : end + 1])
+            if not isinstance(parsed, list) or len(parsed) != len(sentences):
+                return None
+            cleaned_list: list[str] = []
+            for src, item in zip(sentences, parsed):
+                out = _clean_vi_output(str(item))
+                if not self._passes_guardrail(src, out, direction):
+                    return None
+                cleaned_list.append(out)
+            return cleaned_list
+        except Exception as exc:
+            logger.warning("GGUF aligned passage failed (%s); falling back to single.", exc)
+            return None
 
     def _ensure_tokenizer(self):
         if self._sudachi_tokenizer is not None:
@@ -527,6 +681,9 @@ class KotobaTranslator:
         self,
         sentences: list[str],
         direction: str = "ja-vi",
+        *,
+        use_db_cache: bool = True,
+        force_backend: str | None = None,
     ) -> list[dict[str, Any]]:
         if direction not in LANG_CODES:
             raise ValueError(f"Unsupported direction: {direction}")
@@ -540,7 +697,7 @@ class KotobaTranslator:
         for idx, sent in enumerate(sentences):
             if direction == "ja-vi" and len(_JP_CHAR_RE.findall(sent)) < 2:
                 # Still check exact 1-kanji dictionary word (e.g. 家, 猫, 水)
-                if len(_JP_CHAR_RE.findall(sent)) == 1 and self._is_short_dict_term(sent):
+                if use_db_cache and len(_JP_CHAR_RE.findall(sent)) == 1 and self._is_short_dict_term(sent):
                     word_hit = db.lookup_exact_word(sent, direction=direction)
                     if word_hit:
                         results[idx] = {
@@ -558,33 +715,69 @@ class KotobaTranslator:
                 }
                 continue
 
-            # Tier 1A: Exact bilingual sentence example
-            exact = db.lookup_exact_example(sent, direction=direction)
-            if exact:
-                results[idx] = {
-                    "source": sent,
-                    "text": exact,
-                    "method": "example",
-                    "confidence": 0.99,
-                }
-                continue
-
-            # Tier 1B: Exact dictionary word/term lookup (fixes 文章 / ぶんしょう -> câu văn; đoạn văn; văn bản)
-            if direction == "ja-vi" and self._is_short_dict_term(sent):
-                word_hit = db.lookup_exact_word(sent, direction=direction)
-                if word_hit:
+            if use_db_cache:
+                # Tier 1A: Exact bilingual sentence example
+                exact = db.lookup_exact_example(sent, direction=direction)
+                if exact:
                     results[idx] = {
                         "source": sent,
-                        "text": word_hit["text"],
-                        "method": "dictionary",
+                        "text": exact,
+                        "method": "example",
                         "confidence": 0.99,
                     }
                     continue
+
+                # Tier 1B: Exact dictionary word/term lookup (fixes 文章 / ぶんしょう -> câu văn; đoạn văn; văn bản)
+                if direction == "ja-vi" and self._is_short_dict_term(sent):
+                    word_hit = db.lookup_exact_word(sent, direction=direction)
+                    if word_hit:
+                        results[idx] = {
+                            "source": sent,
+                            "text": word_hit["text"],
+                            "method": "dictionary",
+                            "confidence": 0.99,
+                        }
+                        continue
 
             pending_indices.append(idx)
 
         if not pending_indices:
             return [r for r in results if r is not None]
+
+        # Fine-tuned local Qwen3-1.7B LoRA GGUF path (with guardrail fallback to legacy)
+        if self._gguf_enabled(force_backend=force_backend) and self._ensure_gguf():
+            pending_sents_gguf = [sentences[i] for i in pending_indices]
+            aligned = (
+                self._run_gguf_passage_aligned(pending_sents_gguf, direction=direction)
+                if direction == "ja-vi" and len(pending_sents_gguf) >= 2
+                else None
+            )
+            if aligned is not None:
+                for idx, src, text_out in zip(pending_indices, pending_sents_gguf, aligned):
+                    results[idx] = {
+                        "source": src,
+                        "text": text_out,
+                        "method": "kotoba-javi-lora-gguf",
+                        "confidence": 0.92,
+                    }
+                return [r for r in results if r is not None]
+
+            remaining_indices: list[int] = []
+            for idx in pending_indices:
+                src = sentences[idx]
+                single_out = self._run_gguf_single(src, direction=direction)
+                if single_out is not None:
+                    results[idx] = {
+                        "source": src,
+                        "text": single_out,
+                        "method": "kotoba-javi-lora-gguf",
+                        "confidence": 0.90,
+                    }
+                else:
+                    remaining_indices.append(idx)
+            pending_indices = remaining_indices
+            if not pending_indices:
+                return [r for r in results if r is not None]
 
         pending_sents = [sentences[i] for i in pending_indices]
 

@@ -20,6 +20,28 @@ OCR_V5_REC_MOBILE = OCR_DIR / "ppocrv5_mobile_rec.onnx"
 OCR_V5_REC_SERVER = OCR_DIR / "ppocrv5_server_rec.onnx"
 OCR_V5_DICT = OCR_DIR / "ppocrv5_dict.txt"
 
+KOTOBA_LLM_GGUF_DIR = Path(
+    os.getenv("KOTOBA_LLM_GGUF_DIR", str(MODELS_DIR / "kotoba-javi-gguf"))
+)
+TRANSLATOR_BACKEND = os.getenv("KOTOBA_TRANSLATOR_BACKEND", "auto").strip().lower()
+
+
+def resolve_gguf_model_path() -> Path | None:
+    """Return explicit KOTOBA_LLM_GGUF_PATH or newest *.gguf in KOTOBA_LLM_GGUF_DIR."""
+    explicit = os.getenv("KOTOBA_LLM_GGUF_PATH", "").strip()
+    if explicit:
+        p = Path(explicit)
+        if p.is_file():
+            return p
+    if not KOTOBA_LLM_GGUF_DIR.exists():
+        return None
+    candidates = sorted(
+        (p for p in KOTOBA_LLM_GGUF_DIR.glob("*.gguf") if p.is_file()),
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )
+    return candidates[0] if candidates else None
+
 CPU_INTRA_THREADS = int(os.getenv("KOTOBA_CPU_INTRA_THREADS", "4"))
 CPU_INTER_THREADS = int(os.getenv("KOTOBA_CPU_INTER_THREADS", "1"))
 
