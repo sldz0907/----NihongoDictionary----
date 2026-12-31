@@ -61,8 +61,15 @@ class TranslateRequest(BaseModel):
     direction: str = Field(default="ja-vi", pattern="^(ja-vi|vi-ja)$")
 
 
+class TranslateBatchRequest(BaseModel):
+    texts: list[str] = Field(..., min_length=1, max_length=200)
+    direction: str = Field(default="ja-vi", pattern="^(ja-vi|vi-ja)$")
+
+
 class AnalyzeRequest(BaseModel):
     text: str = Field(..., min_length=1, max_length=4000)
+    skipTranslation: bool = False
+    skip_translation: bool = False
 
 
 @app.get("/")
@@ -92,6 +99,15 @@ def api_translate(req: TranslateRequest):
         raise HTTPException(status_code=500, detail=f"Translation failed: {exc}") from exc
 
 
+@app.post("/api/ai/translate-batch")
+def api_translate_batch(req: TranslateBatchRequest):
+    try:
+        return {"translations": translator.translate_batch(req.texts, direction=req.direction)}
+    except Exception as exc:
+        logger.exception("Batch translation failed")
+        raise HTTPException(status_code=500, detail=f"Batch translation failed: {exc}") from exc
+
+
 @app.post("/api/ai/ocr")
 async def api_ocr(image: UploadFile = File(...)):
     data = await image.read()
@@ -109,7 +125,7 @@ async def api_ocr(image: UploadFile = File(...)):
 @app.post("/api/ai/analyze")
 def api_analyze(req: AnalyzeRequest):
     try:
-        return analyzer.analyze(req.text)
+        return analyzer.analyze(req.text, skip_translation=(req.skipTranslation or req.skip_translation))
     except Exception as exc:
         logger.exception("Analysis failed")
         raise HTTPException(status_code=500, detail=f"Analysis failed: {exc}") from exc

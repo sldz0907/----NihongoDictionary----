@@ -29,14 +29,42 @@ async function readJsonOrThrow(response) {
   return data;
 }
 
-export async function translateRemote({ text, direction, signal }) {
+const TRANSLATION_MODE_KEY = "kotoba.translationMode";
+
+export function getTranslationMode() {
+  try {
+    return window.localStorage.getItem(TRANSLATION_MODE_KEY) === "local"
+      ? "local"
+      : "auto";
+  } catch {
+    return "auto";
+  }
+}
+
+export function setTranslationMode(mode) {
+  const next = mode === "local" ? "local" : "auto";
+  try {
+    window.localStorage.setItem(TRANSLATION_MODE_KEY, next);
+  } catch {
+    // Ignore storage errors in restricted browsing modes.
+  }
+  return next;
+}
+
+export async function translateRemote({
+  text,
+  direction,
+  mode = getTranslationMode(),
+  signal,
+}) {
   const apiDirection = direction === "vi" ? "vi-ja" : "ja-vi";
+  const apiMode = mode === "local" ? "local" : "auto";
   let response;
   try {
     response = await fetch("/api/v1/language/translate", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text, direction: apiDirection }),
+      body: JSON.stringify({ text, direction: apiDirection, mode: apiMode }),
       signal,
     });
   } catch (err) {
@@ -142,13 +170,18 @@ export async function ocrRemote({ file, turns = 0, crop = 0, signal }) {
   };
 }
 
-export async function analyzeRemote({ text, signal }) {
+export async function analyzeRemote({
+  text,
+  mode = getTranslationMode(),
+  signal,
+}) {
+  const apiMode = mode === "local" ? "local" : "auto";
   let response;
   try {
     response = await fetch("/api/v1/language/analyze", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ text }),
+      body: JSON.stringify({ text, mode: apiMode }),
       signal,
     });
   } catch (err) {

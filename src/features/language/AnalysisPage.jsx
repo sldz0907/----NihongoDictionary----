@@ -10,7 +10,12 @@ import {
 import CameraCapture from "./CameraCapture";
 import { IMAGE_TYPES, openAnalysisImage } from "./analysisImage";
 import { extractJapanese } from "./japaneseText";
-import { analyzeRemote, ocrRemote } from "./languageApi";
+import {
+  analyzeRemote,
+  getTranslationMode,
+  ocrRemote,
+  setTranslationMode,
+} from "./languageApi";
 import { ANALYSIS_LIMIT } from "./languageText";
 
 function MiniLookupPopover({ state, onClose }) {
@@ -289,6 +294,7 @@ export default function AnalysisPage({ go }) {
   const [imageError, setImageError] = useState("");
   const [textError, setTextError] = useState("");
   const [result, setResult] = useState(null);
+  const [translationMode, setModeState] = useState(() => getTranslationMode());
   const upload = useRef(null);
   const nativeCapture = useRef(null);
   const sequence = useRef(0);
@@ -392,6 +398,11 @@ export default function AnalysisPage({ go }) {
     }
   }
 
+  function changeMode(next) {
+    if (next === translationMode) return;
+    setModeState(setTranslationMode(next));
+  }
+
   async function analyze(event) {
     event.preventDefault();
     if (task || openingImage) return;
@@ -409,6 +420,7 @@ export default function AnalysisPage({ go }) {
     try {
       const data = await analyzeRemote({
         text: japanese,
+        mode: translationMode,
         signal: controller.signal,
       });
       if (id !== sequence.current) return;
@@ -432,9 +444,35 @@ export default function AnalysisPage({ go }) {
     <div className="dictionary-page language-page photo-analysis">
       <div className="page-title-row">
         <h1>Phân tích ảnh tiếng Nhật</h1>
-        <button className="secondary" onClick={() => go("translate")}>
-          Dịch câu
-        </button>
+        <div className="page-title-actions">
+          <div
+            className="translation-mode-toggle"
+            role="group"
+            aria-label="Chế độ dịch"
+          >
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => changeMode("auto")}
+              aria-pressed={translationMode === "auto"}
+              title="Ưu tiên dịch theo ngữ cảnh, tự động chuyển về máy khi cần"
+            >
+              Tự động
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => changeMode("local")}
+              aria-pressed={translationMode === "local"}
+              title="Chỉ dùng mô hình chạy trực tiếp trên máy"
+            >
+              Local
+            </button>
+          </div>
+          <button className="secondary" onClick={() => go("translate")}>
+            Dịch câu
+          </button>
+        </div>
       </div>
       <div className="language-grid">
         <section

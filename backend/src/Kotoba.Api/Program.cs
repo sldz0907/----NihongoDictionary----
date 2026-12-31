@@ -43,6 +43,12 @@ builder.Services.AddHttpClient("AiService", client =>
     client.Timeout = TimeSpan.FromSeconds(120);
     client.DefaultRequestHeaders.TryAddWithoutValidation("ngrok-skip-browser-warning", "1");
 });
+builder.Services.AddHttpClient("GeminiApi", client =>
+{
+    client.BaseAddress = new Uri("https://generativelanguage.googleapis.com/");
+    client.Timeout = TimeSpan.FromSeconds(18);
+});
+builder.Services.AddSingleton<GeminiTranslationService>();
 builder.Services.Configure<RouteHandlerOptions>(o => o.ThrowOnBadRequest = true);
 builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme).AddCookie(o =>
 {

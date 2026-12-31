@@ -338,7 +338,7 @@ class JapaneseAnalyzer:
         spans.sort(key=lambda sp: (sp["start"], -(sp["end"] - sp["start"])))
         return spans
 
-    def analyze(self, text: str) -> dict[str, Any]:
+    def analyze(self, text: str, skip_translation: bool = False) -> dict[str, Any]:
         cleaned = (text or "").strip()
         if not cleaned:
             return {
@@ -369,7 +369,13 @@ class JapaneseAnalyzer:
                     lookup_candidates.append(t["reading"])
         dict_map = db.lookup_words(lookup_candidates)
 
-        translations = translator.translate_batch(sentences, direction="ja-vi")
+        if skip_translation:
+            translations = [
+                {"text": "", "confidence": 0.0, "method": "pending"}
+                for _ in sentences
+            ]
+        else:
+            translations = translator.translate_batch(sentences, direction="ja-vi")
 
         sentence_results: list[dict[str, Any]] = []
         vocab_agg: dict[str, dict[str, Any]] = {}

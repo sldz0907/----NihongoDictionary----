@@ -2,7 +2,11 @@ import { useRef, useState } from "react";
 import { Camera, Languages } from "lucide-react";
 import DictionaryTabs from "../dictionary/DictionaryTabs";
 import TranslationResult from "./TranslationResult";
-import { translateRemote } from "./languageApi";
+import {
+  getTranslationMode,
+  setTranslationMode,
+  translateRemote,
+} from "./languageApi";
 import {
   TRANSLATION_LIMIT,
   JAPANESE,
@@ -15,6 +19,7 @@ export default function TranslationPage({ go, initialDirection, initialText }) {
     if (/\p{Script=Latin}/u.test(initialText)) return "vi";
     return initialDirection;
   });
+  const [translationMode, setModeState] = useState(() => getTranslationMode());
   const [text, setText] = useState(() =>
     initialText.slice(0, TRANSLATION_LIMIT),
   );
@@ -43,6 +48,13 @@ export default function TranslationPage({ go, initialDirection, initialText }) {
     setError("");
   }
 
+  function changeMode(next) {
+    if (next === translationMode) return;
+    setModeState(setTranslationMode(next));
+    setItems(null);
+    setError("");
+  }
+
   async function translate(event) {
     event.preventDefault();
     const issue = translationInputError(text, direction);
@@ -57,6 +69,7 @@ export default function TranslationPage({ go, initialDirection, initialText }) {
         await translateRemote({
           text,
           direction,
+          mode: translationMode,
           signal: controller.signal,
         }),
       );
@@ -74,27 +87,53 @@ export default function TranslationPage({ go, initialDirection, initialText }) {
       <DictionaryTabs go={go} active="translate" />
       <div className="language-grid">
         <form className="panel language-panel" onSubmit={translate}>
-          <div
-            className="language-directions"
-            role="group"
-            aria-label="Chiều dịch"
-          >
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => changeDirection("ja")}
-              aria-pressed={direction === "ja"}
+          <div className="language-controls-row">
+            <div
+              className="language-directions"
+              role="group"
+              aria-label="Chiều dịch"
             >
-              Nhật → Việt
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => changeDirection("vi")}
-              aria-pressed={direction === "vi"}
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => changeDirection("ja")}
+                aria-pressed={direction === "ja"}
+              >
+                Nhật → Việt
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => changeDirection("vi")}
+                aria-pressed={direction === "vi"}
+              >
+                Việt → Nhật
+              </button>
+            </div>
+            <div
+              className="translation-mode-toggle"
+              role="group"
+              aria-label="Chế độ dịch"
             >
-              Việt → Nhật
-            </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => changeMode("auto")}
+                aria-pressed={translationMode === "auto"}
+                title="Ưu tiên dịch theo ngữ cảnh, tự động chuyển về máy khi cần"
+              >
+                Tự động
+              </button>
+              <button
+                type="button"
+                disabled={busy}
+                onClick={() => changeMode("local")}
+                aria-pressed={translationMode === "local"}
+                title="Chỉ dùng mô hình chạy trực tiếp trên máy"
+              >
+                Local
+              </button>
+            </div>
           </div>
           <label htmlFor="translation-source">
             {direction === "ja" ? "Văn bản tiếng Nhật" : "Văn bản tiếng Việt"}
