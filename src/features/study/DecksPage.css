@@ -481,9 +481,16 @@
   background: var(--danger-hover);
 }
 
-@media (max-width: 520px) {
-  .decks-header,
+@media (max-width: 560px) {
+  .decks-header {
+    padding: 18px 16px;
+    gap: 16px;
+    border-radius: 16px;
+  }
+
   .decks-csv {
+    padding: 14px;
+    gap: 12px;
     border-radius: 14px;
   }
 
@@ -491,17 +498,41 @@
     align-items: flex-start;
   }
 
+  .decks-header .decks-actions,
+  .decks-csv .decks-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 8px;
+  }
+
   .decks-summary {
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    padding-top: 14px;
   }
 
   .decks-summary > div {
     min-width: 0;
-    padding: 10px 10px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .decks-summary dt {
+    font-size: 0.7rem;
+  }
+
+  .decks-summary dd {
+    font-size: 1.25rem;
   }
 
   .decks-tile {
     gap: 12px;
+    padding: 16px 14px;
+  }
+
+  .decks-word-card {
+    padding: 12px;
   }
 
   .decks-actions {

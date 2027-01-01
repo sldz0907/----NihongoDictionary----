@@ -366,16 +366,43 @@
 @media (max-width: 560px) {
   .db-entry-header,
   .db-entry-section {
-    padding-block: 14px;
+    padding: 16px 14px;
+  }
+
+  .db-entry-header .grammar-add-card-btn,
+  .db-entry-form,
+  .db-entry-form select {
+    width: 100%;
+    justify-content: center;
   }
 
   .kanji-hero-panel {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
     gap: 14px;
+    padding: 16px 14px;
+  }
+
+  .kanji-glyph-box {
+    width: 68px;
+    height: 68px;
+    border-radius: 14px;
+  }
+
+  .kanji-glyph-box h1 {
+    font-size: 2.15rem;
+  }
+
+  .kanji-readings-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kanji-readings-grid p:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 
   .db-entry-card .db-sense-preview {
+    width: 100%;
     min-height: 44px;
   }
 }

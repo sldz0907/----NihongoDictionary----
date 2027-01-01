@@ -3,6 +3,7 @@ import {
   Search,
   User,
   Menu,
+  X,
   ChevronRight,
   Layers,
   Repeat,
@@ -194,19 +195,29 @@ export default function App() {
         aria-label="Điều hướng chính"
         ref={nav}
       >
-        <button
-          className="brand"
-          onClick={() => go("search")}
-          aria-label="Kotoba — trang tra từ"
-        >
-          <span className="brand-top">
-            <span className="brand-mark">
-              言<span>•</span>
+        <div className="sidebar-top-row">
+          <button
+            className="brand"
+            onClick={() => go("search")}
+            aria-label="Kotoba — trang tra từ"
+          >
+            <span className="brand-top">
+              <span className="brand-mark">
+                言<span>•</span>
+              </span>
+              <span className="brand-name">kotoba</span>
             </span>
-            <span className="brand-name">kotoba</span>
-          </span>
-          <span className="brand-caption">TỪNG TỪ, MỖI NGÀY</span>
-        </button>
+            <span className="brand-caption">TỪNG TỪ, MỖI NGÀY</span>
+          </button>
+          <button
+            type="button"
+            className="icon-btn sidebar-close"
+            aria-label="Đóng menu"
+            onClick={() => setMobile(false)}
+          >
+            <X size={20} aria-hidden="true" />
+          </button>
+        </div>
         <div className="nav-label">TỪ ĐIỂN TIẾNG NHẬT</div>
         <nav>
           {[
@@ -373,6 +384,33 @@ export default function App() {
             </section>
           )}
         </main>
+        <nav className="mobile-bottom-nav" aria-label="Điều hướng nhanh">
+          {[
+            { id: "search", icon: Search, label: "Từ điển" },
+            { id: "analysis", icon: ScanText, label: "Quét ảnh" },
+            { id: "decks", icon: Layers, label: "Bộ thẻ" },
+            { id: "review", icon: Repeat, label: "Ôn tập" },
+            { id: "profile", icon: User, label: "Hồ sơ" },
+          ].map((item) => (
+            <button
+              key={item.id}
+              type="button"
+              className={`mobile-nav-item ${active === item.id ? "active" : ""}`}
+              aria-current={active === item.id ? "page" : undefined}
+              onClick={() => go(item.id)}
+            >
+              <span className="mobile-nav-icon">
+                <item.icon size={20} aria-hidden="true" />
+                {item.id === "review" && study?.due > 0 && (
+                  <span className="mobile-nav-badge">
+                    {study.due > 99 ? "99+" : study.due}
+                  </span>
+                )}
+              </span>
+              <span>{item.label}</span>
+            </button>
+          ))}
+        </nav>
       </div>
       {modal && (
         <Modal

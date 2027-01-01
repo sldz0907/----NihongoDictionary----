@@ -177,11 +177,22 @@
 }
 
 @media (max-width: 650px) {
+  .kanji-modal {
+    width: 100%;
+  }
   .image-kanji-pad {
     grid-template-columns: minmax(0, 1fr);
   }
   .image-kanji-pad .kanji-pad {
-    max-width: 340px;
+    max-width: 260px;
+    margin: 8px auto;
+  }
+  .kanji-tools {
+    gap: 6px;
+  }
+  .kanji-tools button {
+    min-height: 40px;
+    padding: 6px 10px;
   }
   .kanji-results-title {
     margin-top: 12px;
