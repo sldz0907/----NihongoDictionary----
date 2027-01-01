@@ -5,7 +5,7 @@
     "grammar_points": 872,
     "corrections_single": 50,
     "corrections_passage": 5,
-    "distilled_overrides": 0
+    "distilled_overrides": 983
   },
   "dropped_counts": {
     "duplicate": 395
@@ -22,8 +22,8 @@
     "val": 624,
     "test": 624,
     "train_directions": {
-      "vi-ja": 5753,
-      "ja-vi": 6068
+      "ja-vi": 6068,
+      "vi-ja": 5753
     },
     "train_task_types": {
       "single": 11506,
@@ -35,16 +35,19 @@
   "source_breakdown": {
     "train": {
       "corrections": 49,
+      "distilled": 885,
       "grammar_points": 765,
-      "sense_examples": 4841
+      "sense_examples": 3956
     },
     "val": {
+      "distilled": 49,
       "grammar_points": 43,
-      "sense_examples": 269
+      "sense_examples": 220
     },
     "test": {
+      "distilled": 49,
       "grammar_points": 43,
-      "sense_examples": 269
+      "sense_examples": 220
     }
   },
   "leakage_check": {

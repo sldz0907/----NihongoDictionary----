@@ -1,0 +1,290 @@
+{
+  "reports": [
+    {
+      "engine": "legacy",
+      "ja_vi": {
+        "samples": 80,
+        "bleu": 26.58,
+        "chrf_pp": 43.79,
+        "cjk_leak_rate_pct": 0.0,
+        "total_time_s": 40.97,
+        "avg_latency_ms": 512.1
+      },
+      "vi_ja": {
+        "samples": 80,
+        "bleu": 23.08,
+        "chrf_pp": 17.48,
+        "missing_jp_rate_pct": 0.0,
+        "total_time_s": 53.11,
+        "avg_latency_ms": 663.9
+      },
+      "hard_ja_vi": [
+        {
+          "label": "pro_drop",
+          "source": "あまり気にせず話せる日本人として活用してください",
+          "output": "Hãy sử dụng nó như một người Nhật có thể nói mà không phải lo lắng quá nhiều",
+          "method": "fugumt-vinai"
+        },
+        {
+          "label": "polite_notice",
+          "source": "ただし、お会計だけは忘れないでください。",
+          "output": "Tuy nhiên, xin đừng quên hóa đơn.",
+          "method": "fugumt-vinai"
+        },
+        {
+          "label": "reading_yan",
+          "source": "ヤンさんのうちは町の中のべんりなところにあります。",
+          "output": "Ngôi nhà của Yan nằm ở vị trí thuận tiện trong thị trấn.",
+          "method": "fugumt-vinai"
+        },
+        {
+          "label": "business",
+          "source": "お忙しいところ恐れ入りますが、ご確認のほどよろしくお願いいたします。",
+          "output": "Tôi e là anh sẽ bận, nhưng cảm ơn anh đã xác nhận.",
+          "method": "fugumt-vinai"
+        },
+        {
+          "label": "medicine",
+          "source": "食後に1日3回、1錠ずつ水またはぬるま湯で服用してください。",
+          "output": "Uống ba lần một ngày sau khi ăn, mỗi lần một viên trong nước hoặc nước ấm.",
+          "method": "fugumt-vinai"
+        }
+      ],
+      "hard_vi_ja": [
+        {
+          "label": "casual_invite",
+          "source": "Hôm nay trời mát quá, tối nay chúng ta đi ăn ramen gần ga nhé?",
+          "output": "今日は寒いので 駅近くのラーメンを食べましょうか?",
+          "method": "nllb-200-ct2"
+        },
+        {
+          "label": "apology_late",
+          "source": "Xin lỗi vì tàu điện bị trễ nên tôi sẽ đến muộn khoảng 15 phút.",
+          "output": "電車が遅れてるので15分遅れてきます。",
+          "method": "nllb-200-ct2"
+        },
+        {
+          "label": "student_app",
+          "source": "Ứng dụng từ điển này đọc được chữ tiếng Nhật trong ảnh rất tiện lợi.",
+          "output": "この辞書アプリは写真の日本語の文字を読むのに便利です。",
+          "method": "nllb-200-ct2"
+        }
+      ],
+      "hard_passage": {
+        "time_s": 3.0,
+        "items": [
+          {
+            "source": "忘年会のお客様へ",
+            "output": "Kính gửi quý khách hàng của Bữa tiệc cuối năm",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "今年も一年、お疲れ様でした。",
+            "output": "Cảm ơn bạn đã làm việc chăm chỉ trong năm nay.",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "辛かったことも、嫌な思い出も、来年まで持ち越さないでください。",
+            "output": "Đừng mang theo bất kỳ khó khăn hoặc ký ức tồi tệ nào cho đến năm sau.",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "全部忘れて帰ってください。",
+            "output": "Xin hãy quên mọi thứ và về nhà đi.",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "ただし、お会計だけは忘れないでください。",
+            "output": "Tuy nhiên, xin đừng quên hóa đơn.",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "去年、3人忘れました。",
+            "output": "Năm ngoái tôi quên mất ba người.",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "おかげで私は、去年の嫌な思い出を今年まで持ち越しています。",
+            "output": "Nhờ điều này, tôi đã mang theo những ký ức xấu của năm ngoái cho đến năm nay.",
+            "method": "fugumt-vinai"
+          },
+          {
+            "source": "店主",
+            "output": "chủ cửa hàng",
+            "method": "fugumt-vinai"
+          }
+        ]
+      },
+      "sample_predictions_ja_vi": [
+        {
+          "ja": "危険が過ぎると神様は忘れられる。",
+          "ref": "Khi nguy hiểm qua đi, người ta thường quên mất thần linh.",
+          "hyp": "Chúa sẽ bị lãng quên nếu nguy hiểm đi quá xa."
+        },
+        {
+          "ja": "断水しました。",
+          "ref": "Nước bị cắt rồi.",
+          "hyp": "Cắt nước đi."
+        },
+        {
+          "ja": "塩は魚が腐るのを防ぐ。",
+          "ref": "Muối giúp ngăn cá bị ươn.",
+          "hyp": "Muối giúp ngăn ngừa cá bị thối."
+        },
+        {
+          "ja": "あなたの牧場は何エーカーありますか。",
+          "ref": "Trang trại của bạn rộng bao nhiêu mẫu?",
+          "hyp": "Nông trại của bạn rộng bao nhiêu mẫu?"
+        },
+        {
+          "ja": "飛行機でお酒飲むと、気圧のせいか酔いやすい。",
+          "ref": "Uống rượu trên máy bay, có lẽ do áp suất nên rất dễ say.",
+          "hyp": "Uống rượu trên máy bay rất dễ say, có lẽ là do áp lực."
+        }
+      ]
+    },
+    {
+      "engine": "gguf",
+      "ja_vi": {
+        "samples": 80,
+        "bleu": 26.07,
+        "chrf_pp": 40.67,
+        "cjk_leak_rate_pct": 0.0,
+        "total_time_s": 108.91,
+        "avg_latency_ms": 1361.4
+      },
+      "vi_ja": {
+        "samples": 80,
+        "bleu": 30.99,
+        "chrf_pp": 23.06,
+        "missing_jp_rate_pct": 0.0,
+        "total_time_s": 104.55,
+        "avg_latency_ms": 1306.8
+      },
+      "hard_ja_vi": [
+        {
+          "label": "pro_drop",
+          "source": "あまり気にせず話せる日本人として活用してください",
+          "output": "Xin hãy cứ thoải mái trò chuyện như một người Nhật mà bạn không cần phải quan tâm đến những gì tôi nói.",
+          "method": "kotoba-javi-lora-gguf"
+        },
+        {
+          "label": "polite_notice",
+          "source": "ただし、お会計だけは忘れないでください。",
+          "output": "Tuy nhiên, xin quý khách đừng quên thanh toán hóa đơn nhé.",
+          "method": "kotoba-javi-lora-gguf"
+        },
+        {
+          "label": "reading_yan",
+          "source": "ヤンさんのうちは町の中のべんりなところにあります。",
+          "output": "Nhà của anh Yan nằm ở vị trí thuận tiện trong thị trấn.",
+          "method": "kotoba-javi-lora-gguf"
+        },
+        {
+          "label": "business",
+          "source": "お忙しいところ恐れ入りますが、ご確認のほどよろしくお願いいたします。",
+          "output": "Xin lỗi vì làm phiền lúc anh/chị đang bận, mong nhận được sự hỗ trợ và chỉ bảo của anh/chị ạ.",
+          "method": "kotoba-javi-lora-gguf"
+        },
+        {
+          "label": "medicine",
+          "source": "食後に1日3回、1錠ずつ水またはぬるま湯で服用してください。",
+          "output": "Hãy uống sau bữa ăn, mỗi lần 1 viên, với nước hoặc nước nóng.",
+          "method": "kotoba-javi-lora-gguf"
+        }
+      ],
+      "hard_vi_ja": [
+        {
+          "label": "casual_invite",
+          "source": "Hôm nay trời mát quá, tối nay chúng ta đi ăn ramen gần ga nhé?",
+          "output": "今日はとても涼しいですね。今夜、駅の近くのラーメン屋で食事しましょう。",
+          "method": "kotoba-javi-lora-gguf"
+        },
+        {
+          "label": "apology_late",
+          "source": "Xin lỗi vì tàu điện bị trễ nên tôi sẽ đến muộn khoảng 15 phút.",
+          "output": "電車が遅れると、15分ほど遅れます。",
+          "method": "kotoba-javi-lora-gguf"
+        },
+        {
+          "label": "student_app",
+          "source": "Ứng dụng từ điển này đọc được chữ tiếng Nhật trong ảnh rất tiện lợi.",
+          "output": "この辞書アプリは写真の日本語文字を読み取る事ができる。",
+          "method": "kotoba-javi-lora-gguf"
+        }
+      ],
+      "hard_passage": {
+        "time_s": 11.68,
+        "items": [
+          {
+            "source": "忘年会のお客様へ",
+            "output": "Kính gửi quý khách tham dự tiệc tất niên,",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "今年も一年、お疲れ様でした。",
+            "output": "Một năm vừa qua, quý khách đã vất vả nhiều rồi.",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "辛かったことも、嫌な思い出も、来年まで持ち越さないでください。",
+            "output": "Những chuyện khó khăn hay những kỷ niệm không vui, xin đừng mang sang năm mới.",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "全部忘れて帰ってください。",
+            "output": "Hãy quên hết mọi thứ và về nhà nhé.",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "ただし、お会計だけは忘れないでください。",
+            "output": "Tuy nhiên, xin quý khách nhớ thanh toán hóa đơn nhé.",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "去年、3人忘れました。",
+            "output": "Năm ngoái đã có 3 người quên mất đấy ạ.",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "おかげで私は、去年の嫌な思い出を今年まで持ち越しています。",
+            "output": "Nhờ vậy mà tôi vẫn đang phải mang theo những kỷ niệm không vui của năm ngoái sang tận năm nay呢。",
+            "method": "kotoba-javi-lora-gguf"
+          },
+          {
+            "source": "店主",
+            "output": "Thủ lĩnh",
+            "method": "kotoba-javi-lora-gguf"
+          }
+        ]
+      },
+      "sample_predictions_ja_vi": [
+        {
+          "ja": "危険が過ぎると神様は忘れられる。",
+          "ref": "Khi nguy hiểm qua đi, người ta thường quên mất thần linh.",
+          "hyp": "Khi nguy hiểm vượt qua, thần thánh quên mất."
+        },
+        {
+          "ja": "断水しました。",
+          "ref": "Nước bị cắt rồi.",
+          "hyp": "Chúng tôi đã cắt cung cấp nước."
+        },
+        {
+          "ja": "塩は魚が腐るのを防ぐ。",
+          "ref": "Muối giúp ngăn cá bị ươn.",
+          "hyp": "Muối ngăn chặn sự hư hỏng của cá."
+        },
+        {
+          "ja": "あなたの牧場は何エーカーありますか。",
+          "ref": "Trang trại của bạn rộng bao nhiêu mẫu?",
+          "hyp": "Ngôi trang của anh ta là bao nhiêu mẫu đất?"
+        },
+        {
+          "ja": "飛行機でお酒飲むと、気圧のせいか酔いやすい。",
+          "ref": "Uống rượu trên máy bay, có lẽ do áp suất nên rất dễ say.",
+          "hyp": "Khi uống rượu trên máy bay, vì áp suất khí quyển nên bạn dễ chóng chớp."
+        }
+      ]
+    }
+  ]
+}
