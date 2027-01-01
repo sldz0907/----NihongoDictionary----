@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 const paths = {
   search: "/dictionary",
-  kanjiLookup: "/dictionary/kanji",
   grammar: "/grammar",
   translate: "/translate",
   analysis: "/analysis",
@@ -20,6 +19,10 @@ export function readRoute() {
   };
   const parts = window.location.pathname.split("/").filter(Boolean);
   if (!parts.length) return { page: "search" };
+  if (parts[0] === "dictionary" && parts[1] === "kanji")
+    return { page: "search" };
+  if (parts[0] === "grammar" && parts.length === 2)
+    return { page: "grammarDetail", id: decode(parts[1]) };
   if (parts[0] === "kanji" && parts.length === 2)
     return { page: "kanji", id: decode(parts[1]) };
   if (parts[0] === "words" && parts.length === 2)
@@ -50,11 +53,13 @@ export function useAppRoute() {
         ? `/kanji/${encodeURIComponent(id)}`
         : page === "detail"
           ? `/words/${encodeURIComponent(id)}`
-          : page === "decks" && id
-            ? `/decks/${encodeURIComponent(id)}`
-            : page === "review" && id
-              ? `/review/${encodeURIComponent(id)}`
-              : paths[page] || "/dictionary";
+          : page === "grammarDetail"
+            ? `/grammar/${encodeURIComponent(id)}`
+            : page === "decks" && id
+              ? `/decks/${encodeURIComponent(id)}`
+              : page === "review" && id
+                ? `/review/${encodeURIComponent(id)}`
+                : paths[page] || "/dictionary";
     const params = new URLSearchParams(window.location.search);
     if (page === "kanji" && window.location.pathname.startsWith("/words/"))
       params.set(

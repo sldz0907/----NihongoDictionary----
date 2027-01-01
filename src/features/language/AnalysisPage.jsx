@@ -150,6 +150,14 @@ function MiniLookupPopover({ state, onClose }) {
                   <p>{gp.examples[0][1]}</p>
                 </div>
               )}
+              <a
+                className="mini-lookup-link"
+                href={`/grammar/${encodeURIComponent(gp.id)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Mở chi tiết ngữ pháp <ArrowRight size={14} aria-hidden="true" />
+              </a>
             </div>
           ))}
         </div>

@@ -130,20 +130,18 @@ async function run() {
     await page
       .getByRole("heading", { name: "Tra ngữ pháp", exact: true })
       .waitFor();
-    await page.getByLabel("Cấp độ").selectOption("N4");
-    await page.getByRole("searchbox").fill("khong nen");
+    await button("N4").click();
+    await page.getByLabel("Ngữ pháp cần tra").fill("khong nen");
     await page.getByText("〜ないほうがいい", { exact: true }).click();
     await page
       .getByText("この道を通らないほうがいい。", { exact: true })
       .waitFor();
-    await page.getByLabel("Cấp độ hoặc nhóm").selectOption("Kính ngữ");
-    await page.getByRole("searchbox").fill("させていただく");
+    await button("← Quay lại tra ngữ pháp").click();
+    await button("Kính ngữ").click();
+    await page.getByLabel("Ngữ pháp cần tra").fill("させていただく");
     await page.getByText("〜させていただく", { exact: true }).click();
     await page.getByText("Xin phép tự giới thiệu.", { exact: true }).waitFor();
-    await button("Hán tự").click();
-    await page
-      .getByRole("heading", { name: "Tra Hán tự", exact: true })
-      .waitFor();
+    await button("← Quay lại tra ngữ pháp").click();
     await button("Dịch câu").click();
 
     await page

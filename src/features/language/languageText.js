@@ -1,3 +1,4 @@
+import { isKana, isRomaji, toHiragana } from "wanakana";
 import grammar from "./grammar.json";
 
 export const TRANSLATION_LIMIT = 800;
@@ -21,6 +22,8 @@ function grammarKey(text) {
 const patterns = grammar.map((item) => ({
   item,
   matcher: new RegExp(item.pattern, "gu"),
+  titleKey: grammarKey(item.title),
+  meaningKey: grammarKey(item.meaning),
   searchable: grammarKey(
     [
       item.title,
@@ -32,15 +35,47 @@ const patterns = grammar.map((item) => ({
   ),
 }));
 
-export function findGrammar(query, level) {
-  const words = grammarKey(query).split(/\s+/u).filter(Boolean);
-  return patterns
-    .filter(
-      ({ item, searchable }) =>
-        (!level || item.level === level) &&
-        words.every((word) => searchable.includes(word)),
-    )
-    .map(({ item }) => item);
+export function findGrammarById(slug) {
+  return grammar.find((item) => item.id === slug) || null;
+}
+
+export function findGrammar(query = "", level = "") {
+  const raw = query.trim();
+  const key = grammarKey(raw);
+  const words = key.split(/\s+/u).filter(Boolean);
+  let kanaKey = "";
+  if (raw && isRomaji(raw)) {
+    const kana = toHiragana(raw);
+    if (isKana(kana)) kanaKey = grammarKey(kana);
+  }
+  const kanaWords = kanaKey ? kanaKey.split(/\s+/u).filter(Boolean) : [];
+  const matches = patterns
+    .filter(({ item, searchable }) => {
+      if (level && item.level !== level) return false;
+      if (!words.length && !kanaWords.length) return true;
+      const hitText =
+        words.length > 0 && words.every((word) => searchable.includes(word));
+      const hitKana =
+        kanaWords.length > 0 &&
+        kanaWords.every((word) => searchable.includes(word));
+      return hitText || hitKana;
+    })
+    .map(({ item, titleKey, meaningKey }, index) => {
+      let rank = 0;
+      if (words.length || kanaWords.length) {
+        if (titleKey === key || (kanaKey && titleKey === kanaKey)) rank = 0;
+        else if (
+          (key && titleKey.includes(key)) ||
+          (kanaKey && titleKey.includes(kanaKey))
+        )
+          rank = 1;
+        else if (key && meaningKey.includes(key)) rank = 2;
+        else rank = 3;
+      }
+      return { item, rank, index };
+    });
+  matches.sort((a, b) => a.rank - b.rank || a.index - b.index);
+  return matches.map(({ item }) => item);
 }
 
 export function grammarInText(text) {

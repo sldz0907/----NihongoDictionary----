@@ -121,4 +121,28 @@ public sealed class LearningApiTests(PostgresFixture fixture):IClassFixture<Post
         var stats = await client.GetFromJsonAsync<JsonElement>("/api/v1/learning/stats");
         Assert.Equal("UTC", stats.GetProperty("timeZone").GetString());
     }
+    [Fact]
+    public async Task GrammarCardRoundTripsSlugAndRejectsDuplicates()
+    {
+        using var client = await Login();
+        var deck = await Deck(client, "Ngữ pháp N4");
+        var input = new CardInput(
+            "〜なければならない",
+            "N4 · V(ない) bỏ い + ければならない",
+            "Phải làm gì\nDiễn tả nghĩa vụ bắt buộc.",
+            "薬を飲まなければならない。",
+            "Tôi phải uống thuốc.",
+            GrammarSlug: "nakereba-naranai");
+        var saved = await Add(client, deck, input);
+        Assert.Equal("nakereba-naranai", saved.GrammarSlug);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send(client, $"/decks/{deck}/cards", HttpMethod.Post, input)).StatusCode);
+        Assert.Equal(HttpStatusCode.BadRequest, (await Send(client, $"/decks/{deck}/cards", HttpMethod.Post, input with { EntryId = Guid.NewGuid(), SenseId = Guid.NewGuid() })).StatusCode);
+        var fetched = Assert.Single((await client.GetFromJsonAsync<Card[]>($"/api/v1/learning/decks/{deck}/cards"))!);
+        Assert.Equal("nakereba-naranai", fetched.GrammarSlug);
+        var edited = await Send(client, $"/cards/{saved.Id}", HttpMethod.Put, new { deckId = deck, card = input with { Back = "Bắt buộc phải làm gì", Version = saved.Version } });
+        edited.EnsureSuccessStatusCode();
+        var updated = (await edited.Content.ReadFromJsonAsync<Card>())!;
+        Assert.Equal("nakereba-naranai", updated.GrammarSlug);
+        Assert.Equal(HttpStatusCode.Conflict, (await Send(client, $"/decks/{deck}/cards", HttpMethod.Post, input with { Back = "Nghĩa khác" })).StatusCode);
+    }
 }

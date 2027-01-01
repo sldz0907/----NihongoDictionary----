@@ -1,3 +1,12 @@
+import { isKana, isRomaji, toHiragana } from "wanakana";
+
+export function toRomajiKana(q) {
+  const trimmed = (q || "").trim();
+  if (!trimmed || !isRomaji(trimmed)) return "";
+  const kana = toHiragana(trimmed);
+  return isKana(kana) ? kana : "";
+}
+
 export class AiUnavailableError extends Error {
   constructor(
     message = "Dịch vụ AI đang tạm nghỉ. Hãy bật máy chủ AI và thử lại.",
@@ -191,10 +200,23 @@ export async function analyzeRemote({
   return await readJsonOrThrow(response);
 }
 
-export async function fetchGrammar({ q = "", level = "", signal } = {}) {
+export async function fetchGrammar({
+  q = "",
+  level = "",
+  page = 1,
+  pageSize = 10,
+  signal,
+} = {}) {
   const params = new URLSearchParams();
-  if (q.trim()) params.set("q", q.trim());
+  const trimmed = q.trim();
+  if (trimmed) {
+    params.set("q", trimmed);
+    const kana = toRomajiKana(trimmed);
+    if (kana && kana !== trimmed) params.set("kana", kana);
+  }
   if (level.trim()) params.set("level", level.trim());
+  if (page != null) params.set("page", String(page));
+  if (pageSize != null) params.set("pageSize", String(pageSize));
   const qs = params.toString();
   let response;
   try {
@@ -205,5 +227,27 @@ export async function fetchGrammar({ q = "", level = "", signal } = {}) {
   }
   const data = await readJsonOrThrow(response);
   if (!Array.isArray(data?.items)) throw new AiUnavailableError();
-  return data.items;
+  return {
+    items: data.items,
+    total: typeof data.total === "number" ? data.total : data.items.length,
+    page: typeof data.page === "number" ? data.page : page,
+    pageSize: typeof data.pageSize === "number" ? data.pageSize : pageSize,
+  };
+}
+
+export function fetchGrammarSuggestions(q, level = "", signal) {
+  return fetchGrammar({ q, level, page: 1, pageSize: 6, signal });
+}
+
+export async function fetchGrammarById(slug, signal) {
+  let response;
+  try {
+    response = await fetch(`/api/v1/grammar/${encodeURIComponent(slug)}`, {
+      signal,
+    });
+  } catch (err) {
+    if (err.name === "AbortError") throw err;
+    throw new AiUnavailableError();
+  }
+  return await readJsonOrThrow(response);
 }

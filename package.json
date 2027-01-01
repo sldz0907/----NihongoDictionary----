@@ -11,7 +11,16 @@
     "preview": "vite preview --host 127.0.0.1",
     "format": "prettier --write src package.json vite.config.js index.html",
     "format:check": "prettier --check src package.json vite.config.js index.html",
-    "test:ui": "node scripts/qa/browser/check-source-only.cjs"
+    "test:ui": "node scripts/qa/browser/check-source-only.cjs",
+    "test:unit": "node --test scripts/qa/tests/00-offline-unit.test.mjs",
+    "test:qa:dict": "node scripts/qa/tests/01-dictionary-vocab.cjs",
+    "test:qa:kanji": "node scripts/qa/tests/02-kanji-draw.cjs",
+    "test:qa:grammar": "node scripts/qa/tests/03-grammar-lookup.cjs",
+    "test:qa:translate": "node scripts/qa/tests/04-translation.cjs",
+    "test:qa:ocr": "node scripts/qa/tests/05-analysis-ocr.cjs",
+    "test:qa:study": "node scripts/qa/tests/06-study-flashcards.cjs",
+    "test:qa:auth": "node scripts/qa/tests/07-account-auth-nav.cjs",
+    "test:qa:all": "node scripts/qa/tests/run-all.mjs --e2e"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

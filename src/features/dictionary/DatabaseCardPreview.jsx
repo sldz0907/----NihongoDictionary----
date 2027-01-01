@@ -15,6 +15,19 @@ export default function DatabaseCardPreview({ modal, user, onLogin, onClose }) {
     [retry, setRetry] = useState(0);
   const lock = useRef(false);
   useEffect(() => {
+    if (modal.type === "grammarPreview") {
+      const g = modal.grammar;
+      setError("");
+      setDraft({
+        front: g.title,
+        reading: [g.level, g.structure].filter(Boolean).join(" · "),
+        back: [g.meaning, g.note].filter(Boolean).join("\n"),
+        example: g.examples?.[0]?.[0] || "",
+        translation: g.examples?.[0]?.[1] || "",
+        grammarSlug: g.id,
+      });
+      return;
+    }
     const c = new AbortController();
     setError("");
     api

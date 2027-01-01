@@ -23,6 +23,7 @@ import DecksPage from "../features/study/DecksPage";
 import ReviewPage from "../features/study/ReviewPage";
 import AnalysisPage from "../features/language/AnalysisPage";
 import GrammarPage from "../features/language/GrammarPage";
+import GrammarDetailPage from "../features/language/GrammarDetailPage";
 import TranslationPage from "../features/language/TranslationPage";
 import ProfilePage from "../features/account/ProfilePage";
 import { learning } from "../features/study/learningApi";
@@ -31,8 +32,8 @@ import "../features/language/language.css";
 
 const titles = {
   search: "Tra từ điển",
-  kanjiLookup: "Tra Hán tự",
   grammar: "Tra ngữ pháp",
+  grammarDetail: "Chi tiết ngữ pháp",
   translate: "Dịch câu",
   analysis: "Phân tích ảnh",
   detail: "Chi tiết từ",
@@ -52,6 +53,8 @@ export default function App() {
       ? "vi"
       : "ja",
   );
+  const [grammarQuery, setGrammarQuery] = useState("");
+  const [grammarLevel, setGrammarLevel] = useState("");
   const [retry, setRetry] = useState(0),
     [modal, setModal] = useState(null),
     [mobile, setMobile] = useState(false);
@@ -170,14 +173,14 @@ export default function App() {
   function preview(entryId, senseId, selection = {}) {
     if (senseId) setModal({ type: "preview", entryId, senseId, selection });
   }
-  const dictionaryPage = [
-    "search",
-    "kanjiLookup",
-    "grammar",
-    "translate",
-  ].includes(route.page);
+  function previewGrammar(grammar) {
+    if (grammar) setModal({ type: "grammarPreview", grammar });
+  }
+  const dictionaryPage = ["search", "grammar", "translate"].includes(
+    route.page,
+  );
   const active =
-    dictionaryPage || ["detail", "kanji"].includes(route.page)
+    dictionaryPage || ["detail", "kanji", "grammarDetail"].includes(route.page)
       ? "search"
       : route.page;
   return (
@@ -272,9 +275,8 @@ export default function App() {
           tabIndex={-1}
           ref={main}
         >
-          {["search", "kanjiLookup"].includes(route.page) && (
+          {route.page === "search" && (
             <SearchPage
-              mode={route.page}
               query={query}
               setQuery={setQuery}
               direction={direction}
@@ -288,7 +290,23 @@ export default function App() {
               historyReady={!accountBusy}
             />
           )}
-          {route.page === "grammar" && <GrammarPage go={go} />}
+          {route.page === "grammar" && (
+            <GrammarPage
+              go={go}
+              query={grammarQuery}
+              setQuery={setGrammarQuery}
+              level={grammarLevel}
+              setLevel={setGrammarLevel}
+              onPreview={previewGrammar}
+            />
+          )}
+          {route.page === "grammarDetail" && (
+            <GrammarDetailPage
+              slug={route.id}
+              go={go}
+              onPreview={previewGrammar}
+            />
+          )}
           {route.page === "translate" && (
             <TranslationPage
               go={go}

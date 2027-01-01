@@ -17,6 +17,7 @@ internal static partial class LanguageEndpoints
     public static void MapLanguage(this RouteGroupBuilder api)
     {
         api.MapGet("/grammar", GetGrammar);
+        api.MapGet("/grammar/{slug}", GetGrammarBySlug);
         api.MapPost("/language/translate", Translate).DisableAntiforgery();
         api.MapPost("/language/ocr", Ocr).DisableAntiforgery();
         api.MapPost("/language/analyze", Analyze).DisableAntiforgery();
@@ -34,36 +35,157 @@ internal static partial class LanguageEndpoints
         NpgsqlDataSource source,
         CancellationToken ct,
         string? q = null,
-        string? level = null)
+        string? kana = null,
+        string? level = null,
+        int? page = null,
+        int? pageSize = null)
     {
-        var folded = string.IsNullOrWhiteSpace(q) ? "" : FoldGrammarQuery(q);
+        var raw = q?.Trim() ?? "";
+        var folded = string.IsNullOrWhiteSpace(raw) ? "" : FoldGrammarQuery(raw);
+        var rawKana = kana?.Trim() ?? "";
+        var foldedKana = string.IsNullOrWhiteSpace(rawKana) ? "" : FoldGrammarQuery(rawKana);
         var levelFilter = string.IsNullOrWhiteSpace(level) ? "" : level.Trim();
+        var usePaging = page.HasValue || pageSize.HasValue;
+        var resolvedPage = Math.Max(1, page ?? 1);
+        var resolvedSize = Math.Clamp(pageSize ?? 10, 1, 50);
+        var offset = (resolvedPage - 1) * resolvedSize;
         try
         {
-            const string sql = """
-                SELECT jsonb_build_object(
-                    'items', COALESCE(jsonb_agg(
-                        jsonb_build_object(
-                            'id', slug,
-                            'level', level,
-                            'title', title,
-                            'meaning', meaning,
-                            'structure', structure,
-                            'note', note,
-                            'pattern', pattern,
-                            'examples', examples
-                        ) ORDER BY sort_order, id
-                    ), '[]'::jsonb)
-                )::text
-                FROM dictionary.grammar_points
+            const string filterSql = """
                 WHERE (@level = '' OR level = @level)
-                  AND (@q = '' OR search_text ILIKE '%' || @q || '%' OR title ILIKE '%' || @raw || '%' OR meaning ILIKE '%' || @raw || '%');
+                  AND (
+                    (@q = '' AND @kana = '')
+                    OR (@q <> '' AND (search_text ILIKE '%' || @q || '%' OR title ILIKE '%' || @raw || '%' OR meaning ILIKE '%' || @raw || '%'))
+                    OR (@kana <> '' AND (search_text ILIKE '%' || @kana || '%' OR title ILIKE '%' || @rawKana || '%'))
+                  )
+                """;
+            var sql = usePaging
+                ? $"""
+                WITH filtered AS (
+                    SELECT id, slug, level, title, meaning, structure, note, pattern, examples, sort_order,
+                        CASE
+                            WHEN @q = '' AND @kana = '' THEN 0
+                            WHEN lower(regexp_replace(title, '[~〜～\s　]', '', 'g')) = lower(regexp_replace(@raw, '[~〜～\s　]', '', 'g'))
+                              OR (@rawKana <> '' AND lower(regexp_replace(title, '[~〜～\s　]', '', 'g')) = lower(regexp_replace(@rawKana, '[~〜～\s　]', '', 'g'))) THEN 0
+                            WHEN title ILIKE '%' || @raw || '%'
+                              OR (@rawKana <> '' AND title ILIKE '%' || @rawKana || '%') THEN 1
+                            WHEN meaning ILIKE '%' || @raw || '%'
+                              OR search_text ILIKE '%' || @q || '%' THEN 2
+                            ELSE 3
+                        END AS rank
+                    FROM dictionary.grammar_points
+                    {filterSql}
+                ),
+                paged AS (
+                    SELECT * FROM filtered
+                    ORDER BY rank, sort_order, id
+                    LIMIT @size OFFSET @offset
+                )
+                SELECT jsonb_build_object(
+                    'items', COALESCE((
+                        SELECT jsonb_agg(
+                            jsonb_build_object(
+                                'id', slug,
+                                'level', level,
+                                'title', title,
+                                'meaning', meaning,
+                                'structure', structure,
+                                'note', note,
+                                'pattern', pattern,
+                                'examples', examples
+                            ) ORDER BY rank, sort_order, id
+                        ) FROM paged
+                    ), '[]'::jsonb),
+                    'total', (SELECT count(*) FROM filtered),
+                    'page', @page,
+                    'pageSize', @size
+                )::text;
+                """
+                : $"""
+                WITH filtered AS (
+                    SELECT id, slug, level, title, meaning, structure, note, pattern, examples, sort_order,
+                        CASE
+                            WHEN @q = '' AND @kana = '' THEN 0
+                            WHEN lower(regexp_replace(title, '[~〜～\s　]', '', 'g')) = lower(regexp_replace(@raw, '[~〜～\s　]', '', 'g'))
+                              OR (@rawKana <> '' AND lower(regexp_replace(title, '[~〜～\s　]', '', 'g')) = lower(regexp_replace(@rawKana, '[~〜～\s　]', '', 'g'))) THEN 0
+                            WHEN title ILIKE '%' || @raw || '%'
+                              OR (@rawKana <> '' AND title ILIKE '%' || @rawKana || '%') THEN 1
+                            WHEN meaning ILIKE '%' || @raw || '%'
+                              OR search_text ILIKE '%' || @q || '%' THEN 2
+                            ELSE 3
+                        END AS rank
+                    FROM dictionary.grammar_points
+                    {filterSql}
+                )
+                SELECT jsonb_build_object(
+                    'items', COALESCE((
+                        SELECT jsonb_agg(
+                            jsonb_build_object(
+                                'id', slug,
+                                'level', level,
+                                'title', title,
+                                'meaning', meaning,
+                                'structure', structure,
+                                'note', note,
+                                'pattern', pattern,
+                                'examples', examples
+                            ) ORDER BY rank, sort_order, id
+                        ) FROM filtered
+                    ), '[]'::jsonb),
+                    'total', (SELECT count(*) FROM filtered)
+                )::text;
                 """;
             await using var cmd = source.CreateCommand(sql);
             cmd.Parameters.AddWithValue("level", levelFilter);
             cmd.Parameters.AddWithValue("q", folded);
-            cmd.Parameters.AddWithValue("raw", q?.Trim() ?? "");
-            var json = (string?)await cmd.ExecuteScalarAsync(ct) ?? """{"items":[]}""";
+            cmd.Parameters.AddWithValue("raw", raw);
+            cmd.Parameters.AddWithValue("kana", foldedKana);
+            cmd.Parameters.AddWithValue("rawKana", rawKana);
+            if (usePaging)
+            {
+                cmd.Parameters.AddWithValue("page", resolvedPage);
+                cmd.Parameters.AddWithValue("size", resolvedSize);
+                cmd.Parameters.AddWithValue("offset", offset);
+            }
+            var json = (string?)await cmd.ExecuteScalarAsync(ct) ?? """{"items":[],"total":0}""";
+            return Results.Content(json, "application/json; charset=utf-8");
+        }
+        catch (PostgresException e) when (e.SqlState == "42P01")
+        {
+            return ApiError.Result(ctx, 503, "GRAMMAR_UNAVAILABLE", "Kho ngữ pháp chưa được khởi tạo.");
+        }
+    }
+
+    private static async Task<IResult> GetGrammarBySlug(
+        string slug,
+        HttpContext ctx,
+        NpgsqlDataSource source,
+        CancellationToken ct)
+    {
+        if (string.IsNullOrWhiteSpace(slug) || slug.Length > 120)
+            return ApiError.Result(ctx, 400, "INVALID_REQUEST", "Mã ngữ pháp không hợp lệ.");
+        try
+        {
+            const string sql = """
+                SELECT jsonb_build_object(
+                    'id', slug,
+                    'level', level,
+                    'title', title,
+                    'meaning', meaning,
+                    'structure', structure,
+                    'note', note,
+                    'pattern', pattern,
+                    'examples', examples
+                )::text
+                FROM dictionary.grammar_points
+                WHERE slug = @slug
+                LIMIT 1;
+                """;
+            await using var cmd = source.CreateCommand(sql);
+            cmd.Parameters.AddWithValue("slug", slug.Trim());
+            var json = (string?)await cmd.ExecuteScalarAsync(ct);
+            if (json is null)
+                return ApiError.Result(ctx, 404, "GRAMMAR_NOT_FOUND", "Không tìm thấy mẫu ngữ pháp.");
             return Results.Content(json, "application/json; charset=utf-8");
         }
         catch (PostgresException e) when (e.SqlState == "42P01")

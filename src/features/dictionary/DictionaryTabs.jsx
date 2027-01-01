@@ -1,6 +1,5 @@
 const modes = [
   ["search", "Từ vựng"],
-  ["kanjiLookup", "Hán tự"],
   ["grammar", "Ngữ pháp"],
   ["translate", "Dịch câu"],
 ];

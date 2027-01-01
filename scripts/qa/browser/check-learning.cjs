@@ -55,7 +55,7 @@ let activePage, activeBrowser;
   await page.getByRole("button", { name: "Thêm thẻ", exact: true }).waitFor();
   await page.getByRole("button", { name: "Thêm thẻ", exact: true }).click();
   await page.getByLabel("Mặt trước ·").fill("学校");
-  await page.getByLabel("Cách đọc", { exact: true }).fill("がっこう");
+  await page.getByLabel("Cách đọc / cấu trúc", { exact: true }).fill("がっこう");
   await page.getByLabel("Mặt sau ·").fill("school · trường học");
   await page.getByRole("button", { name: "Lưu", exact: true }).click();
   await page

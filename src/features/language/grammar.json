@@ -481,7 +481,7 @@
     "meaning": "Vừa làm, vừa làm",
     "structure": "Thân động từ thể ます + ながら + động từ chính",
     "note": "Hai hành động có cùng chủ thể. Động từ sau ながら là hành động chính.",
-    "pattern": "(?<!残念|我|昔|僭越|勝手|失礼)ながら(?=[^。！？!?\\n])",
+    "pattern": "(?<!残念)(?<!我)(?<!昔)(?<!僭越)(?<!勝手)(?<!失礼)ながら(?=[^。！？!?\\n])",
     "examples": [
       [
         "音楽を聞きながら勉強します。",
@@ -2795,19 +2795,19 @@
   {
     "id": "keigo-itasu",
     "level": "Kính ngữ",
-    "title": "お〜する / お〜いたす",
-    "meaning": "Khiêm nhường ngữ (tôi xin... cho quý vị)",
-    "structure": "お + thân động từ thể ます + する / いたす",
-    "note": "Hạ thấp hành động của bản thân để tôn trọng người nghe.",
-    "pattern": "お[぀-ヿ一-鿿]{1,6}(?:いたし|し)(?:ます|ました|ましょう)",
+    "title": "いたす / ご〜いたす (khiêm nhường ngữ)",
+    "meaning": "Xin phép thực hiện (hạ mình lịch sự)",
+    "structure": "Danh từ hành động + いたします / ご + danh từ + いたします",
+    "note": "Khiêm nhường ngữ chuẩn của する, dùng rất thường xuyên trong văn phòng.",
+    "pattern": "(?:お|ご)[぀-ヿ一-鿿]{1,6}いた(?:す|します|しました)",
     "examples": [
       [
-        "荷物を私がお持ちします。",
-        "Để tôi xách hành lý giúp anh/chị ạ."
+        "明日改めてご連絡いたします。",
+        "Ngày mai tôi xin phép liên hệ lại ạ."
       ],
       [
-        "後ほどご連絡いたします。",
-        "Tôi xin liên lạc lại sau ạ."
+        "会場までご案内いたします。",
+        "Tôi xin phép dẫn đường tới hội trường ạ."
       ]
     ]
   },
@@ -4370,21 +4370,21 @@
     ]
   },
   {
-    "id": "n2-wo-meぐtte",
+    "id": "n2-wo-megutte",
     "level": "N2",
     "title": "〜をめぐって",
-    "meaning": "Xoay quanh (cuộc tranh luận, vấn đề)",
+    "meaning": "Xoay quanh (vấn đề đang tranh cãi)",
     "structure": "Danh từ + をめぐって / をめぐる",
-    "note": "Dùng cho các cuộc thảo luận, bất đồng hoặc cạnh tranh.",
+    "note": "Phổ biến trong tin tức chính trị, xã hội.",
     "pattern": "をめぐ(?:って|る|り)",
     "examples": [
       [
-        "環境問題をめぐって議論が続いている。",
-        "Tranh luận xoay quanh vấn đề môi trường vẫn tiếp diễn."
+        "環境保護をめぐって議論が続いている。",
+        "Cuộc tranh luận xoay quanh bảo vệ môi trường vẫn tiếp diễn."
       ],
       [
-        "遺産をめぐる争いが起きた。",
-        "Đã xảy ra tranh chấp quanh tài sản thừa kế."
+        "新政策をめぐる問題が多い。",
+        "Có nhiều vấn đề xoay quanh chính sách mới."
       ]
     ]
   },
@@ -5757,63 +5757,6 @@
     ]
   },
   {
-    "id": "n4-te-aru",
-    "level": "N4",
-    "title": "〜てある",
-    "meaning": "Đang được (làm sẵn, có chủ đích)",
-    "structure": "Danh từ + が + tha động từ thể て + ある",
-    "note": "Diễn tả kết quả còn lại của một hành động do ai đó chủ ý làm.",
-    "pattern": "[てで](?:ある|あります|あった|ありました)",
-    "examples": [
-      [
-        "壁にポスターが貼ってあります。",
-        "Trên tường có dán sẵn một tấm áp phích."
-      ],
-      [
-        "テーブルにお皿が並べてある。",
-        "Trên bàn đã bày sẵn đĩa."
-      ]
-    ]
-  },
-  {
-    "id": "n4-yasui-nikui",
-    "level": "N4",
-    "title": "〜やすい / 〜にくい",
-    "meaning": "Dễ ... / khó ...",
-    "structure": "Thân động từ thể ます + やすい・にくい",
-    "note": "Biến động từ thành tính từ đuôi い để đánh giá độ dễ hay khó.",
-    "pattern": "(?:やすい|やすく|やすかった|にくい|にくく|にくかった)",
-    "examples": [
-      [
-        "この説明はとてもわかりやすいです。",
-        "Lời giải thích này rất dễ hiểu."
-      ],
-      [
-        "この漢字は覚えにくいです。",
-        "Chữ Hán này khó nhớ."
-      ]
-    ]
-  },
-  {
-    "id": "n4-sugiru",
-    "level": "N4",
-    "title": "〜すぎる",
-    "meaning": "Quá... (vượt mức bình thường)",
-    "structure": "V(masu) / A-い bỏ い / A-な + すぎる",
-    "note": "Mang sắc thái tiêu cực hoặc vượt quá mức thích hợp.",
-    "pattern": "すぎ(?:る|ます|て|た|ました|ない)",
-    "examples": [
-      [
-        "昨日は食べすぎました。",
-        "Hôm qua tôi đã ăn quá nhiều."
-      ],
-      [
-        "このコーヒーは甘すぎる。",
-        "Cà phê này ngọt quá."
-      ]
-    ]
-  },
-  {
     "id": "n3-wake-de-wa-nai",
     "level": "N3",
     "title": "〜わけではない / 〜というわけではない",
@@ -5829,25 +5772,6 @@
       [
         "高いから必ずしもいいわけではない。",
         "Không phải cứ đắt là chắc chắn tốt."
-      ]
-    ]
-  },
-  {
-    "id": "n3-wake-ni-wa-ikanai",
-    "level": "N3",
-    "title": "〜わけにはいかない",
-    "meaning": "Không thể làm (do hoàn cảnh, đạo lý)",
-    "structure": "Động từ thể từ điển + わけにはいかない",
-    "note": "Dù muốn nhưng vì trách nhiệm/lẽ thường nên không thể làm.",
-    "pattern": "わけには(?:いかない|いきません)",
-    "examples": [
-      [
-        "明日試験があるから、休むわけにはいかない。",
-        "Mai có bài thi nên không thể nghỉ được."
-      ],
-      [
-        "約束したので、遅れるわけにはいきません。",
-        "Đã hứa rồi nên không thể đến trễ."
       ]
     ]
   },
@@ -5909,25 +5833,6 @@
     ]
   },
   {
-    "id": "n3-kuse-ni",
-    "level": "N3",
-    "title": "〜くせに",
-    "meaning": "Mặc dù ... thế mà lại ... (phê phán)",
-    "structure": "Mệnh đề thể thường / Nの + くせに",
-    "note": "Hàm ý trách móc hoặc mỉa mai hành vi trái ngược.",
-    "pattern": "くせに",
-    "examples": [
-      [
-        "知らないくせに、知っているふりをする。",
-        "Dù chẳng biết gì mà cứ giả vờ như biết."
-      ],
-      [
-        "自分で約束したくせに忘れてしまった。",
-        "Tự mình hứa thế mà lại quên mất."
-      ]
-    ]
-  },
-  {
     "id": "n3-tsuide-ni",
     "level": "N3",
     "title": "〜ついでに",
@@ -5943,25 +5848,6 @@
       [
         "お掃除のついでに整理もしました。",
         "Nhân tiện dọn dẹp tôi cũng sắp xếp lại luôn."
-      ]
-    ]
-  },
-  {
-    "id": "n3-ppanashi",
-    "level": "N3",
-    "title": "〜っぱなし",
-    "meaning": "Cứ để nguyên trạng thái...",
-    "structure": "Thân động từ thể ます + っぱなし",
-    "note": "Thường dùng phàn nàn việc bỏ quên không tắt/đóng/dọn.",
-    "pattern": "っぱなし",
-    "examples": [
-      [
-        "テレビをつけっぱなしで寝てしまった。",
-        "Tôi để nguyên TV bật rồi ngủ quên mất."
-      ],
-      [
-        "ドアを開けっぱなしにしないでください。",
-        "Xin đừng cứ để cửa mở toang."
       ]
     ]
   },
@@ -5985,44 +5871,6 @@
     ]
   },
   {
-    "id": "n3-ta-totan",
-    "level": "N3",
-    "title": "〜たとたん(に)",
-    "meaning": "Ngay vừa lúc ... thì ...",
-    "structure": "Động từ thể た + とたん(に)",
-    "note": "Biến cố bất ngờ xảy ra ngay khoảnh khắc hành động trước vừa kết thúc.",
-    "pattern": "[ただ]とたん(?:に)?",
-    "examples": [
-      [
-        "家を出たとたん、雨が降り出した。",
-        "Vừa bước ra khỏi nhà thì trời đổ mưa."
-      ],
-      [
-        "立ち上がったとたんにめまいがした。",
-        "Vừa đứng dậy thì bị chóng mặt."
-      ]
-    ]
-  },
-  {
-    "id": "n3-uchi-ni",
-    "level": "N3",
-    "title": "〜うちに",
-    "meaning": "Trong khi còn ... (tranh thủ)",
-    "structure": "Động từ / tính từ / Nの + うちに",
-    "note": "Thường nhắc làm việc gì trước khi trạng thái hiện tại thay đổi.",
-    "pattern": "うちに",
-    "examples": [
-      [
-        "温かいうちに召し上がってください。",
-        "Xin hãy dùng khi món ăn còn nóng."
-      ],
-      [
-        "若いうちにいろいろ経験したい。",
-        "Khi còn trẻ tôi muốn trải nghiệm nhiều điều."
-      ]
-    ]
-  },
-  {
     "id": "n3-saichuu-ni",
     "level": "N3",
     "title": "〜最中に / 〜最中だ",
@@ -6042,101 +5890,6 @@
     ]
   },
   {
-    "id": "n3-ni-yotte",
-    "level": "N3",
-    "title": "〜によって / 〜による",
-    "meaning": "Bởi (tác nhân), do, tùy theo, bằng phương tiện",
-    "structure": "Danh từ + によって・による",
-    "note": "Đa nghĩa: chỉ nguyên nhân, người sáng tác (bị động), phương pháp, hoặc sự khác biệt tùy đối tượng.",
-    "pattern": "によ(?:って|る|り)",
-    "examples": [
-      [
-        "人によって考え方が違います。",
-        "Mỗi người có cách suy nghĩ khác nhau."
-      ],
-      [
-        "台風によって電車が止まりました。",
-        "Vì bão nên tàu điện đã dừng chạy."
-      ]
-    ]
-  },
-  {
-    "id": "n3-ni-taishite",
-    "level": "N3",
-    "title": "〜に対して",
-    "meaning": "Đối với...; trái ngược với...",
-    "structure": "Danh từ + に対して / に対する",
-    "note": "Chỉ thái độ/hành động hướng tới đối tượng hoặc đối chiếu hai vế.",
-    "pattern": "に対し(?:て|する)",
-    "examples": [
-      [
-        "お客様に対して丁寧に話します。",
-        "Tôi nói chuyện lịch sự với khách hàng."
-      ],
-      [
-        "兄が活発なのに対して、弟はおとなしい。",
-        "Trái với anh trai năng động, em trai khá trầm."
-      ]
-    ]
-  },
-  {
-    "id": "n3-ni-tsuite",
-    "level": "N3",
-    "title": "〜について",
-    "meaning": "Về (chủ đề)",
-    "structure": "Danh từ + について / についての",
-    "note": "Dùng khi bàn luận, hỏi han, nghiên cứu về một vấn đề.",
-    "pattern": "につい(?:て|ての)",
-    "examples": [
-      [
-        "日本の文化について調べています。",
-        "Tôi đang tìm hiểu về văn hóa Nhật Bản."
-      ],
-      [
-        "この問題について相談したい。",
-        "Tôi muốn trao đổi về vấn đề này."
-      ]
-    ]
-  },
-  {
-    "id": "n3-ni-totte",
-    "level": "N3",
-    "title": "〜にとって",
-    "meaning": "Đối với (quan điểm, lập trường của ai)",
-    "structure": "Danh từ chỉ người/nhóm + にとって",
-    "note": "Đánh giá một việc dựa trên góc nhìn của đối tượng nêu trước.",
-    "pattern": "にとって",
-    "examples": [
-      [
-        "私にとって家族が一番大切です。",
-        "Đối với tôi gia đình là quan trọng nhất."
-      ],
-      [
-        "外国人にとって漢字は難しい。",
-        "Với người nước ngoài thì Kanji rất khó."
-      ]
-    ]
-  },
-  {
-    "id": "n3-to-shite",
-    "level": "N3",
-    "title": "〜として",
-    "meaning": "Với tư cách là, như là",
-    "structure": "Danh từ + として",
-    "note": "Xác định vai trò, chức danh hoặc vị thế.",
-    "pattern": "として",
-    "examples": [
-      [
-        "留学生として日本に来ました。",
-        "Tôi sang Nhật với tư cách du học sinh."
-      ],
-      [
-        "お土産として買いました。",
-        "Tôi mua để làm quà lưu niệm."
-      ]
-    ]
-  },
-  {
     "id": "n3-tsumori-datta",
     "level": "N3",
     "title": "〜つもりだった",
@@ -6152,44 +5905,6 @@
       [
         "送ったつもりでしたが、届いていませんでした。",
         "Tôi tưởng đã gửi rồi nhưng hóa ra chưa tới."
-      ]
-    ]
-  },
-  {
-    "id": "n3-muke",
-    "level": "N3",
-    "title": "〜向け / 〜向き",
-    "meaning": "Dành cho (đối tượng) / phù hợp với",
-    "structure": "Danh từ + 向け(だ) / 向き(だ)",
-    "note": "向け nhấn mạnh thiết kế có chủ đích; 向き nhấn mạnh sự phù hợp tự nhiên.",
-    "pattern": "(?:向け|向き)(?:の|に|だ|です)?",
-    "examples": [
-      [
-        "これは初心者向けの教科書です。",
-        "Đây là sách giáo khoa dành cho người mới bắt đầu."
-      ],
-      [
-        "この部屋は一人暮らし向きです。",
-        "Căn phòng này hợp cho người sống một mình."
-      ]
-    ]
-  },
-  {
-    "id": "n3-gachi",
-    "level": "N3",
-    "title": "〜がち",
-    "meaning": "Hay bị, có xu hướng (tiêu cực)",
-    "structure": "Thân động từ thể ます / Danh từ + がち",
-    "note": "Ví dụ: 遅れがち (hay trễ), 病気がち (hay ốm).",
-    "pattern": "がち(?:な|に|だ|です)?",
-    "examples": [
-      [
-        "冬は風邪をひきがちです。",
-        "Mùa đông rất dễ bị cảm lạnh."
-      ],
-      [
-        "最近、野菜が不足しがちだ。",
-        "Gần đây tôi hay bị thiếu rau."
       ]
     ]
   },
@@ -6330,37 +6045,18 @@
     "id": "n2-ue-wa",
     "level": "N2",
     "title": "〜上は",
-    "meaning": "Một khi đã ... thì đương nhiên phải ...",
-    "structure": "Động từ thể た / từ điển + 上は",
-    "note": "Thể hiện quyết tâm hoặc trách nhiệm tất yếu.",
-    "pattern": "(?:た|る)上は",
+    "meaning": "Một khi đã... thì phải...",
+    "structure": "Động từ thể từ điển / た + 上は",
+    "note": "Thể hiện quyết tâm và trách nhiệm không thể rút lui sau khi đã bắt đầu việc gì.",
+    "pattern": "(?:る|た)上は",
     "examples": [
       [
-        "引き受けた上は、最後までやり抜きます。",
-        "Một khi đã nhận lời, tôi sẽ làm tới cùng."
+        "引き受けた上は、最後まで責任を持ってやり遂げる。",
+        "Một khi đã nhận lời thì sẽ làm tròn trách nhiệm tới cùng."
       ],
       [
-        "参加する上は勝ちたい。",
-        "Đã tham gia là muốn chiến thắng."
-      ]
-    ]
-  },
-  {
-    "id": "n2-okagete-mo-n2",
-    "level": "N2",
-    "title": "〜にすぎない",
-    "meaning": "Chỉ là ... mà thôi",
-    "structure": "Danh từ / mệnh đề thể thường + にすぎない",
-    "note": "Nhấn mạnh giá trị hoặc mức độ không lớn.",
-    "pattern": "にすぎ(?:ない|ません)|に過ぎない",
-    "examples": [
-      [
-        "それはただの噂にすぎない。",
-        "Đó chỉ là tin đồn mà thôi."
-      ],
-      [
-        "まだ始まったばかりにすぎない。",
-        "Vẫn chỉ mới bắt đầu thôi."
+        "試合に出る上は、優勝を目指したい。",
+        "Đã ra thi đấu thì phải hướng tới ngôi vô địch."
       ]
     ]
   },
@@ -6555,44 +6251,6 @@
     ]
   },
   {
-    "id": "n2-to-shite-mo",
-    "level": "N2",
-    "title": "〜どころか",
-    "meaning": "Đừng nói đến ... mà ngay cả ... cũng",
-    "structure": "Danh từ / mệnh đề + どころか",
-    "note": "Nhấn mạnh thực tế trái ngược hoàn toàn hoặc nặng hơn nhiều so với điều vừa nêu.",
-    "pattern": "どころか",
-    "examples": [
-      [
-        "漢字どころか、ひらがなもまだ読めません。",
-        "Đừng nói Kanji, ngay cả Hiragana tôi còn chưa đọc được."
-      ],
-      [
-        "安くするどころか、値上げされた。",
-        "Đâu có giảm giá, ngược lại còn tăng giá."
-      ]
-    ]
-  },
-  {
-    "id": "n2-dokoro-dewa-nai",
-    "level": "N2",
-    "title": "〜どころではない",
-    "meaning": "Không phải lúc để..., đâu rảnh mà...",
-    "structure": "Danh từ / động từ thể từ điển + どころではない",
-    "note": "Hoàn cảnh quá căng thẳng nên không thể làm việc nhắc tới.",
-    "pattern": "どころ(?:では|じゃ)(?:ない|ありません)",
-    "examples": [
-      [
-        "忙しくて、旅行どころではない。",
-        "Bận quá rồi, đâu còn tâm trí đi du lịch."
-      ],
-      [
-        "怪我をして、笑うどころじゃない。",
-        "Bị thương rồi, không phải lúc cười đâu."
-      ]
-    ]
-  },
-  {
     "id": "n2-nai-koto-wa-nai",
     "level": "N2",
     "title": "〜ないことはない",
@@ -6669,40 +6327,21 @@
     ]
   },
   {
-    "id": "n2-ni-motozuite",
-    "level": "N2",
-    "title": "〜に基づいて",
-    "meaning": "Dựa trên (dữ liệu, pháp luật, sự thật)",
-    "structure": "Danh từ + に基づいて / に基づく",
-    "note": "Trang trọng hơn をもとに.",
-    "pattern": "に基づ(?:いて|き|く|いた)",
-    "examples": [
-      [
-        "法律に基づいて判断します。",
-        "Chúng tôi phán xét dựa trên pháp luật."
-      ],
-      [
-        "データに基づいた分析が必要だ。",
-        "Cần phân tích dựa trên dữ liệu thực tế."
-      ]
-    ]
-  },
-  {
     "id": "n2-ni-wataru",
     "level": "N2",
-    "title": "〜にわたって",
-    "meaning": "Kéo dài suốt, trải rộng khắp...",
-    "structure": "Danh từ chỉ thời gian/phạm vi + にわたって",
-    "note": "Nhấn mạnh quy mô lớn hoặc thời gian dài.",
-    "pattern": "にわた(?:って|り|る|った)",
+    "title": "〜にわたって / 〜にわたる",
+    "meaning": "Kéo dài suốt..., trải rộng khắp...",
+    "structure": "Danh từ phạm vi thời gian / không gian + にわたって / にわたる",
+    "note": "Nhấn mạnh quy mô dài rộng của sự việc, dự án hoặc ảnh hưởng.",
+    "pattern": "にわた(?:って|り|る)",
     "examples": [
       [
-        "三日間にわたってイベントが行われた。",
-        "Sự kiện diễn ra suốt ba ngày liền."
+        "会議は三時間にわたって行われた。",
+        "Cuộc họp đã diễn ra suốt ba tiếng đồng hồ."
       ],
       [
-        "全国にわたって調査を実施した。",
-        "Triển khai khảo sát trên toàn quốc."
+        "長年にわたる研究がついに実を結んだ。",
+        "Nghiên cứu kéo dài nhiều năm cuối cùng đã đơm hoa kết trái."
       ]
     ]
   },
@@ -6722,25 +6361,6 @@
       [
         "道を知らないばかりに遅刻した。",
         "Chỉ vì không biết đường nên bị muộn."
-      ]
-    ]
-  },
-  {
-    "id": "n2-wo-megutte",
-    "level": "N2",
-    "title": "〜をめぐって",
-    "meaning": "Xoay quanh (vấn đề đang tranh cãi)",
-    "structure": "Danh từ + をめぐって / をめぐる",
-    "note": "Phổ biến trong tin tức chính trị, xã hội.",
-    "pattern": "をめぐ(?:って|る|り)",
-    "examples": [
-      [
-        "環境保護をめぐって議論が続いている。",
-        "Cuộc tranh luận xoay quanh bảo vệ môi trường vẫn tiếp diễn."
-      ],
-      [
-        "新政策をめぐる問題が多い。",
-        "Có nhiều vấn đề xoay quanh chính sách mới."
       ]
     ]
   },
@@ -7260,19 +6880,19 @@
   {
     "id": "n1-to-aimatte",
     "level": "N1",
-    "title": "〜と相まって",
-    "meaning": "Kết hợp cùng với ... tạo hiệu ứng lớn hơn",
+    "title": "〜と相まって (kết hợp cộng hưởng)",
+    "meaning": "Hòa quyện / cộng hưởng với... tạo ra...",
     "structure": "Danh từ + と相まって",
-    "note": "Diễn tả sự cộng hưởng giữa hai yếu tố.",
+    "note": "Hai yếu tố tốt hoặc xấu kết hợp lại làm tăng cường hiệu quả chung.",
     "pattern": "と(?:相まって|あいまって)",
     "examples": [
       [
-        "美しい景色と美味しい料理と相まって最高の旅だった。",
-        "Cảnh đẹp kết hợp với món ăn ngon tạo nên chuyến đi tuyệt vời."
+        "美しい景色と温かい接客が相まって、最高の旅になった。",
+        "Cảnh đẹp cộng hưởng với phục vụ nồng hậu tạo nên chuyến đi tuyệt vời."
       ],
       [
-        "景気回復と相まって需要が伸びている。",
-        "Cộng hưởng với đà phục hồi kinh tế, nhu cầu đang tăng."
+        "不況と円安が相まって、生活が厳しくなっている。",
+        "Suy thoái cộng với đồng yên yếu khiến cuộc sống khó khăn hơn."
       ]
     ]
   },
@@ -8151,25 +7771,6 @@
     ]
   },
   {
-    "id": "keigo-sasete-itadaku",
-    "level": "Kính ngữ",
-    "title": "〜させていただく",
-    "meaning": "Xin phép được làm... (khiêm nhường ngữ)",
-    "structure": "Động từ thể sai khiến て + いただく",
-    "note": "Rất phổ biến trong email kinh doanh và thông báo lịch sự.",
-    "pattern": "させて(?:いただ|頂)(?:き|く|きます|きました|けます)",
-    "examples": [
-      [
-        "明日休ませていただきます。",
-        "Ngày mai tôi xin phép được nghỉ ạ."
-      ],
-      [
-        "私から説明させていただきます。",
-        "Tôi xin phép được trình bày ạ."
-      ]
-    ]
-  },
-  {
     "id": "keigo-te-orimasu",
     "level": "Kính ngữ",
     "title": "〜ております",
@@ -8185,25 +7786,6 @@
       [
         "現在確認中でございます。",
         "Hiện tại chúng tôi đang tiến hành xác nhận."
-      ]
-    ]
-  },
-  {
-    "id": "keigo-de-gozaimasu",
-    "level": "Kính ngữ",
-    "title": "〜でございます",
-    "meaning": "Là... (dạng lịch sự tối đa của です)",
-    "structure": "Danh từ / tính từ + でございます",
-    "note": "Rất thường nghe ở nhà hàng, khách sạn, quầy lễ tân.",
-    "pattern": "でございます|でございました",
-    "examples": [
-      [
-        "お会計は三千円でございます。",
-        "Tổng hóa đơn của quý khách là 3.000 yên ạ."
-      ],
-      [
-        "こちらがご案内資料でございます。",
-        "Đây là tài liệu hướng dẫn ạ."
       ]
     ]
   },
@@ -8280,6 +7862,4243 @@
       [
         "深くお詫び申し上げます。",
         "Chúng tôi xin chân thành tạ lỗi."
+      ]
+    ]
+  },
+  {
+    "id": "n5-no-hou",
+    "level": "N5",
+    "title": "〜のほう",
+    "meaning": "Phía..., cái... (so sánh / lựa chọn)",
+    "structure": "Danh từ + のほう / Động từ thể từ điển + ほう",
+    "note": "Dùng để chỉ rõ đối tượng được chọn hoặc nổi trội hơn khi so sánh hai thứ.",
+    "pattern": "(?:のほう|の方)が",
+    "examples": [
+      [
+        "赤いほうを買いました。",
+        "Tôi đã mua cái màu đỏ."
+      ],
+      [
+        "電車で行くほうが早いです。",
+        "Đi bằng tàu điện thì nhanh hơn."
+      ]
+    ]
+  },
+  {
+    "id": "n5-to-onaji",
+    "level": "N5",
+    "title": "〜と同じ",
+    "meaning": "Giống với...",
+    "structure": "Danh từ A + は + Danh từ B + と同じ(だ / です)",
+    "note": "Biểu thị hai đối tượng có đặc điểm, kích thước hoặc mức độ giống hệt nhau.",
+    "pattern": "と同じ",
+    "examples": [
+      [
+        "私のかばんはあなたのと同じです。",
+        "Cặp của tôi giống với cặp của bạn."
+      ],
+      [
+        "去年と同じホテルに泊まりました。",
+        "Tôi đã ở cùng khách sạn như năm ngoái."
+      ]
+    ]
+  },
+  {
+    "id": "n5-to-chigau",
+    "level": "N5",
+    "title": "〜と違う",
+    "meaning": "Khác với...",
+    "structure": "Danh từ A + は + Danh từ B + と違う / 違います",
+    "note": "Diễn tả sự khác biệt giữa hai người, vật hoặc ý kiến.",
+    "pattern": "と(?:違う|ちがう|違います|ちがいます|違った|ちがった)",
+    "examples": [
+      [
+        "この答えは私のと違います。",
+        "Đáp án này khác với đáp án của tôi."
+      ],
+      [
+        "東京は大阪と文化が違います。",
+        "Tokyo có văn hóa khác với Osaka."
+      ]
+    ]
+  },
+  {
+    "id": "n5-ga-wakaru",
+    "level": "N5",
+    "title": "〜がわかる",
+    "meaning": "Hiểu, biết...",
+    "structure": "Danh từ + が + わかる / わかります",
+    "note": "Động từ わかる đi với trợ từ が để chỉ ngôn ngữ, kiến thức hoặc vấn đề hiểu được.",
+    "pattern": "が(?:わかる|わかります|わからない|わかりません|わかった|わかりました)",
+    "examples": [
+      [
+        "英語が少しわかります。",
+        "Tôi hiểu một chút tiếng Anh."
+      ],
+      [
+        "この問題の意味がわかりません。",
+        "Tôi không hiểu ý nghĩa của câu hỏi này."
+      ]
+    ]
+  },
+  {
+    "id": "n5-ga-dekiru",
+    "level": "N5",
+    "title": "〜ができる",
+    "meaning": "Có thể làm được, biết làm...",
+    "structure": "Danh từ + が + できる / できます",
+    "note": "Biểu thị khả năng thực hiện một kỹ năng, môn thể thao hoặc danh từ hành động.",
+    "pattern": "が(?:できる|できます|できない|できません|できた|できました)",
+    "examples": [
+      [
+        "田中さんは料理ができます。",
+        "Anh Tanaka biết nấu ăn."
+      ],
+      [
+        "ここで予約ができますか。",
+        "Có thể đặt chỗ ở đây không ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-kai-frequency",
+    "level": "N5",
+    "title": "〜に〜回",
+    "meaning": "Bao nhiêu lần trong một khoảng thời gian",
+    "structure": "Khoảng thời gian + に + Số + 回 + động từ",
+    "note": "Biểu thị tần suất thực hiện hành động (mỗi tuần 3 lần, mỗi năm 1 lần...).",
+    "pattern": "に[一二三四五六七八九十0-9０-９]+回",
+    "examples": [
+      [
+        "一週間に三回運動します。",
+        "Tôi tập thể dục ba lần một tuần."
+      ],
+      [
+        "一年に一度、家族と旅行します。",
+        "Mỗi năm một lần tôi đi du lịch cùng gia đình."
+      ]
+    ]
+  },
+  {
+    "id": "n5-me-ordinal",
+    "level": "N5",
+    "title": "〜目 (số thứ tự)",
+    "meaning": "Thứ... (đếm thứ tự)",
+    "structure": "Số đếm / lượng từ + 目",
+    "note": "Gắn sau từ chỉ số lượng để tạo số thứ tự (ví dụ: 一つ目: cái thứ nhất, 二日目: ngày thứ hai).",
+    "pattern": "(?:一つ|二つ|三つ|一番|二番|三番|一日|二日|三日|一人|二人|[0-9０-９]+番)目",
+    "examples": [
+      [
+        "二つ目の角を右に曲がってください。",
+        "Hãy rẽ phải ở ngã rẽ thứ hai."
+      ],
+      [
+        "日本に来て三日目です。",
+        "Đây là ngày thứ ba kể từ khi tôi đến Nhật."
+      ]
+    ]
+  },
+  {
+    "id": "n5-zutsu",
+    "level": "N5",
+    "title": "〜ずつ",
+    "meaning": "Mỗi lần..., chia đều từng...",
+    "structure": "Số lượng + ずつ",
+    "note": "Chỉ sự phân chia đồng đều hoặc tiến hành đều đặn theo từng lượng nhỏ.",
+    "pattern": "ずつ",
+    "examples": [
+      [
+        "一人にりんごを二つずつ配ります。",
+        "Tôi phát cho mỗi người hai quả táo."
+      ],
+      [
+        "毎日少しずつ日本語を勉強しています。",
+        "Tôi học tiếng Nhật mỗi ngày một chút."
+      ]
+    ]
+  },
+  {
+    "id": "n5-naide",
+    "level": "N5",
+    "title": "〜ないで",
+    "meaning": "Mà không làm..., không...",
+    "structure": "Động từ thể ない + で + động từ chính",
+    "note": "Diễn tả việc thực hiện hành động sau trong trạng thái không làm hành động trước.",
+    "pattern": "ないで(?!ください)",
+    "examples": [
+      [
+        "砂糖を入れないでコーヒーを飲みます。",
+        "Tôi uống cà phê mà không cho đường."
+      ],
+      [
+        "傘を持たないで出かけました。",
+        "Tôi ra ngoài mà không mang ô."
+      ]
+    ]
+  },
+  {
+    "id": "n5-te-kuru-return",
+    "level": "N5",
+    "title": "〜てくる (đi rồi quay lại)",
+    "meaning": "Làm gì rồi quay lại ngay",
+    "structure": "Động từ thể て + くる / きます",
+    "note": "Trong sinh hoạt hằng ngày, dùng khi bạn rời đi làm việc nhỏ rồi sẽ quay về chỗ cũ.",
+    "pattern": "(?:買|か|行|い|見|み|聞|き|食べ|たべ|飲|の)って?くる|って?きます",
+    "examples": [
+      [
+        "ちょっと飲み物を買ってきます。",
+        "Tôi đi mua nước uống một chút rồi về ngay."
+      ],
+      [
+        "トイレに行ってきます。",
+        "Tôi đi vệ sinh một lát rồi quay lại."
+      ]
+    ]
+  },
+  {
+    "id": "n5-mada-desu",
+    "level": "N5",
+    "title": "まだ〜です",
+    "meaning": "Vẫn còn..., vẫn chưa...",
+    "structure": "まだ + danh từ / tính từ / động từ khẳng định",
+    "note": "Diễn tả một trạng thái vẫn đang tiếp diễn ở hiện tại.",
+    "pattern": "まだ[^。！？!?]{1,18}です",
+    "examples": [
+      [
+        "まだ午後三時です。",
+        "Mới còn 3 giờ chiều thôi."
+      ],
+      [
+        "外はまだ明るいです。",
+        "Bên ngoài vẫn còn sáng."
+      ]
+    ]
+  },
+  {
+    "id": "n5-mousugu",
+    "level": "N5",
+    "title": "もうすぐ",
+    "meaning": "Sắp, chẳng bao lâu nữa",
+    "structure": "もうすぐ + động từ / danh từ thời gian",
+    "note": "Báo hiệu một sự kiện hoặc thời điểm sắp sửa đến rất gần.",
+    "pattern": "もうすぐ",
+    "examples": [
+      [
+        "もうすぐ電車が来ます。",
+        "Tàu điện sắp đến rồi."
+      ],
+      [
+        "もうすぐ夏休みですね。",
+        "Sắp đến kỳ nghỉ hè rồi nhỉ."
+      ]
+    ]
+  },
+  {
+    "id": "n5-sakki",
+    "level": "N5",
+    "title": "さっき",
+    "meaning": "Vừa nãy, lúc nãy",
+    "structure": "さっき + mệnh đề quá khứ",
+    "note": "Chỉ thời điểm vừa trôi qua cách đây không lâu (trong hội thoại thân mật).",
+    "pattern": "さっき",
+    "examples": [
+      [
+        "さっき昼ご飯を食べました。",
+        "Lúc nãy tôi đã ăn trưa rồi."
+      ],
+      [
+        "山田さんはさっき帰りましたよ。",
+        "Anh Yamada vừa về lúc nãy rồi đấy."
+      ]
+    ]
+  },
+  {
+    "id": "n5-zehi",
+    "level": "N5",
+    "title": "ぜひ",
+    "meaning": "Nhất định, rất mong",
+    "structure": "ぜひ + 〜たい / 〜てください / 〜ましょう",
+    "note": "Nhấn mạnh mong muốn mạnh mẽ hoặc lời mời chân thành, thường đi với 〜たい hoặc 〜てください.",
+    "pattern": "ぜひ",
+    "examples": [
+      [
+        "ぜひ日本へ行ってみたいです。",
+        "Tôi nhất định muốn thử đi Nhật một lần."
+      ],
+      [
+        "機会があれば、ぜひ遊びに来てください。",
+        "Nếu có dịp nhất định hãy đến chơi nhé."
+      ]
+    ]
+  },
+  {
+    "id": "n5-kitto-tabun",
+    "level": "N5",
+    "title": "きっと / たぶん",
+    "meaning": "Chắc chắn là / có lẽ là",
+    "structure": "きっと / たぶん + mệnh đề + でしょう / と思います",
+    "note": "きっと thể hiện độ chắc chắn cao (~90%); たぶん thể hiện phỏng đoán trung bình (~60–70%).",
+    "pattern": "(?:きっと|たぶん|多分)",
+    "examples": [
+      [
+        "明日はきっと晴れますよ。",
+        "Ngày mai chắc chắn trời sẽ nắng đấy."
+      ],
+      [
+        "たぶん雨が降ると思います。",
+        "Tôi nghĩ có lẽ trời sẽ mưa."
+      ]
+    ]
+  },
+  {
+    "id": "n5-doushite-naze",
+    "level": "N5",
+    "title": "どうして / なぜ",
+    "meaning": "Tại sao, vì sao",
+    "structure": "どうして / なぜ + câu hỏi",
+    "note": "Hỏi lý do; khi trả lời thường dùng 〜から hoặc 〜からです.",
+    "pattern": "(?:どうして|なぜ)",
+    "examples": [
+      [
+        "どうして昨日休みましたか。",
+        "Tại sao hôm qua bạn nghỉ học?"
+      ],
+      [
+        "なぜ遅れたんですか。",
+        "Vì sao bạn lại đến muộn vậy?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-ikutsu-ikura",
+    "level": "N5",
+    "title": "いくつ / いくら",
+    "meaning": "Bao nhiêu cái (tuổi) / bao nhiêu tiền",
+    "structure": "Danh từ + は + いくつ / いくら + ですか",
+    "note": "いくつ hỏi số lượng chung hoặc tuổi tác; いくら hỏi giá tiền.",
+    "pattern": "(?:いくつ|いくら)",
+    "examples": [
+      [
+        "りんごをいくつ買いますか。",
+        "Bạn mua mấy quả táo?"
+      ],
+      [
+        "このシャツはいくらですか。",
+        "Chiếc áo sơ mi này giá bao nhiêu?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-kurai-kakaru",
+    "level": "N5",
+    "title": "〜くらいかかる",
+    "meaning": "Mất khoảng (thời gian / tiền bạc)",
+    "structure": "Khoảng thời gian / số tiền + くらい / ぐらい + かかる",
+    "note": "Diễn tả ước lượng thời gian hoặc chi phí cần thiết để làm gì.",
+    "pattern": "(?:くらい|ぐらい)(?:かかる|かかります|かかった|かかりました)",
+    "examples": [
+      [
+        "駅から家まで二十分くらいかかります。",
+        "Từ nhà ga về nhà mất khoảng 20 phút."
+      ],
+      [
+        "修理に一万円ぐらいかかりました。",
+        "Sửa chữa tốn khoảng 10.000 yên."
+      ]
+    ]
+  },
+  {
+    "id": "n5-no-mae-ato",
+    "level": "N5",
+    "title": "〜の前 / 〜の後",
+    "meaning": "Phía trước / phía sau; trước khi / sau khi",
+    "structure": "Danh từ + の前(に) / の後(で)",
+    "note": "Dùng cho cả vị trí không gian lẫn thứ tự thời gian với danh từ.",
+    "pattern": "の(?:前|まえ|後|あと|うしろ)(?:に|で|の|へ)",
+    "examples": [
+      [
+        "駅の前に銀行があります。",
+        "Trước nhà ga có ngân hàng."
+      ],
+      [
+        "会議の後で食事をしましょう。",
+        "Sau cuộc họp chúng ta cùng đi ăn nhé."
+      ]
+    ]
+  },
+  {
+    "id": "n5-temo-ii-desuka",
+    "level": "N5",
+    "title": "〜てもいいですか",
+    "meaning": "Tôi làm... có được không ạ?",
+    "structure": "Động từ thể て + もいいですか",
+    "note": "Cách xin phép lịch sự để thực hiện một hành động nào đó.",
+    "pattern": "[てで]もいいですか",
+    "examples": [
+      [
+        "写真を撮ってもいいですか。",
+        "Tôi chụp ảnh có được không ạ?"
+      ],
+      [
+        "ここに座ってもいいですか。",
+        "Tôi ngồi ở đây được không?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-masen-ka-invite",
+    "level": "N5",
+    "title": "いっしょに〜ませんか",
+    "meaning": "Cùng tôi làm... nhé?",
+    "structure": "いっしょに + thân động từ thể ます + ませんか",
+    "note": "Mẫu câu rủ rê lịch sự và thân thiện trong giao tiếp hằng ngày.",
+    "pattern": "(?:いっしょに|一緒に)[^。！？!?]{1,18}ませんか",
+    "examples": [
+      [
+        "いっしょに昼ご飯を食べませんか。",
+        "Cùng ăn trưa với tôi nhé?"
+      ],
+      [
+        "週末に一緒にテニスをしませんか。",
+        "Cuối tuần cùng chơi tennis nhé?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-no-wa-desu",
+    "level": "N5",
+    "title": "〜のは〜です",
+    "meaning": "Điều / việc mà... là...",
+    "structure": "Động từ / tính từ + のは + danh từ / tính từ + です",
+    "note": "Đưa một mệnh đề lên làm chủ đề câu để nhấn mạnh phần thông tin phía sau.",
+    "pattern": "のは[^。！？!?]{1,20}です",
+    "examples": [
+      [
+        "私が好きなのは音楽です。",
+        "Thứ tôi thích là âm nhạc."
+      ],
+      [
+        "早起きするのは大変です。",
+        "Việc dậy sớm thật vất vả."
+      ]
+    ]
+  },
+  {
+    "id": "n5-de-nan-to-iimasu",
+    "level": "N5",
+    "title": "〜は〜語で何と言いますか",
+    "meaning": "...trong tiếng ... nói là gì?",
+    "structure": "Từ + は + Ngôn ngữ + で何と言いますか",
+    "note": "Mẫu câu cực kỳ hữu ích khi học ngoại ngữ để hỏi cách gọi một từ.",
+    "pattern": "語で何と言いますか",
+    "examples": [
+      [
+        "「ありがとう」はベトナム語で何と言いますか。",
+        "“Arigatou” trong tiếng Việt nói là gì?"
+      ],
+      [
+        "これは英語で何と言いますか。",
+        "Cái này trong tiếng Anh gọi là gì?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-mo-ja-arimasen",
+    "level": "N5",
+    "title": "〜じゃありません / 〜じゃないです",
+    "meaning": "Không phải là (thân mật / hội thoại)",
+    "structure": "Danh từ / tính từ な + じゃありません / じゃないです",
+    "note": "Dạng hội thoại tự nhiên hơn của 〜ではありません.",
+    "pattern": "(?:じゃありません|じゃないです)",
+    "examples": [
+      [
+        "私は日本人じゃありません。",
+        "Tôi không phải là người Nhật."
+      ],
+      [
+        "ここは図書館じゃないです。",
+        "Ở đây không phải là thư viện."
+      ]
+    ]
+  },
+  {
+    "id": "n5-ku-nai-desu",
+    "level": "N5",
+    "title": "〜くないです / 〜くありません",
+    "meaning": "Không... (phủ định tính từ đuôi い)",
+    "structure": "Tính từ い bỏ い + くないです / くありません",
+    "note": "Hai cách nói phủ định lịch sự của tính từ い. Ngoại lệ: いい → よくないです.",
+    "pattern": "(?:くないです|くありません)",
+    "examples": [
+      [
+        "この店は高くないです。",
+        "Quán này không đắt."
+      ],
+      [
+        "今日はあまり暑くありません。",
+        "Hôm nay trời không nóng lắm."
+      ]
+    ]
+  },
+  {
+    "id": "n5-katta-desu",
+    "level": "N5",
+    "title": "〜かったです / 〜くなかったです",
+    "meaning": "Đã... / đã không... (quá khứ tính từ い)",
+    "structure": "Tính từ い bỏ い + かったです / くなかったです",
+    "note": "Chia thì quá khứ khẳng định và phủ định cho tính từ đuôi い. Ngoại lệ: いい → よかったです.",
+    "pattern": "(?:かったです|くなかったです)",
+    "examples": [
+      [
+        "旅行はとても楽しかったです。",
+        "Chuyến du lịch đã rất vui."
+      ],
+      [
+        "テストは難しくなかったです。",
+        "Bài kiểm tra đã không khó."
+      ]
+    ]
+  },
+  {
+    "id": "n5-kute-de-connect",
+    "level": "N5",
+    "title": "〜くて (nối tính từ đuôi い)",
+    "meaning": "Và, vừa... vừa...",
+    "structure": "Tính từ い bỏ い + くて + tính từ / mệnh đề",
+    "note": "Dùng để nối nhiều tính từ đuôi い cùng miêu tả một sự vật hoặc nêu nguyên nhân nhẹ.",
+    "pattern": "[ぁ-ゖ一-龥]+くて",
+    "examples": [
+      [
+        "この部屋は広くて明るいです。",
+        "Căn phòng này rộng và sáng sủa."
+      ],
+      [
+        "昨日は忙しくて大変でした。",
+        "Hôm qua tôi bận quá nên rất vất vả."
+      ]
+    ]
+  },
+  {
+    "id": "n5-ga-arimasu-ka",
+    "level": "N5",
+    "title": "〜はありますか",
+    "meaning": "Có... không ạ?",
+    "structure": "Danh từ + はありますか",
+    "note": "Dùng rất phổ biến khi đi mua sắm hoặc hỏi tìm đồ vật, dịch vụ.",
+    "pattern": "はありますか",
+    "examples": [
+      [
+        "すみません、白いシャツはありますか。",
+        "Xin lỗi, có áo sơ mi trắng không ạ?"
+      ],
+      [
+        "もっと小さいサイズはありますか。",
+        "Có cỡ nhỏ hơn không ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "n5-kara-desu",
+    "level": "N5",
+    "title": "〜からです",
+    "meaning": "Là vì...",
+    "structure": "Mệnh đề lý do + からです",
+    "note": "Dùng ở cuối câu để trả lời câu hỏi 'Tại sao?' một cách lịch sự.",
+    "pattern": "からです(?=$|[。！？!?])",
+    "examples": [
+      [
+        "道が混んでいたからです。",
+        "Là vì đường bị kẹt xe ạ."
+      ],
+      [
+        "風邪を引いたからです。",
+        "Là vì tôi bị cảm ạ."
+      ]
+    ]
+  },
+  {
+    "id": "n5-no-koto",
+    "level": "N5",
+    "title": "〜のこと",
+    "meaning": "Những chuyện / thông tin về...",
+    "structure": "Danh từ + のこと",
+    "note": "Dùng khi nói, nghĩ hoặc hỏi về ai đó hay một sự việc cụ thể.",
+    "pattern": "のこと(?:を|が|は|で|も)",
+    "examples": [
+      [
+        "日本のことをもっと知りたいです。",
+        "Tôi muốn biết nhiều hơn về Nhật Bản."
+      ],
+      [
+        "家族のことを毎日思い出します。",
+        "Tôi nhớ về gia đình mỗi ngày."
+      ]
+    ]
+  },
+  {
+    "id": "n5-ni-noru-oriru",
+    "level": "N5",
+    "title": "〜に乗る / 〜を降りる",
+    "meaning": "Lên (xe) / xuống (xe)",
+    "structure": "Phương tiện + に乗る; Phương tiện + を降りる",
+    "note": "Chú ý cặp trợ từ đối lập: lên dùng に, xuống dùng を.",
+    "pattern": "(?:に乗る|に乗ります|に乗って|を降りる|を降ります|を降りて)",
+    "examples": [
+      [
+        "毎朝バスに乗って会社へ行きます。",
+        "Mỗi sáng tôi lên xe buýt đi đến công ty."
+      ],
+      [
+        "次の駅で電車を降ります。",
+        "Tôi xuống tàu điện ở ga tiếp theo."
+      ]
+    ]
+  },
+  {
+    "id": "n5-ni-hairu-deru",
+    "level": "N5",
+    "title": "〜に入る / 〜を出る",
+    "meaning": "Đi vào / đi ra khỏi",
+    "structure": "Địa điểm + に入る; Địa điểm + を出る",
+    "note": "Đi vào không gian dùng に; rời khỏi không gian dùng を.",
+    "pattern": "(?:に入る|に入ります|に入って|を出る|を出ます|を出て)",
+    "examples": [
+      [
+        "教室に入ってください。",
+        "Hãy bước vào lớp học."
+      ],
+      [
+        "朝七時に家を出ます。",
+        "Tôi ra khỏi nhà lúc 7 giờ sáng."
+      ]
+    ]
+  },
+  {
+    "id": "n5-chotto",
+    "level": "N5",
+    "title": "ちょっと〜",
+    "meaning": "Một chút; (từ chối khéo) hơi khó...",
+    "structure": "ちょっと + động từ / tính từ / bỏ lửng cuối câu",
+    "note": "Ngoài nghĩa 'một chút', ちょっと còn được người Nhật dùng để từ chối lời mời lịch sự.",
+    "pattern": "ちょっと",
+    "examples": [
+      [
+        "ちょっと待ってください。",
+        "Xin chờ một chút."
+      ],
+      [
+        "明日はちょっと用事があります。",
+        "Ngày mai tôi hơi có việc bận một chút."
+      ]
+    ]
+  },
+  {
+    "id": "n5-nan-demo",
+    "level": "N5",
+    "title": "何でも / 誰でも / どこでも",
+    "meaning": "Bất cứ cái gì / bất cứ ai / bất cứ đâu",
+    "structure": "Từ để hỏi + でも + câu khẳng định",
+    "note": "Biểu thị sự bao quát toàn bộ trong câu khẳng định (khác với 〜も〜ない ở câu phủ định).",
+    "pattern": "(?:何でも|なんでも|誰でも|だれでも|どこでも|いつでも)",
+    "examples": [
+      [
+        "何でも食べられます。",
+        "Tôi có thể ăn bất cứ món gì."
+      ],
+      [
+        "わからないことは誰でも聞いてください。",
+        "Điều gì không hiểu thì bất cứ ai cũng hãy hỏi nhé."
+      ]
+    ]
+  },
+  {
+    "id": "n5-hodo-janai",
+    "level": "N5",
+    "title": "〜をください (gọi món / mua đồ)",
+    "meaning": "Cho tôi cái này (gọi món, mua hàng)",
+    "structure": "Danh từ + (を) + Số lượng + ください",
+    "note": "Mẫu câu chuẩn lịch sự khi mua đồ ở cửa hàng hoặc gọi món tại nhà hàng.",
+    "pattern": "を[^。！？!?]{0,10}ください",
+    "examples": [
+      [
+        "ホットコーヒーを一つください。",
+        "Cho tôi một ly cà phê nóng."
+      ],
+      [
+        "このパンを三つください。",
+        "Cho tôi ba cái bánh mì này."
+      ]
+    ]
+  },
+  {
+    "id": "n4-madeni",
+    "level": "N4",
+    "title": "〜までに",
+    "meaning": "Trước khi (hạn chót), muộn nhất là...",
+    "structure": "Thời điểm / động từ thể từ điển + までに",
+    "note": "Khác với まで (kéo dài đến), までに đánh dấu hạn chót phải hoàn thành hành động.",
+    "pattern": "までに",
+    "examples": [
+      [
+        "金曜日までにレポートを出してください。",
+        "Hãy nộp báo cáo trước thứ Sáu."
+      ],
+      [
+        "五時までに家へ帰らなければなりません。",
+        "Tôi phải về nhà trước 5 giờ."
+      ]
+    ]
+  },
+  {
+    "id": "n4-zuni",
+    "level": "N4",
+    "title": "〜ずに",
+    "meaning": "Mà không làm gì (trang trọng hơn ないで)",
+    "structure": "Động từ thể ない bỏ ない + ずに (する → せずに)",
+    "note": "Dạng văn viết hoặc lịch sự của 〜ないで.",
+    "pattern": "(?:せずに|ずに)",
+    "examples": [
+      [
+        "辞書を使わずに新聞を読みました。",
+        "Tôi đọc báo mà không dùng từ điển."
+      ],
+      [
+        "何も言わずに部屋を出て行った。",
+        "Anh ấy rời khỏi phòng mà không nói gì."
+      ]
+    ]
+  },
+  {
+    "id": "n4-okagede",
+    "level": "N4",
+    "title": "〜おかげで / 〜おかげだ",
+    "meaning": "Nhờ có..., nhờ vào... (kết quả tốt)",
+    "structure": "Danh từ + の / mệnh đề + おかげで",
+    "note": "Trái nghĩa với 〜せいで, dùng để bày tỏ lòng biết ơn hoặc nguyên nhân dẫn đến kết quả tốt.",
+    "pattern": "おかげで|おかげだ|おかげです",
+    "examples": [
+      [
+        "先生のおかげで試験に合格しました。",
+        "Nhờ có thầy cô mà tôi đã đỗ kỳ thi."
+      ],
+      [
+        "薬を飲んだおかげで、すぐ元気になりました。",
+        "Nhờ uống thuốc nên tôi đã khỏe lại ngay."
+      ]
+    ]
+  },
+  {
+    "id": "n4-hazu-ga-nai",
+    "level": "N4",
+    "title": "〜はずがない",
+    "meaning": "Không thể nào, chắc chắn không...",
+    "structure": "Mệnh đề thể thường + はずがない (danh từ + の / tính từ な + な)",
+    "note": "Phủ định mạnh mẽ khả năng xảy ra một việc dựa trên căn cứ logic.",
+    "pattern": "はずがない|はずがありません",
+    "examples": [
+      [
+        "真面目な彼が嘘をつくはずがない。",
+        "Người nghiêm túc như anh ấy không thể nào nói dối."
+      ],
+      [
+        "そんなはずはありません。",
+        "Không thể nào có chuyện đó được."
+      ]
+    ]
+  },
+  {
+    "id": "n4-sasete-kudasai",
+    "level": "N4",
+    "title": "〜させてください",
+    "meaning": "Xin hãy cho phép tôi làm...",
+    "structure": "Động từ thể sai khiến bỏ る + てください",
+    "note": "Dùng để xin phép người nghe một cách lịch sự (thân mật hơn 〜させていただけますか).",
+    "pattern": "させてください",
+    "examples": [
+      [
+        "今日は早く帰らせてください。",
+        "Hôm nay xin hãy cho tôi về sớm."
+      ],
+      [
+        "少し考えさせてください。",
+        "Hãy để tôi suy nghĩ một chút nhé."
+      ]
+    ]
+  },
+  {
+    "id": "n4-sasete-moraemasuka",
+    "level": "N4",
+    "title": "〜させてもらえますか",
+    "meaning": "Tôi có thể được phép làm... không?",
+    "structure": "Động từ thể sai khiến + てもらえますか",
+    "note": "Mức độ lịch sự cao hơn 〜させてください khi đề nghị xin phép.",
+    "pattern": "させてもらえ(?:ますか|ませんか)",
+    "examples": [
+      [
+        "来週の会議に参加させてもらえますか。",
+        "Tôi có thể tham gia cuộc họp tuần sau được không?"
+      ],
+      [
+        "ここで少し休ませてもらえませんか。",
+        "Cho tôi nghỉ ở đây một lát được không ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "n4-tara-dou-desuka",
+    "level": "N4",
+    "title": "〜たらどうですか",
+    "meaning": "Bạn thử làm... xem sao?",
+    "structure": "Động từ thể た + らどうですか",
+    "note": "Đưa ra lời khuyên hoặc gợi ý nhẹ nhàng cho người nghe.",
+    "pattern": "[ただ]らどうですか",
+    "examples": [
+      [
+        "疲れているなら、少し寝たらどうですか。",
+        "Nếu mệt thì bạn thử ngủ một chút xem sao."
+      ],
+      [
+        "先生に相談したらどうですか。",
+        "Bạn thử hỏi ý kiến thầy giáo xem sao?"
+      ]
+    ]
+  },
+  {
+    "id": "n4-ba-yokatta",
+    "level": "N4",
+    "title": "〜ばよかった / 〜たらよかった",
+    "meaning": "Giá như đã..., lẽ ra nên...",
+    "structure": "Động từ thể ば / た + らよかった",
+    "note": "Bày tỏ sự hối tiếc về việc đã làm hoặc chưa làm trong quá khứ.",
+    "pattern": "(?:ばよかった|たらよかった|だらよかった)",
+    "examples": [
+      [
+        "もっと勉強すればよかった。",
+        "Giá như tôi đã học chăm hơn."
+      ],
+      [
+        "傘を持って行ったらよかったです。",
+        "Lẽ ra tôi nên mang theo ô."
+      ]
+    ]
+  },
+  {
+    "id": "n4-kana-kashira",
+    "level": "N4",
+    "title": "〜かな / 〜かしら",
+    "meaning": "Không biết có... không nhỉ?",
+    "structure": "Mệnh đề thể thường + かな / かしら",
+    "note": "Tự hỏi bản thân hoặc hỏi nhẹ nhàng. かしら thường mang sắc thái nữ tính.",
+    "pattern": "(?:かな|かしら)(?=$|[。！？!?])",
+    "examples": [
+      [
+        "明日は晴れるかな。",
+        "Không biết ngày mai trời có nắng không nhỉ."
+      ],
+      [
+        "間に合うかしら。",
+        "Không biết có kịp giờ không nữa."
+      ]
+    ]
+  },
+  {
+    "id": "n4-te-kuremasenka",
+    "level": "N4",
+    "title": "〜てくれませんか",
+    "meaning": "Bạn có thể làm giúp tôi... không?",
+    "structure": "Động từ thể て + くれませんか",
+    "note": "Nhờ vả lịch sự bạn bè hoặc người ngang hàng.",
+    "pattern": "[てで]くれませんか",
+    "examples": [
+      [
+        "ちょっと手伝ってくれませんか。",
+        "Bạn có thể giúp tôi một chút không?"
+      ],
+      [
+        "この漢字の読み方を教えてくれませんか。",
+        "Bạn chỉ giúp tôi cách đọc chữ Hán này được không?"
+      ]
+    ]
+  },
+  {
+    "id": "n4-te-itadakemasenka",
+    "level": "N4",
+    "title": "〜ていただけませんか",
+    "meaning": "Ngài có thể vui lòng giúp tôi... không ạ?",
+    "structure": "Động từ thể て + いただけませんか",
+    "note": "Cách nhờ vả rất lịch sự với cấp trên, khách hàng hoặc người mới quen.",
+    "pattern": "[てで]いただけませんか",
+    "examples": [
+      [
+        "もう少しゆっくり話していただけませんか。",
+        "Bạn có thể nói chậm lại một chút giúp tôi được không ạ?"
+      ],
+      [
+        "資料を確認していただけませんか。",
+        "Xin vui lòng kiểm tra giúp tôi tài liệu được không ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "n4-koto-ni-shiteiru",
+    "level": "N4",
+    "title": "〜ことにしている",
+    "meaning": "Có thói quen, luôn cố gắng duy trì việc...",
+    "structure": "Động từ thể từ điển / ない + ことにしている",
+    "note": "Diễn tả quy tắc cá nhân hoặc thói quen do bản thân tự đặt ra và đang duy trì.",
+    "pattern": "ことにしてい(?:る|ます)",
+    "examples": [
+      [
+        "毎朝ジョギングすることにしています。",
+        "Tôi duy trì thói quen chạy bộ mỗi sáng."
+      ],
+      [
+        "寝る前にスマホを見ないことにしています。",
+        "Tôi giữ thói quen không xem điện thoại trước khi ngủ."
+      ]
+    ]
+  },
+  {
+    "id": "n4-you-ni-iu",
+    "level": "N4",
+    "title": "〜ように言う / 〜ように注意する",
+    "meaning": "Bảo / nhắc nhở ai làm gì",
+    "structure": "Động từ thể từ điển / ない + ように + 言う / 注意する / 伝える",
+    "note": "Tường thuật gián tiếp lời khuyên, mệnh lệnh hoặc dặn dò của người khác.",
+    "pattern": "ように(?:言|い|注意|ちゅうい|伝|つた)(?:う|った|えた|え|した|します|います)",
+    "examples": [
+      [
+        "医者に毎日薬を飲むように言われました。",
+        "Bác sĩ bảo tôi phải uống thuốc mỗi ngày."
+      ],
+      [
+        "遅れないように注意してください。",
+        "Hãy chú ý đừng đến muộn nhé."
+      ]
+    ]
+  },
+  {
+    "id": "n4-te-moraitai",
+    "level": "N4",
+    "title": "〜てもらいたい / 〜ていただきたい",
+    "meaning": "Muốn ai đó làm giúp việc gì",
+    "structure": "Động từ thể て + もらいたい / いただきたい",
+    "note": "Bày tỏ mong muốn người khác thực hiện hành động cho mình (ていただきたい lịch sự hơn).",
+    "pattern": "[てで](?:もらいたい|いただきたい)",
+    "examples": [
+      [
+        "日本の文化を多くの人に知ってもらいたいです。",
+        "Tôi muốn nhiều người biết đến văn hóa Nhật Bản."
+      ],
+      [
+        "ぜひご確認していただきたいです。",
+        "Tôi rất mong anh/chị kiểm tra giúp."
+      ]
+    ]
+  },
+  {
+    "id": "n4-tokoro-datta",
+    "level": "N4",
+    "title": "〜ところだった",
+    "meaning": "Suýt nữa thì...",
+    "structure": "Động từ thể từ điển + ところだった",
+    "note": "Diễn tả một sự việc không hay suýt xảy ra nhưng may mắn đã tránh được.",
+    "pattern": "ところだった|ところでした",
+    "examples": [
+      [
+        "もう少しで電車に乗り遅れるところだった。",
+        "Suýt chút nữa thì tôi bị lỡ chuyến tàu."
+      ],
+      [
+        "財布を落とすところでした。",
+        "Tôi suýt nữa thì làm rơi ví."
+      ]
+    ]
+  },
+  {
+    "id": "n4-tate",
+    "level": "N4",
+    "title": "〜たて",
+    "meaning": "Vừa mới làm xong (tươi mới)",
+    "structure": "Thân động từ thể ます + たて (の + danh từ)",
+    "note": "Nhấn mạnh trạng thái tươi ngon, mới mẻ ngay sau khi hoàn thành (vd: 焼きたて, 作りたて).",
+    "pattern": "(?:焼き|作り|炊き|揚げ|でき|取り|採り|淹れ)たて",
+    "examples": [
+      [
+        "焼きたてのパンはとてもいい香りがします。",
+        "Bánh mì vừa nướng xong thơm lắm."
+      ],
+      [
+        "作りたての料理を食べました。",
+        "Tôi đã ăn món vừa nấu xong."
+      ]
+    ]
+  },
+  {
+    "id": "n4-buri",
+    "level": "N4",
+    "title": "〜ぶり",
+    "meaning": "Sau một khoảng thời gian... mới lại",
+    "structure": "Khoảng thời gian + ぶり(に / の)",
+    "note": "Diễn tả việc lặp lại một hành động sau một khoảng thời gian dài gián đoạn.",
+    "pattern": "(?:年|か月|ヶ月|週間|日|時間)ぶり",
+    "examples": [
+      [
+        "三年ぶりに日本へ帰りました。",
+        "Sau ba năm tôi mới quay lại Nhật Bản."
+      ],
+      [
+        "久しぶりの再会でした。",
+        "Đó là cuộc hội ngộ sau một thời gian dài."
+      ]
+    ]
+  },
+  {
+    "id": "n4-juu",
+    "level": "N4",
+    "title": "〜中 (じゅう)",
+    "meaning": "Suốt cả..., khắp nơi trong...",
+    "structure": "Thời gian / không gian + 中(じゅう)",
+    "note": "Khác với ちゅう (đang trong lúc), じゅう mang nghĩa bao phủ toàn bộ khoảng thời gian/địa điểm.",
+    "pattern": "(?:一日|一年|世界中|日本中|町中|部屋中|今週|今月)中",
+    "examples": [
+      [
+        "昨日は一日中雨が降っていました。",
+        "Hôm qua trời mưa suốt cả ngày."
+      ],
+      [
+        "世界中から観光客が集まります。",
+        "Du khách từ khắp thế giới đổ về."
+      ]
+    ]
+  },
+  {
+    "id": "n4-goto-ni",
+    "level": "N4",
+    "title": "〜ごとに",
+    "meaning": "Cứ mỗi..., từng...",
+    "structure": "Danh từ / động từ thể từ điển / số lượng + ごとに",
+    "note": "Biểu thị chu kỳ lặp lại đều đặn hoặc sự phân biệt theo từng đơn vị.",
+    "pattern": "ごとに",
+    "examples": [
+      [
+        "三時間ごとに薬を飲んでください。",
+        "Hãy uống thuốc cứ mỗi 3 giờ một lần."
+      ],
+      [
+        "国ごとに文化が違います。",
+        "Mỗi quốc gia có một nền văn hóa khác nhau."
+      ]
+    ]
+  },
+  {
+    "id": "n4-oki-ni",
+    "level": "N4",
+    "title": "〜おきに",
+    "meaning": "Cứ cách một khoảng... lại...",
+    "structure": "Khoảng thời gian / khoảng cách + おきに",
+    "note": "Nhấn mạnh khoảng trống đều đặn giữa hai lần lặp lại (vd: 一日おきに = cách 1 ngày).",
+    "pattern": "おきに",
+    "examples": [
+      [
+        "バスは十分おきに来ます。",
+        "Xe buýt cứ cách 10 phút lại có một chuyến."
+      ],
+      [
+        "一日おきに運動しています。",
+        "Tôi tập thể dục cách ngày."
+      ]
+    ]
+  },
+  {
+    "id": "n4-dasu",
+    "level": "N4",
+    "title": "〜出す (だす)",
+    "meaning": "Bỗng nhiên bắt đầu...",
+    "structure": "Thân động từ thể ます + 出す",
+    "note": "Chỉ hành động bắt đầu đột ngột, không báo trước (vd: 雨が降り出す, 笑い出す).",
+    "pattern": "(?:降り|泣き|笑い|走り|歩き|話し|鳴り|動き|飛び)出(?:す|した|しました|して)",
+    "examples": [
+      [
+        "急に雨が降り出しました。",
+        "Trời bỗng nhiên đổ mưa."
+      ],
+      [
+        "子どもが突然泣き出した。",
+        "Đứa trẻ đột nhiên bật khóc."
+      ]
+    ]
+  },
+  {
+    "id": "n4-naosu",
+    "level": "N4",
+    "title": "〜直す (なおす)",
+    "meaning": "Làm lại từ đầu (cho tốt hơn / đúng hơn)",
+    "structure": "Thân động từ thể ます + 直す",
+    "note": "Thực hiện lại hành động để sửa lỗi hoặc cải thiện kết quả.",
+    "pattern": "(?:書き|読み|作り|考え|見|やり|言い|聞き|選び)直(?:す|した|しました|して|そう)",
+    "examples": [
+      [
+        "もう一度最初からやり直しましょう。",
+        "Hãy làm lại từ đầu một lần nữa nhé."
+      ],
+      [
+        "レポートを書き直しました。",
+        "Tôi đã viết lại báo cáo."
+      ]
+    ]
+  },
+  {
+    "id": "n4-wasureru",
+    "level": "N4",
+    "title": "〜忘れる (わすれる)",
+    "meaning": "Quên làm gì",
+    "structure": "Thân động từ thể ます + 忘れる",
+    "note": "Ghép trực tiếp sau thân động từ để nói quên thực hiện một thao tác.",
+    "pattern": "(?:買い|書き|聞き|言い|持ち|締め|閉め|消し|送り|払い|入れ)忘(?:れる|れた|れました|れて)",
+    "examples": [
+      [
+        "電気を消し忘れました。",
+        "Tôi quên tắt đèn mất rồi."
+      ],
+      [
+        "牛乳を買い忘れてしまった。",
+        "Tôi lỡ quên mua sữa rồi."
+      ]
+    ]
+  },
+  {
+    "id": "n4-kiru",
+    "level": "N4",
+    "title": "〜切る (きる)",
+    "meaning": "Làm hết sạch, hoàn toàn",
+    "structure": "Thân động từ thể ます + 切る",
+    "note": "Biểu thị mức độ hoàn tất 100% hoặc cạn kiệt (vd: 使い切る, 疲れ切る).",
+    "pattern": "(?:食べ|飲み|使い|読み|走り|疲れ|言い|売り)切(?:る|った|りました|って|れない)",
+    "examples": [
+      [
+        "給料を全部使い切ってしまった。",
+        "Tôi đã tiêu sạch hết lương rồi."
+      ],
+      [
+        "長旅で疲れ切りました。",
+        "Tôi mệt rã rời sau chuyến đi dài."
+      ]
+    ]
+  },
+  {
+    "id": "n4-dzurai",
+    "level": "N4",
+    "title": "〜づらい",
+    "meaning": "Khó làm (do tâm lý hoặc cảm giác bất tiện)",
+    "structure": "Thân động từ thể ます + づらい",
+    "note": "Khác với 〜にくい (khó về kỹ thuật), 〜づらい thường nhấn mạnh cảm giác ngại ngùng hoặc khó chịu.",
+    "pattern": "づらい",
+    "examples": [
+      [
+        "この椅子は硬くて座りづらい。",
+        "Cái ghế này cứng nên khó ngồi."
+      ],
+      [
+        "先生には本当のことが言いづらい。",
+        "Thật khó mở lời nói sự thật với thầy."
+      ]
+    ]
+  },
+  {
+    "id": "n4-sokonau",
+    "level": "N4",
+    "title": "〜損ねる / 〜損なう",
+    "meaning": "Lỡ mất cơ hội, làm hỏng mất...",
+    "structure": "Thân động từ thể ます + 損ねる / 損なう",
+    "note": "Diễn tả việc không kịp làm hoặc làm thất bại một hành động.",
+    "pattern": "損(?:ねる|ねた|なう|なった)",
+    "examples": [
+      [
+        "忙しくて昼ご飯を食べ損ねた。",
+        "Vì bận quá nên tôi lỡ mất bữa trưa."
+      ],
+      [
+        "大事な試合を見損なった。",
+        "Tôi đã bỏ lỡ trận đấu quan trọng."
+      ]
+    ]
+  },
+  {
+    "id": "n4-wake-da",
+    "level": "N4",
+    "title": "〜わけだ",
+    "meaning": "Thảo nào, hèn gì, tức là...",
+    "structure": "Mệnh đề thể thường + わけだ (tính từ な + な / danh từ + な)",
+    "note": "Đưa ra kết luận hợp lý sau khi hiểu được nguyên nhân hoặc suy luận từ thông tin có sẵn.",
+    "pattern": "わけだ|わけです",
+    "examples": [
+      [
+        "十年も住んでいたなら、日本語が上手なわけだ。",
+        "Đã sống 10 năm rồi thì thảo nào tiếng Nhật giỏi thế."
+      ],
+      [
+        "つまり、明日の会議は中止というわけですね。",
+        "Tức là cuộc họp ngày mai bị hủy đúng không."
+      ]
+    ]
+  },
+  {
+    "id": "n4-wake-dewa-nai-n4",
+    "level": "N4",
+    "title": "〜ないわけじゃない",
+    "meaning": "Không phải là không...",
+    "structure": "Động từ / tính từ thể ない + わけじゃない",
+    "note": "Phủ định một phần, mang nghĩa vẫn có khả năng hoặc mức độ nhất định.",
+    "pattern": "ないわけ(?:じゃない|ではありません)",
+    "examples": [
+      [
+        "食べられないわけじゃないけど、苦手です。",
+        "Không phải là không ăn được nhưng tôi không thích lắm."
+      ],
+      [
+        "お金がないわけじゃない。",
+        "Không phải là tôi không có tiền."
+      ]
+    ]
+  },
+  {
+    "id": "n4-naka-wo",
+    "level": "N4",
+    "title": "〜なか (trong tình huống)",
+    "meaning": "Trong lúc, giữa lúc (trạng thái đang diễn ra)",
+    "structure": "Danh từ + の / mệnh đề + 中(を / で)",
+    "note": "Thường dùng trong lời cảm ơn hoặc miêu tả bối cảnh khó khăn (vd: お忙しい中).",
+    "pattern": "(?:お忙しい|雨の|雪の)中",
+    "examples": [
+      [
+        "お忙しい中、お越しいただきありがとうございます。",
+        "Cảm ơn quý vị đã tới dù đang bận rộn."
+      ],
+      [
+        "雨の中、みんな最後まで走りました。",
+        "Giữa trời mưa mọi người vẫn chạy đến cuối cùng."
+      ]
+    ]
+  },
+  {
+    "id": "n4-te-kureru-receive",
+    "level": "N4",
+    "title": "〜てよかったら",
+    "meaning": "Nếu bạn không ngại / nếu tiện thì...",
+    "structure": "よかったら + lời mời / đề nghị",
+    "note": "Mở đầu lời mời một cách nhẹ nhàng để người nghe dễ dàng đồng ý hoặc từ chối.",
+    "pattern": "よかったら",
+    "examples": [
+      [
+        "よかったら、このお菓子を食べてください。",
+        "Nếu thích thì bạn ăn thử bánh này nhé."
+      ],
+      [
+        "よかったら一緒に駅まで行きませんか。",
+        "Nếu tiện thì cùng đi ra nhà ga nhé?"
+      ]
+    ]
+  },
+  {
+    "id": "n4-to-iu-imi",
+    "level": "N4",
+    "title": "〜という意味だ",
+    "meaning": "Có nghĩa là...",
+    "structure": "Từ / câu trích dẫn + という意味だ",
+    "note": "Giải thích nghĩa của một từ vựng, ký hiệu hoặc câu nói.",
+    "pattern": "という意味(?:だ|です)",
+    "examples": [
+      [
+        "「禁煙」はたばこを吸ってはいけないという意味です。",
+        "“Cấm hút thuốc” có nghĩa là không được hút thuốc lá."
+      ],
+      [
+        "このマークは「入口」という意味です。",
+        "Biểu tượng này có nghĩa là “lối vào”."
+      ]
+    ]
+  },
+  {
+    "id": "n4-to-iu-koto",
+    "level": "N4",
+    "title": "〜ということ",
+    "meaning": "Việc rằng..., điều là...",
+    "structure": "Mệnh đề thể thường + ということ",
+    "note": "Danh từ hóa cả một mệnh đề phức tạp để làm chủ ngữ hoặc tân ngữ.",
+    "pattern": "ということ(?:は|が|を|に)",
+    "examples": [
+      [
+        "健康が大切だということを知っています。",
+        "Tôi biết rằng sức khỏe rất quan trọng."
+      ],
+      [
+        "電車が止まったということは、遅刻する。",
+        "Việc tàu dừng nghĩa là tôi sẽ đến muộn."
+      ]
+    ]
+  },
+  {
+    "id": "n4-ni-tsuite-shiraberu",
+    "level": "N4",
+    "title": "〜てある vs 〜ている",
+    "meaning": "Trạng thái được chuẩn bị sẵn (chủ đích) / đang diễn ra",
+    "structure": "Danh từ が + ngoại động từ て + ある",
+    "note": "Phân biệt: 窓が開いている (tự nhiên đang mở) và 窓が開けてある (ai đó cố ý mở sẵn).",
+    "pattern": "が(?:開|あ|閉|し|書|か|置|お|貼|は|作|つく)ってある|てある",
+    "examples": [
+      [
+        "ノートに名前が書いてあります。",
+        "Trên vở có ghi sẵn tên."
+      ],
+      [
+        "ドアが開けてあります。",
+        "Cửa được để mở sẵn."
+      ]
+    ]
+  },
+  {
+    "id": "n4-sou-ni-nai",
+    "level": "N4",
+    "title": "〜そうもない",
+    "meaning": "Trông có vẻ không thể / khó mà...",
+    "structure": "Thân động từ thể ます + そうもない / そうにない",
+    "note": "Phủ định phỏng đoán vẻ bề ngoài (vd: 雨が止みそうもない).",
+    "pattern": "そうもない",
+    "examples": [
+      [
+        "仕事が多くて、今日は帰れそうもない。",
+        "Nhiều việc quá nên hôm nay trông khó mà về sớm được."
+      ],
+      [
+        "この雪はすぐには止みそうもない。",
+        "Tuyết này trông không có vẻ gì là sắp tạnh."
+      ]
+    ]
+  },
+  {
+    "id": "n4-tara-suguni",
+    "level": "N4",
+    "title": "〜たらすぐ",
+    "meaning": "Ngay sau khi...",
+    "structure": "Động từ thể た + らすぐ(に)",
+    "note": "Nhấn mạnh hành động thứ hai diễn ra lập tức sau hành động thứ nhất.",
+    "pattern": "[ただ]らすぐ",
+    "examples": [
+      [
+        "空港に着いたらすぐ電話してください。",
+        "Khi tới sân bay hãy gọi điện ngay nhé."
+      ],
+      [
+        "仕事が終わったらすぐ帰ります。",
+        "Làm xong việc tôi về ngay."
+      ]
+    ]
+  },
+  {
+    "id": "n4-ka-douka",
+    "level": "N4",
+    "title": "〜か(どうか)確かめる",
+    "meaning": "Kiểm tra xem có... hay không",
+    "structure": "Mệnh đề thể thường + かどうか + 確かめる / 調べる",
+    "note": "Thường đi với các động từ kiểm chứng thông tin như 確認する, 確かめる, 聞く.",
+    "pattern": "かどうか(?:確認|確かめ|調べ|聞き)",
+    "examples": [
+      [
+        "店が開いているかどうか調べます。",
+        "Tôi kiểm tra xem cửa hàng có mở cửa không."
+      ],
+      [
+        "出席するかどうか確認してください。",
+        "Hãy xác nhận xem bạn có tham dự hay không."
+      ]
+    ]
+  },
+  {
+    "id": "n4-no-deshouka",
+    "level": "N4",
+    "title": "〜のでしょうか",
+    "meaning": "Liệu có phải là... không ạ?",
+    "structure": "Mệnh đề thể thường + のでしょうか (danh từ/tính từ な + な)",
+    "note": "Câu hỏi thắc mắc lịch sự, mềm mại hơn 〜んですか.",
+    "pattern": "のでしょうか",
+    "examples": [
+      [
+        "明日の天気はどうなるのでしょうか。",
+        "Không biết thời tiết ngày mai sẽ thế nào nhỉ?"
+      ],
+      [
+        "なぜキャンセルされたのでしょうか。",
+        "Không rõ vì sao lại bị hủy vậy ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "n4-te-shimatte-mo",
+    "level": "N4",
+    "title": "〜ことにする vs 〜ことになる",
+    "meaning": "Tự quyết định vs được quyết định (khách quan)",
+    "structure": "Động từ thể từ điển / ない + ことにした / ことになった",
+    "note": "ことにした nhấn mạnh ý chí bản thân; ことになった do quy định, hoàn cảnh hoặc người khác quyết định.",
+    "pattern": "ことにな(?:った|りました|る|ります)",
+    "examples": [
+      [
+        "来月、大阪へ転勤することになりました。",
+        "Tháng sau tôi được điều chuyển công tác đến Osaka."
+      ],
+      [
+        "健康のために歩くことにしました。",
+        "Vì sức khỏe tôi đã tự quyết định đi bộ."
+      ]
+    ]
+  },
+  {
+    "id": "n4-tokoro-ni-kuru",
+    "level": "N4",
+    "title": "〜ところへ / 〜ところに",
+    "meaning": "Đúng lúc đang... thì...",
+    "structure": "Động từ thể từ điển / ている / た + ところに",
+    "note": "Diễn tả một sự việc bất ngờ chen vào đúng thời điểm đang làm gì.",
+    "pattern": "ところ(?:に|へ)",
+    "examples": [
+      [
+        "ちょうど出かけようとしたところに電話が鳴った。",
+        "Đúng lúc tôi sắp ra ngoài thì điện thoại reo."
+      ],
+      [
+        "ご飯を食べているところに友達が来た。",
+        "Đúng lúc tôi đang ăn cơm thì bạn tới."
+      ]
+    ]
+  },
+  {
+    "id": "n4-to-ii-n4",
+    "level": "N4",
+    "title": "〜といい (ね / な)",
+    "meaning": "Mong là..., ước gì...",
+    "structure": "Động từ / tính từ thể thường + といいですね / といいな",
+    "note": "Bày tỏ lời chúc hoặc mong ước một điều tốt đẹp sẽ xảy ra.",
+    "pattern": "といい(?:ですね|な|ね|けど)",
+    "examples": [
+      [
+        "明日の遠足、晴れるといいですね。",
+        "Buổi dã ngoại ngày mai mong là trời sẽ nắng nhỉ."
+      ],
+      [
+        "早く元気になるといいな。",
+        "Mong là bạn sớm khỏe lại."
+      ]
+    ]
+  },
+  {
+    "id": "n3-wo-hajime",
+    "level": "N3",
+    "title": "〜をはじめ(として)",
+    "meaning": "Trước hết là..., tiêu biểu là...",
+    "structure": "Danh từ + をはじめ(として) + danh từ / mệnh đề",
+    "note": "Đưa ra một ví dụ tiêu biểu nhất rồi mở rộng sang các đối tượng khác cùng nhóm.",
+    "pattern": "をはじめ(?:として|とする)?",
+    "examples": [
+      [
+        "東京をはじめ、日本には魅力的な都市が多い。",
+        "Trước hết là Tokyo, ở Nhật có rất nhiều thành phố hấp dẫn."
+      ],
+      [
+        "社長をはじめとして、社員全員が出席した。",
+        "Bắt đầu từ giám đốc, toàn bộ nhân viên đều tham dự."
+      ]
+    ]
+  },
+  {
+    "id": "n3-no-moto-de",
+    "level": "N3",
+    "title": "〜のもとで / 〜のもとに",
+    "meaning": "Dưới sự..., trong điều kiện...",
+    "structure": "Danh từ + のもとで / のもとに",
+    "note": "Diễn tả hành động diễn ra dưới sự chỉ đạo, bảo trợ hoặc ảnh hưởng của ai/điều gì.",
+    "pattern": "のもと(?:で|に)",
+    "examples": [
+      [
+        "優秀な指導者のもとで練習した。",
+        "Tôi đã tập luyện dưới sự dẫn dắt của huấn luyện viên xuất sắc."
+      ],
+      [
+        "新しいルールのもとに試合が行われる。",
+        "Trận đấu được tổ chức theo quy định mới."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ni-kawatte",
+    "level": "N3",
+    "title": "〜に代わって / 〜に代わり",
+    "meaning": "Thay mặt cho..., thay thế cho...",
+    "structure": "Danh từ + に代わって / に代わり",
+    "note": "Chỉ sự thay thế một người hoặc một vật cho đối tượng cũ.",
+    "pattern": "に(?:代わって|代わり|かわって)",
+    "examples": [
+      [
+        "部長に代わって、私がご説明します。",
+        "Thay mặt trưởng phòng, tôi xin phép trình bày."
+      ],
+      [
+        "最近は手紙に代わってメールがよく使われる。",
+        "Gần đây email được dùng nhiều thay cho thư tay."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ni-saishite",
+    "level": "N3",
+    "title": "〜に際して",
+    "meaning": "Nhân dịp..., vào lúc... (trang trọng)",
+    "structure": "Danh từ / động từ thể từ điển + に際して / に際し",
+    "note": "Cách nói trang trọng tương đương 〜とき, hay dùng trong phát biểu và thông báo.",
+    "pattern": "に際(?:して|し|する)",
+    "examples": [
+      [
+        "お申し込みに際して、注意事項をお読みください。",
+        "Khi đăng ký, xin vui lòng đọc kỹ các lưu ý."
+      ],
+      [
+        "卒業に際し、一言ご挨拶申し上げます。",
+        "Nhân dịp tốt nghiệp, tôi xin gửi vài lời phát biểu."
+      ]
+    ]
+  },
+  {
+    "id": "n3-to-tomoni",
+    "level": "N3",
+    "title": "〜とともに",
+    "meaning": "Cùng với..., đồng thời với...",
+    "structure": "Danh từ + とともに / Động từ thể từ điển + とともに",
+    "note": "Mang 3 nghĩa: làm cùng ai, thay đổi đồng thời theo biến số khác, và vừa làm A vừa có B.",
+    "pattern": "とともに|と共に",
+    "examples": [
+      [
+        "時代とともに価値観も変化する。",
+        "Cùng với thời đại, quan niệm sống cũng thay đổi."
+      ],
+      [
+        "家族とともに楽しい時間を過ごした。",
+        "Tôi đã trải qua khoảng thời gian vui vẻ cùng gia đình."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ni-oite",
+    "level": "N3",
+    "title": "〜において / 〜における",
+    "meaning": "Tại, ở, trong lĩnh vực... (trang trọng)",
+    "structure": "Danh từ + において / における + danh từ",
+    "note": "Tương đương trợ từ で nhưng trang trọng hơn, dùng nhiều trong báo chí và văn viết.",
+    "pattern": "にお(?:いて|ける)",
+    "examples": [
+      [
+        "会議は東京の本社において開催される。",
+        "Cuộc họp sẽ được tổ chức tại trụ sở chính ở Tokyo."
+      ],
+      [
+        "現代社会におけるAIの役割は大きい。",
+        "Vai trò của AI trong xã hội hiện đại rất lớn."
+      ]
+    ]
+  },
+  {
+    "id": "n3-nomi-narazu",
+    "level": "N3",
+    "title": "〜のみならず",
+    "meaning": "Không chỉ... mà còn...",
+    "structure": "Danh từ / thể thường + のみならず",
+    "note": "Cách nói trang trọng hơn của 〜だけでなく.",
+    "pattern": "のみならず",
+    "examples": [
+      [
+        "この歌は日本のみならず世界中で人気がある。",
+        "Bài hát này không chỉ nổi tiếng ở Nhật mà còn trên toàn thế giới."
+      ],
+      [
+        "彼は頭がいいのみならず、性格も優しい。",
+        "Anh ấy không chỉ thông minh mà tính cách còn tốt bụng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-wa-mochiron",
+    "level": "N3",
+    "title": "〜はもちろん",
+    "meaning": "...thì đương nhiên rồi, hơn nữa...",
+    "structure": "Danh từ + はもちろん + danh từ + も",
+    "note": "Đưa ra một điều hiển nhiên rồi bổ sung thêm thông tin mở rộng phía sau.",
+    "pattern": "はもちろん|は勿論",
+    "examples": [
+      [
+        "英語はもちろん、日本語も話せます。",
+        "Tiếng Anh thì đương nhiên rồi, tôi còn nói được cả tiếng Nhật."
+      ],
+      [
+        "平日はもちろん、休日も混雑している。",
+        "Ngày thường đã đành, ngày nghỉ cũng đông nghẹt."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ippou-da",
+    "level": "N3",
+    "title": "〜一方だ",
+    "meaning": "Ngày càng... (một chiều)",
+    "structure": "Động từ thể từ điển chỉ xu hướng + 一方だ",
+    "note": "Biểu thị sự biến đổi liên tục theo một hướng duy nhất (thường tăng dần hoặc xấu đi).",
+    "pattern": "一方だ|一方である",
+    "examples": [
+      [
+        "物価は上がる一方だ。",
+        "Giá cả ngày càng tăng."
+      ],
+      [
+        "日本の人口は減る一方である。",
+        "Dân số Nhật Bản ngày càng giảm."
+      ]
+    ]
+  },
+  {
+    "id": "n3-bakari-da-trend",
+    "level": "N3",
+    "title": "〜ばかりだ",
+    "meaning": "Ngày càng trở nên... (xu hướng xấu)",
+    "structure": "Động từ thể từ điển + ばかりだ",
+    "note": "Tương tự 〜一方だ nhưng thường nhấn mạnh chiều hướng tiêu cực.",
+    "pattern": "(?:増える|減る|悪くなる|高くなる|下がる|増す)ばかりだ",
+    "examples": [
+      [
+        "仕事が増えるばかりで休みがない。",
+        "Công việc ngày càng tăng mà chẳng có ngày nghỉ."
+      ],
+      [
+        "症状は悪くなるばかりだ。",
+        "Triệu chứng ngày càng xấu đi."
+      ]
+    ]
+  },
+  {
+    "id": "n3-dake-ni",
+    "level": "N3",
+    "title": "〜だけに",
+    "meaning": "Chính vì... nên càng...",
+    "structure": "Thể thường + だけに (tính từ な + な / danh từ + な)",
+    "note": "Nhấn mạnh kết quả hoặc cảm xúc tương xứng với hoàn cảnh nêu trước.",
+    "pattern": "だけに",
+    "examples": [
+      [
+        "期待していただけに、残念だった。",
+        "Chính vì đã kỳ vọng nhiều nên càng thất vọng."
+      ],
+      [
+        "人気がある店だけに、毎日並んでいる。",
+        "Chính vì là quán nổi tiếng nên ngày nào cũng có hàng dài chờ."
+      ]
+    ]
+  },
+  {
+    "id": "n3-mono-da-general",
+    "level": "N3",
+    "title": "〜ものだ (chân lý / cảm thán)",
+    "meaning": "Vốn dĩ là..., đúng là... thật đấy",
+    "structure": "Thể thường + ものだ / もんだ",
+    "note": "Nêu quy luật tự nhiên, đạo lý chung hoặc cảm xúc dâng trào khi nhớ về điều gì.",
+    "pattern": "ものだ|もんだ",
+    "examples": [
+      [
+        "時間が経つのは早いものだ。",
+        "Thời gian trôi qua nhanh thật đấy."
+      ],
+      [
+        "誰でも最初は失敗するものだ。",
+        "Ai mới bắt đầu cũng đều mắc sai lầm thôi."
+      ]
+    ]
+  },
+  {
+    "id": "n3-mono-dewa-nai",
+    "level": "N3",
+    "title": "〜ものではない",
+    "meaning": "Không nên làm gì (đạo lý / lời khuyên)",
+    "structure": "Động từ thể từ điển + ものではない",
+    "note": "Nhắc nhở nhẹ nhàng về chuẩn mực ứng xử hoặc đạo đức.",
+    "pattern": "ものではない|もんじゃない",
+    "examples": [
+      [
+        "人の悪口を言うものではない。",
+        "Không nên nói xấu người khác."
+      ],
+      [
+        "親に向かってそんな口をきくものではない。",
+        "Không nên ăn nói kiểu đó với cha mẹ."
+      ]
+    ]
+  },
+  {
+    "id": "n3-mono-ga-aru",
+    "level": "N3",
+    "title": "〜ものがある",
+    "meaning": "Có điều gì đó thật..., đáng...",
+    "structure": "Động từ / tính từ thể thường + ものがある",
+    "note": "Diễn tả cảm nhận sâu sắc khó diễn đạt trọn vẹn bằng lời.",
+    "pattern": "ものがある|ものがあります",
+    "examples": [
+      [
+        "彼の演技には感動するものがある。",
+        "Diễn xuất của anh ấy có điều gì đó thật lay động."
+      ],
+      [
+        "この結果には納得できないものがある。",
+        "Kết quả này có điểm khiến tôi không thể chấp nhận."
+      ]
+    ]
+  },
+  {
+    "id": "n3-to-iu-mono-da",
+    "level": "N3",
+    "title": "〜というものだ",
+    "meaning": "Quả đúng là..., gọi là...",
+    "structure": "Mệnh đề thể thường + というものだ",
+    "note": "Nhấn mạnh bản chất hoặc kết luận hiển nhiên về một sự việc.",
+    "pattern": "というものだ",
+    "examples": [
+      [
+        "これこそ本当の友情というものだ。",
+        "Đây chính là thứ gọi là tình bạn thật sự."
+      ],
+      [
+        "助け合うのが仲間というものだ。",
+        "Giúp đỡ lẫn nhau mới đúng là bạn bè."
+      ]
+    ]
+  },
+  {
+    "id": "n3-to-iu-wake-da",
+    "level": "N3",
+    "title": "〜というわけだ",
+    "meaning": "Có nghĩa là..., suy ra là...",
+    "structure": "Mệnh đề thể thường + というわけだ",
+    "note": "Tóm tắt hoặc xác nhận kết quả logic từ toàn bộ phần giải thích trước.",
+    "pattern": "というわけだ|というわけです",
+    "examples": [
+      [
+        "毎日練習すれば、上達するというわけだ。",
+        "Có nghĩa là nếu luyện tập mỗi ngày thì sẽ tiến bộ."
+      ],
+      [
+        "だから彼は来なかったというわけか。",
+        "Ra là vì thế nên anh ấy đã không đến."
+      ]
+    ]
+  },
+  {
+    "id": "n3-you-to-suru",
+    "level": "N3",
+    "title": "〜ようとする",
+    "meaning": "Định làm..., cố gắng làm...",
+    "structure": "Động từ thể ý chí + とする",
+    "note": "Chỉ hành động sắp xảy ra ngay hoặc sự nỗ lực cố gắng thực hiện điều gì.",
+    "pattern": "(?:よう|おう|こう|ごう|そう|とう|のう|ぼう|もう|ろう)と(?:する|した|して|します|している)",
+    "examples": [
+      [
+        "家を出ようとした時、雨が降り出した。",
+        "Đúng lúc tôi định ra khỏi nhà thì trời đổ mưa."
+      ],
+      [
+        "彼は何度も諦めずに成功しようとした。",
+        "Anh ấy đã nhiều lần không bỏ cuộc để cố gắng thành công."
+      ]
+    ]
+  },
+  {
+    "id": "n3-you-ni-mieru",
+    "level": "N3",
+    "title": "〜ように見える",
+    "meaning": "Trông có vẻ như...",
+    "structure": "Mệnh đề thể thường + ように見える (danh từ + の / tính từ な + な)",
+    "note": "Nhận xét ấn tượng bề ngoài khi nhìn bằng mắt (có thể khác với thực tế).",
+    "pattern": "ように見え(?:る|ます|た|ました)",
+    "examples": [
+      [
+        "彼はとても若く見えますが、五十歳です。",
+        "Trông anh ấy rất trẻ nhưng đã 50 tuổi rồi."
+      ],
+      [
+        "幸せそうに見えるが、実は悩んでいる。",
+        "Trông có vẻ hạnh phúc nhưng thực ra đang lo lắng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-te-kara-de-naito",
+    "level": "N3",
+    "title": "〜てからでないと",
+    "meaning": "Nếu chưa làm xong... thì không thể...",
+    "structure": "Động từ thể て + からでないと + phủ định",
+    "note": "Nêu điều kiện tiên quyết bắt buộc phải hoàn thành trước khi làm việc sau.",
+    "pattern": "[てで]からでないと|[てで]からでなければ",
+    "examples": [
+      [
+        "実物を見てからでないと買えません。",
+        "Nếu chưa xem tận mắt đồ thật thì tôi chưa thể mua."
+      ],
+      [
+        "家族と相談してからでないと決められない。",
+        "Chưa bàn với gia đình thì tôi không thể quyết định."
+      ]
+    ]
+  },
+  {
+    "id": "n3-te-goran",
+    "level": "N3",
+    "title": "〜てごらん",
+    "meaning": "Thử làm... xem nào (nói với người nhỏ hơn)",
+    "structure": "Động từ thể て + ごらん(なさい)",
+    "note": "Dùng khi cha mẹ, thầy cô hoặc người lớn khuyên nhủ, khuyến khích nhẹ nhàng.",
+    "pattern": "[てで]ごらん",
+    "examples": [
+      [
+        "この問題、もう一度読んでごらん。",
+        "Câu này con thử đọc lại lần nữa xem nào."
+      ],
+      [
+        "おいしいから食べてごらんなさい。",
+        "Ngon lắm, thử ăn xem nào."
+      ]
+    ]
+  },
+  {
+    "id": "n3-te-naranai",
+    "level": "N3",
+    "title": "〜てならない",
+    "meaning": "Vô cùng..., không kìm nén được...",
+    "structure": "Tính từ / động từ cảm xúc thể て + ならない",
+    "note": "Biểu thị cảm xúc tự phát dâng trào mãnh liệt không thể ngăn lại.",
+    "pattern": "[てで]ならない",
+    "examples": [
+      [
+        "合格できるかどうか心配でならない。",
+        "Tôi lo lắng khôn nguôi không biết có đỗ không."
+      ],
+      [
+        "故郷の家族に会いたくてならない。",
+        "Tôi nhớ muốn gặp gia đình ở quê vô cùng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-te-made",
+    "level": "N3",
+    "title": "〜てまで",
+    "meaning": "Thậm chí làm tới mức... để...",
+    "structure": "Động từ thể て + まで",
+    "note": "Diễn tả thái độ phê phán hoặc ngạc nhiên khi ai đó đi quá xa để đạt mục tiêu.",
+    "pattern": "[てで]まで",
+    "examples": [
+      [
+        "健康を害してまで働きたくない。",
+        "Tôi không muốn làm việc tới mức hủy hoại sức khỏe."
+      ],
+      [
+        "嘘をついてまで勝ちたいとは思わない。",
+        "Tôi không muốn phải nói dối để giành chiến thắng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-te-demo",
+    "level": "N3",
+    "title": "〜てでも",
+    "meaning": "Cho dù phải làm tới mức... vẫn muốn...",
+    "structure": "Động từ thể て + でも",
+    "note": "Thể hiện quyết tâm rất cao để thực hiện việc phía sau.",
+    "pattern": "[てで]でも",
+    "examples": [
+      [
+        "借金してでも留学したい。",
+        "Dù có phải vay tiền tôi vẫn muốn đi du học."
+      ],
+      [
+        "徹夜してでも明日までに終わらせる。",
+        "Dù phải thức trắng đêm tôi cũng sẽ làm xong trước ngày mai."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ta-mono-da",
+    "level": "N3",
+    "title": "〜たものだ",
+    "meaning": "Ngày xưa tôi đã từng thường hay...",
+    "structure": "Động từ thể た + ものだ",
+    "note": "Nhắc lại kỷ niệm hoặc thói quen trong quá khứ xa với cảm giác hoài niệm.",
+    "pattern": "[ただ]ものだ",
+    "examples": [
+      [
+        "子どものころ、よくこの川で泳いだものだ。",
+        "Hồi nhỏ tôi thường hay bơi ở con sông này."
+      ],
+      [
+        "昔はよく夜遅くまで語り合ったものだ。",
+        "Ngày trước chúng tôi thường trò chuyện tới khuya."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ta-kiri",
+    "level": "N3",
+    "title": "〜たきり",
+    "meaning": "Từ lần làm... đó đến giờ vẫn chưa...",
+    "structure": "Động từ thể た + きり + phủ định",
+    "note": "Chỉ một trạng thái duy trì nguyên vẹn kể từ một sự kiện duy nhất trong quá khứ.",
+    "pattern": "[ただ]きり",
+    "examples": [
+      [
+        "彼とは去年会ったきり連絡がない。",
+        "Từ lần gặp năm ngoái đến giờ tôi không có tin tức gì của anh ấy."
+      ],
+      [
+        "朝出かけたきり帰ってこない。",
+        "Anh ấy ra khỏi nhà từ sáng rồi chưa về."
+      ]
+    ]
+  },
+  {
+    "id": "n3-zuni-sumu",
+    "level": "N3",
+    "title": "〜ずにすむ",
+    "meaning": "May mà không phải làm gì",
+    "structure": "Động từ thể ない bỏ ない + ずにすむ (する → せずにすむ)",
+    "note": "Bày tỏ sự nhẹ nhõm vì tránh được một việc phiền phức hoặc tốn kém.",
+    "pattern": "(?:せずに|ずに)(?:すむ|すんだ|すみました)",
+    "examples": [
+      [
+        "早く病院へ行ったので、入院せずにすんだ。",
+        "Nhờ đi viện sớm nên may mà không phải nhập viện."
+      ],
+      [
+        "友達が送ってくれたおかげで、タクシーを使わずにすんだ。",
+        "Nhờ bạn chở về nên không phải đi taxi."
+      ]
+    ]
+  },
+  {
+    "id": "n3-hodo-da",
+    "level": "N3",
+    "title": "〜ほどだ",
+    "meaning": "Đến mức mà...",
+    "structure": "Động từ thể thường + ほど(だ / の)",
+    "note": "Đưa ra hình ảnh phóng đại hoặc cụ thể để nhấn mạnh mức độ cao.",
+    "pattern": "ほどだ|ほどの",
+    "examples": [
+      [
+        "涙が出るほどうれしかった。",
+        "Tôi vui đến mức rơi nước mắt."
+      ],
+      [
+        "歩けないほど疲れている。",
+        "Tôi mệt đến mức không đi nổi."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ka-naika-no-uchi",
+    "level": "N3",
+    "title": "〜か〜ないかのうちに",
+    "meaning": "Vừa mới... xong thì ngay lập tức...",
+    "structure": "V(る/た) + か + V(ない) + かのうちに",
+    "note": "Hai sự việc nối tiếp gần như đồng thời, hầu như không có khoảng trống.",
+    "pattern": "かのうちに",
+    "examples": [
+      [
+        "ベッドに入ったか入らないかのうちに寝てしまった。",
+        "Vừa mới đặt lưng lên giường là tôi đã ngủ thiếp đi."
+      ],
+      [
+        "ベルが鳴るか鳴らないかのうちに生徒が飛び出した。",
+        "Chuông vừa reo là học sinh đã ùa ra ngoài."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ni-soui-nai",
+    "level": "N3",
+    "title": "〜に相違ない",
+    "meaning": "Chắc chắn không sai, nhất định là...",
+    "structure": "Thể thường / danh từ + に相違ない",
+    "note": "Cách nói trang trọng hơn của 〜に違いない, thường gặp trong văn viết và pháp lý.",
+    "pattern": "に相違ない",
+    "examples": [
+      [
+        "この痕跡は彼の仕業に相違ない。",
+        "Dấu vết này chắc chắn do hắn gây ra."
+      ],
+      [
+        "両国の協力は双方に利益をもたらすに相違ない。",
+        "Hợp tác hai nước nhất định mang lại lợi ích cho cả hai bên."
+      ]
+    ]
+  },
+  {
+    "id": "n3-kanousei-ga-aru",
+    "level": "N3",
+    "title": "〜可能性がある",
+    "meaning": "Có khả năng sẽ...",
+    "structure": "Thể thường + 可能性がある",
+    "note": "Nhận định khách quan về một khả năng có thể xảy ra trong tương lai.",
+    "pattern": "可能性(?:がある|もあります|が高い|が低い)",
+    "examples": [
+      [
+        "台風が上陸する可能性がある。",
+        "Có khả năng bão sẽ đổ bộ."
+      ],
+      [
+        "計画が変更になる可能性が高い。",
+        "Khả năng cao là kế hoạch sẽ thay đổi."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ge",
+    "level": "N3",
+    "title": "〜げ",
+    "meaning": "Có vẻ như... (cảm xúc, dáng điệu)",
+    "structure": "Tính từ い/な bỏ đuôi + げ(な / に)",
+    "note": "Thường dùng trong văn học để tả biểu cảm như 寂しげ (có vẻ cô đơn), 満足げ (tỏ vẻ hài lòng).",
+    "pattern": "(?:寂し|悲し|嬉し|楽し|満足|自信|意味|怪し|眠た|苦し)げ",
+    "examples": [
+      [
+        "彼は寂しげに窓の外を見ていた。",
+        "Anh ấy nhìn ra ngoài cửa sổ với vẻ cô đơn."
+      ],
+      [
+        "彼女は満足げにうなずいた。",
+        "Cô ấy gật đầu đầy vẻ hài lòng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-zukume",
+    "level": "N3",
+    "title": "〜ずくめ",
+    "meaning": "Toàn là..., tràn ngập...",
+    "structure": "Danh từ + ずくめ",
+    "note": "Diễn tả mọi thứ đều đồng nhất một màu sắc, tính chất hoặc kết quả (vd: 黒ずくめ, いいことずくめ).",
+    "pattern": "ずくめ",
+    "examples": [
+      [
+        "今年の夏はいいことずくめだった。",
+        "Mùa hè năm nay toàn là chuyện vui."
+      ],
+      [
+        "黒ずくめの服を着た人が立っている。",
+        "Có người mặc toàn đồ đen đang đứng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-koso",
+    "level": "N3",
+    "title": "〜こそ",
+    "meaning": "Chính là...!",
+    "structure": "Danh từ / 〜て + こそ",
+    "note": "Nhấn mạnh tuyệt đối đối tượng hoặc điều kiện phía trước.",
+    "pattern": "こそ",
+    "examples": [
+      [
+        "今度こそ合格したい。",
+        "Lần này nhất định tôi muốn thi đỗ."
+      ],
+      [
+        "こちらこそよろしくお願いします。",
+        "Chính tôi mới phải nhờ bạn giúp đỡ."
+      ]
+    ]
+  },
+  {
+    "id": "n3-sae",
+    "level": "N3",
+    "title": "〜さえ",
+    "meaning": "Thậm chí cả..., ngay cả...",
+    "structure": "Danh từ (+ 助詞) + さえ",
+    "note": "Nêu ví dụ cực đoan nhất để ngụ ý mọi trường hợp còn lại đều như vậy.",
+    "pattern": "さえ(?!.{0,12}ば)",
+    "examples": [
+      [
+        "忙しくて昼ご飯を食べる時間さえない。",
+        "Bận đến mức ngay cả thời gian ăn trưa cũng không có."
+      ],
+      [
+        "子どもでさえ知っている問題だ。",
+        "Câu hỏi này ngay cả trẻ con cũng biết."
+      ]
+    ]
+  },
+  {
+    "id": "n3-nara-tomokaku",
+    "level": "N3",
+    "title": "〜ならともかく",
+    "meaning": "Nếu là... thì còn đỡ / tạm gác lại",
+    "structure": "Danh từ + ならともかく / はともかく",
+    "note": "Tạm bỏ qua trường hợp A để nhấn mạnh vấn đề chính ở B.",
+    "pattern": "ならともかく",
+    "examples": [
+      [
+        "子どもならともかく、大人がそんなことをしてはいけない。",
+        "Trẻ con thì còn tạm bỏ qua, chứ người lớn không được làm vậy."
+      ],
+      [
+        "夏ならともかく、冬に半袖は寒いだろう。",
+        "Mùa hè thì còn được, chứ mùa đông mặc áo cộc tay thì lạnh lắm."
+      ]
+    ]
+  },
+  {
+    "id": "n3-nari-soon",
+    "level": "N3",
+    "title": "〜なり (ngay sau khi)",
+    "meaning": "Vừa mới... liền...",
+    "structure": "Động từ thể từ điển + なり",
+    "note": "Diễn tả hành động thứ hai xảy ra bất ngờ hoặc ngay lập tức sau hành động thứ nhất.",
+    "pattern": "(?:する|なる|見る|聞く|帰る|入る|言う)なり",
+    "examples": [
+      [
+        "部屋に入るなり、ベッドに倒れ込んだ。",
+        "Vừa bước vào phòng anh ấy đã đổ gục xuống giường."
+      ],
+      [
+        "顔を見るなり、笑いだした。",
+        "Vừa thấy mặt nhau là bật cười ngay."
+      ]
+    ]
+  },
+  {
+    "id": "n3-toshite-mo",
+    "level": "N3",
+    "title": "〜にしても / 〜としても",
+    "meaning": "Cho dù..., giả sử là...",
+    "structure": "Thể thường / danh từ + にしても / としても",
+    "note": "Chấp nhận một giả định nào đó nhưng kết luận phía sau vẫn không thay đổi.",
+    "pattern": "(?:にしても|としても)",
+    "examples": [
+      [
+        "冗談にしても、言いすぎだ。",
+        "Cho dù là nói đùa thì cũng quá lời rồi."
+      ],
+      [
+        "忙しかったとしても、連絡くらいできたはずだ。",
+        "Giả sử có bận đi nữa thì đáng lẽ vẫn phải nhắn một tiếng."
+      ]
+    ]
+  },
+  {
+    "id": "n3-dake-shika",
+    "level": "N3",
+    "title": "〜だけでなく〜も",
+    "meaning": "Không chỉ... mà còn...",
+    "structure": "Danh từ / thể thường + だけでなく〜も",
+    "note": "Mở rộng phạm vi thông tin bổ sung thêm ý thứ hai song song với ý thứ nhất.",
+    "pattern": "だけでなく",
+    "examples": [
+      [
+        "この店は安いだけでなく、味も最高だ。",
+        "Quán này không chỉ rẻ mà vị còn tuyệt vời."
+      ],
+      [
+        "彼は漢字だけでなく、文法もよく知っている。",
+        "Anh ấy không chỉ giỏi Hán tự mà ngữ pháp cũng nắm rất vững."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ni-tsurete",
+    "level": "N3",
+    "title": "〜につれて",
+    "meaning": "Càng... càng..., theo sự thay đổi của...",
+    "structure": "Danh từ / động từ thể từ điển + につれて",
+    "note": "Hai sự biến đổi tiến triển song song tỷ lệ thuận với nhau.",
+    "pattern": "につれて",
+    "examples": [
+      [
+        "年を取るにつれて、体力が落ちてきた。",
+        "Càng lớn tuổi thể lực càng giảm dần."
+      ],
+      [
+        "秋が深まるにつれて、紅葉が美しくなる。",
+        "Càng vào sâu mùa thu, lá đỏ càng đẹp."
+      ]
+    ]
+  },
+  {
+    "id": "n3-to-tsuuji",
+    "level": "N3",
+    "title": "〜を通じて / 〜を通して",
+    "meaning": "Thông qua..., xuyên suốt...",
+    "structure": "Danh từ + を通じて / を通して",
+    "note": "Chỉ phương tiện/cầu nối thực hiện việc gì, hoặc suốt một khoảng thời gian dài.",
+    "pattern": "を通(?:じて|して)",
+    "examples": [
+      [
+        "ボランティア活動を通して多くの友達ができた。",
+        "Thông qua hoạt động tình nguyện tôi đã có thêm nhiều bạn."
+      ],
+      [
+        "この地域は一年を通じて温暖だ。",
+        "Vùng này ấm áp suốt cả năm."
+      ]
+    ]
+  },
+  {
+    "id": "n3-ni-shita-gatte",
+    "level": "N3",
+    "title": "〜にしたがって",
+    "meaning": "Tuân theo...; càng... càng...",
+    "structure": "Danh từ / động từ thể từ điển + にしたがって",
+    "note": "Vừa mang nghĩa tuân thủ chỉ thị/quy tắc vừa mang nghĩa biến đổi song song.",
+    "pattern": "にしたがって|に従って",
+    "examples": [
+      [
+        "指示にしたがって行動してください。",
+        "Hãy hành động theo đúng chỉ dẫn."
+      ],
+      [
+        "北へ進むに従って、気温が低くなった。",
+        "Càng đi lên phía bắc nhiệt độ càng giảm."
+      ]
+    ]
+  },
+  {
+    "id": "n3-to-iu-yori",
+    "level": "N3",
+    "title": "〜というより",
+    "meaning": "Nói là... thì đúng hơn là...",
+    "structure": "Danh từ / mệnh đề A + というより + B",
+    "note": "Điều chỉnh cách diễn đạt từ A sang B để miêu tả chính xác hơn.",
+    "pattern": "というより",
+    "examples": [
+      [
+        "彼は友達というより、兄のような存在だ。",
+        "Nói anh ấy là anh trai thì đúng hơn là bạn."
+      ],
+      [
+        "今日は寒いというより、冷たい。",
+        "Hôm nay nói là buốt giá thì đúng hơn là lạnh."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wa-sateoki",
+    "level": "N2",
+    "title": "〜はさておき",
+    "meaning": "Tạm gác chuyện... sang một bên",
+    "structure": "Danh từ + はさておき",
+    "note": "Gác vấn đề ít quan trọng hơn lại để tập trung nói vấn đề trọng tâm phía sau.",
+    "pattern": "はさておき",
+    "examples": [
+      [
+        "値段はさておき、品質はとても優れている。",
+        "Tạm gác chuyện giá cả sang một bên, chất lượng rất xuất sắc."
+      ],
+      [
+        "細かい説明はさておき、結果から話そう。",
+        "Gác phần giải thích chi tiết lại, hãy nói từ kết quả trước."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wa-motoyori",
+    "level": "N2",
+    "title": "〜はもとより",
+    "meaning": "...thì tất nhiên rồi, ngay cả... cũng",
+    "structure": "Danh từ + はもとより",
+    "note": "Tương tự 〜はもちろん nhưng văn phong trang trọng hơn.",
+    "pattern": "はもとより",
+    "examples": [
+      [
+        "この映画は若者はもとより、年配の人にも人気がある。",
+        "Bộ phim này giới trẻ đã đành, ngay cả người lớn tuổi cũng thích."
+      ],
+      [
+        "国内はもとより、海外からも高い評価を得ている。",
+        "Không chỉ trong nước mà cả nước ngoài cũng đánh giá cao."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-tsukimashite",
+    "level": "N2",
+    "title": "〜につきまして(は)",
+    "meaning": "Về vấn đề... (văn bản thương mại)",
+    "structure": "Danh từ + につきまして(は)",
+    "note": "Cách nói kính ngữ, trang trọng của 〜について trong email và thông báo công ty.",
+    "pattern": "につきましては|につきまして",
+    "examples": [
+      [
+        "日程につきましては、後日改めてご連絡いたします。",
+        "Về lịch trình, chúng tôi sẽ liên hệ lại vào ngày khác."
+      ],
+      [
+        "お問い合わせの件につきまして回答いたします。",
+        "Tôi xin trả lời về vấn đề anh/chị đã hỏi."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wo-mote-sureba",
+    "level": "N2",
+    "title": "〜をもってすれば",
+    "meaning": "Nếu với (năng lực / phương tiện) đó thì...",
+    "structure": "Danh từ + をもってすれば",
+    "note": "Nhấn mạnh rằng với trình độ hay công nghệ cao như vậy thì việc sau hoàn toàn dễ đạt được.",
+    "pattern": "をもってすれば",
+    "examples": [
+      [
+        "彼の技術をもってすれば、この問題もすぐ解決できる。",
+        "Với kỹ thuật của anh ấy thì vấn đề này giải quyết dễ dàng."
+      ],
+      [
+        "最新の医療をもってすれば、治療は可能だ。",
+        "Với y học hiện đại nhất thì hoàn toàn có thể điều trị."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-todomarazu",
+    "level": "N2",
+    "title": "〜にとどまらず",
+    "meaning": "Không dừng lại ở..., còn lan rộng tới...",
+    "structure": "Danh từ / động từ thể từ điển + にとどまらず",
+    "note": "Nhấn mạnh quy mô ảnh hưởng vượt ra ngoài phạm vi ban đầu.",
+    "pattern": "にとどまらず|に留まらず",
+    "examples": [
+      [
+        "被害は一つの地域にとどまらず、全国に広がった。",
+        "Thiệt hại không chỉ dừng ở một vùng mà lan ra toàn quốc."
+      ],
+      [
+        "彼女は歌手にとどまらず、俳優としても活躍している。",
+        "Cô ấy không chỉ là ca sĩ mà còn hoạt động tích cực như diễn viên."
+      ]
+    ]
+  },
+  {
+    "id": "n2-koto-nashini",
+    "level": "N2",
+    "title": "〜ことなしに",
+    "meaning": "Mà không hề làm gì",
+    "structure": "Động từ thể từ điển + ことなしに",
+    "note": "Cách nói trang trọng hơn 〜ないで hoặc 〜ずに.",
+    "pattern": "ことなしに",
+    "examples": [
+      [
+        "努力することなしに成功はあり得ない。",
+        "Không có sự nỗ lực thì không thể có thành công."
+      ],
+      [
+        "相談することなしに勝手に進めてしまった。",
+        "Anh ấy tự ý tiến hành mà không bàn bạc gì."
+      ]
+    ]
+  },
+  {
+    "id": "n2-nai-koto-niwa",
+    "level": "N2",
+    "title": "〜ないことには",
+    "meaning": "Nếu không... thì không thể...",
+    "structure": "Động từ / tính từ thể ない + ことには + phủ định",
+    "note": "Nhấn mạnh điều kiện bắt buộc phải thỏa mãn trước.",
+    "pattern": "ないことには",
+    "examples": [
+      [
+        "実際にやってみないことには、できるかどうかわからない。",
+        "Nếu không thử làm thật thì không biết có làm được không."
+      ],
+      [
+        "原因を調べないことには、対策を立てられない。",
+        "Nếu không tìm ra nguyên nhân thì không thể đưa ra giải pháp."
+      ]
+    ]
+  },
+  {
+    "id": "n2-nai-mono-demo-nai",
+    "level": "N2",
+    "title": "〜ないものでもない",
+    "meaning": "Cũng không phải là hoàn toàn không thể...",
+    "structure": "Động từ thể ない + ものでもない",
+    "note": "Nhận định dè dặt rằng vẫn có một chút khả năng thực hiện được.",
+    "pattern": "ないものでもない",
+    "examples": [
+      [
+        "値段次第では、買えないものでもない。",
+        "Tùy vào giá cả thì cũng không phải là không mua được."
+      ],
+      [
+        "少し無理をすれば、間に合わないものでもない。",
+        "Nếu cố gắng thêm chút nữa thì cũng không hẳn là không kịp."
+      ]
+    ]
+  },
+  {
+    "id": "n2-you-mono-nara",
+    "level": "N2",
+    "title": "〜ようものなら",
+    "meaning": "Chỉ cần lỡ làm... là (hậu quả nghiêm trọng)",
+    "structure": "Động từ thể ý chí + ものなら",
+    "note": "Cảnh báo kết quả rất xấu sẽ xảy ra nếu điều kiện trước thành sự thật.",
+    "pattern": "ようものなら",
+    "examples": [
+      [
+        "一度でも遅刻しようものなら、厳しく怒られる。",
+        "Chỉ cần lỡ đi muộn một lần thôi là bị mắng nghiêm khắc ngay."
+      ],
+      [
+        "秘密を漏らそうものなら、信頼を失ってしまう。",
+        "Lỡ tiết lộ bí mật là mất sạch lòng tin."
+      ]
+    ]
+  },
+  {
+    "id": "n2-dake-no-koto-wa-aru",
+    "level": "N2",
+    "title": "〜だけのことはある",
+    "meaning": "Quả xứng đáng với..., đúng là có...",
+    "structure": "Danh từ / thể thường + だけのことはある",
+    "note": "Khen ngợi kết quả hoàn toàn xứng với danh tiếng hoặc công sức bỏ ra.",
+    "pattern": "だけのことはある",
+    "examples": [
+      [
+        "高いだけのことはあって、とてもおいしい。",
+        "Đắt xắt ra miếng, ngon tuyệt vời."
+      ],
+      [
+        "毎日練習しただけのことはあるね。",
+        "Đúng là bõ công luyện tập mỗi ngày nhỉ."
+      ]
+    ]
+  },
+  {
+    "id": "n2-dake-mashi-da",
+    "level": "N2",
+    "title": "〜だけましだ",
+    "meaning": "Được thế là may lắm rồi / còn hơn là...",
+    "structure": "Thể thường + だけましだ",
+    "note": "Tự an ủi rằng tình hình tuy chưa tốt nhưng vẫn đỡ tệ hơn kịch bản xấu nhất.",
+    "pattern": "だけましだ",
+    "examples": [
+      [
+        "電車は遅れたが、動いているだけましだ。",
+        "Tàu có chậm thật nhưng vẫn còn chạy là may lắm rồi."
+      ],
+      [
+        "雨が小降りなだけましだと思おう。",
+        "Cứ nghĩ mưa nhỏ thế này là còn đỡ rồi."
+      ]
+    ]
+  },
+  {
+    "id": "n2-mono-nara",
+    "level": "N2",
+    "title": "〜ものなら",
+    "meaning": "Nếu thật sự có thể... thì...",
+    "structure": "Động từ thể khả năng + ものなら",
+    "note": "Thể hiện mong muốn khó thực hiện (giá như có thể) hoặc lời thách thức.",
+    "pattern": "(?:られる|える|ける|せる|てる|ねる|める|れる)ものなら",
+    "examples": [
+      [
+        "やり直せるものなら、もう一度学生時代に戻りたい。",
+        "Nếu có thể làm lại, tôi muốn quay về thời học sinh."
+      ],
+      [
+        "一人でできるものなら、やってみろ。",
+        "Nếu giỏi làm một mình được thì cứ thử đi."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-shite-wa-alt",
+    "level": "N2",
+    "title": "〜にしたら / 〜にすれば",
+    "meaning": "Đứng trên lập trường của... mà nói thì",
+    "structure": "Danh từ chỉ người + にしたら / にすれば / にしてみれば",
+    "note": "Đặt mình vào hoàn cảnh hoặc suy nghĩ của người khác để nhìn nhận vấn đề.",
+    "pattern": "に(?:したら|すれば|してみれば)",
+    "examples": [
+      [
+        "親にすれば、子どもの将来が一番心配だ。",
+        "Đứng trên lập trường cha mẹ, tương lai của con là điều lo nhất."
+      ],
+      [
+        "彼にしてみれば、ちょっとした冗談だったのだろう。",
+        "Đối với anh ấy thì có lẽ đó chỉ là câu đùa nhỏ thôi."
+      ]
+    ]
+  },
+  {
+    "id": "n2-kiri-ga-nai",
+    "level": "N2",
+    "title": "〜きりがない",
+    "meaning": "Vô tận, không có điểm dừng",
+    "structure": "Động từ thể từ điển / た + きりがない",
+    "note": "Bày tỏ sự chán nản khi có quá nhiều thứ để làm hoặc nghĩ mãi không hết.",
+    "pattern": "きりがない|切りがない",
+    "examples": [
+      [
+        "そんなことを心配していたら、きりがないよ。",
+        "Cứ lo mấy chuyện đó thì biết bao giờ cho hết."
+      ],
+      [
+        "文句を言い出したら切りがない。",
+        "Một khi đã bắt đầu phàn nàn thì không biết lúc nào mới dừng."
+      ]
+    ]
+  },
+  {
+    "id": "n2-hoka-shikata-ga-nai",
+    "level": "N2",
+    "title": "〜ほかしかたがない",
+    "meaning": "Chẳng còn cách nào khác ngoài việc...",
+    "structure": "Động từ thể từ điển + ほかしかたがない / ほかはない",
+    "note": "Đành phải chấp nhận phương án duy nhất còn lại.",
+    "pattern": "ほか(?:しかたがない|ない|ありません)",
+    "examples": [
+      [
+        "電車が止まったので、歩くほかしかたがない。",
+        "Tàu dừng rồi nên chẳng còn cách nào khác ngoài đi bộ."
+      ],
+      [
+        "今は結果を待つほかはない。",
+        "Lúc này chẳng còn cách nào khác ngoài chờ kết quả."
+      ]
+    ]
+  },
+  {
+    "id": "n2-bakari-de",
+    "level": "N2",
+    "title": "〜ばかりで",
+    "meaning": "Chỉ toàn làm..., cứ mãi... (nên...)",
+    "structure": "Động từ thể từ điển / danh từ + ばかりで",
+    "note": "Phàn nàn ai đó cứ tập trung làm một việc mà bỏ bê việc cần thiết khác.",
+    "pattern": "ばかりで(?!なく)",
+    "examples": [
+      [
+        "ゲームをしてばかりで、少しも勉強しない。",
+        "Chỉ toàn chơi game chứ chẳng học hành gì cả."
+      ],
+      [
+        "文句を言うばかりで、自分で動かない。",
+        "Chỉ biết kêu ca chứ không chịu tự tay làm."
+      ]
+    ]
+  },
+  {
+    "id": "n2-koto-ni-natte-iru-alt",
+    "level": "N2",
+    "title": "〜に限り",
+    "meaning": "Chỉ giới hạn trong..., riêng đối với...",
+    "structure": "Danh từ + に限り / に限って",
+    "note": "Dùng trong thông báo khuyến mãi, ưu đãi hoặc quy định giới hạn đối tượng.",
+    "pattern": "に限り",
+    "examples": [
+      [
+        "本日に限り、全品二十パーセント引きです。",
+        "Chỉ riêng hôm nay giảm giá 20% toàn bộ sản phẩm."
+      ],
+      [
+        "会員の方に限り、無料でご利用いただけます。",
+        "Chỉ dành riêng cho hội viên sử dụng miễn phí."
+      ]
+    ]
+  },
+  {
+    "id": "n2-mo-saru-koto-nagara",
+    "level": "N2",
+    "title": "〜もさることながら",
+    "meaning": "...thì đã đành, nhưng hơn thế nữa...",
+    "structure": "Danh từ + もさることながら",
+    "note": "Công nhận điểm A rất rõ nhưng muốn nhấn mạnh điểm B còn đáng chú ý hơn.",
+    "pattern": "もさることながら",
+    "examples": [
+      [
+        "外観もさることながら、内装も素晴らしい。",
+        "Bên ngoài đã đẹp rồi, nhưng nội thất bên trong còn tuyệt vời hơn."
+      ],
+      [
+        "味もさることながら、店員の接客態度も良かった。",
+        "Món ăn đã ngon, thái độ phục vụ của nhân viên cũng rất tốt."
+      ]
+    ]
+  },
+  {
+    "id": "n2-to-ittara",
+    "level": "N2",
+    "title": "〜といったら",
+    "meaning": "Ôi chao... đến mức không tả nổi!",
+    "structure": "Danh từ + といったら / 〜といったらない",
+    "note": "Bày tỏ cảm xúc mạnh (kinh ngạc, vui mừng, chê trách) về đối tượng.",
+    "pattern": "といったら(?!ない)",
+    "examples": [
+      [
+        "あの映画の面白さといったら、言葉では表せない。",
+        "Độ hay của bộ phim đó thì khỏi phải nói bằng lời."
+      ],
+      [
+        "最近の彼の忙しさといったら、大変なものだ。",
+        "Độ bận rộn gần đây của anh ấy thật khủng khiếp."
+      ]
+    ]
+  },
+  {
+    "id": "n2-koto-niwa",
+    "level": "N2",
+    "title": "〜ことには",
+    "meaning": "Ở việc..., về phía...",
+    "structure": "Động từ / tính từ thể thường + ことには",
+    "note": "Dùng kèm động từ cảm xúc/bày tỏ ý kiến như 困ったことには, 驚いたことには.",
+    "pattern": "(?:驚いた|困った|うれしい|残念な|不思議な)ことには",
+    "examples": [
+      [
+        "驚いたことには、彼はもう帰っていた。",
+        "Điều bất ngờ là anh ấy đã về từ lúc nào."
+      ],
+      [
+        "困ったことには、財布を家に忘れてしまった。",
+        "Khổ nỗi là tôi lại quên ví ở nhà mất rồi."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-kaetemo",
+    "level": "N2",
+    "title": "〜にかえて(も)",
+    "meaning": "Đánh đổi cả... để...",
+    "structure": "Danh từ + にかえて(も) / に代えても",
+    "note": "Sẵn sàng hy sinh điều quý giá để bảo vệ hoặc đạt được mục tiêu quan trọng hơn.",
+    "pattern": "に(?:かえても|代えても)",
+    "examples": [
+      [
+        "命にかえても家族を守りたい。",
+        "Dù có đánh đổi mạng sống tôi cũng muốn bảo vệ gia đình."
+      ],
+      [
+        "すべてに代えてもこの夢を叶えたい。",
+        "Đổi lại tất cả tôi cũng muốn thực hiện ước mơ này."
+      ]
+    ]
+  },
+  {
+    "id": "n2-tsuite-wa",
+    "level": "N2",
+    "title": "〜については / 〜について言えば",
+    "meaning": "Nếu nói riêng về...",
+    "structure": "Danh từ + については / について言えば",
+    "note": "Thu hẹp phạm vi bàn luận vào một chủ đề cụ thể.",
+    "pattern": "について(?:は|言えば)",
+    "examples": [
+      [
+        "料金については、別途ご説明いたします。",
+        "Về chi phí, chúng tôi sẽ giải thích riêng."
+      ],
+      [
+        "今年の成績について言えば、まずまずだった。",
+        "Nếu nói riêng về thành tích năm nay thì cũng tạm ổn."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-seyo",
+    "level": "N2",
+    "title": "〜にせよ〜にせよ",
+    "meaning": "Dù là... hay là...",
+    "structure": "Danh từ / thể thường + にせよ + danh từ / thể thường + にせよ",
+    "note": "Cách nói trang trọng hơn của 〜にしても〜にしても.",
+    "pattern": "にせよ",
+    "examples": [
+      [
+        "行くにせよ行かないにせよ、早めに連絡してください。",
+        "Dù đi hay không đi, hãy báo sớm nhé."
+      ],
+      [
+        "賛成にせよ反対にせよ、理由を述べるべきだ。",
+        "Dù đồng ý hay phản đối cũng nên nêu lý do."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-hoka-naranai-alt",
+    "level": "N2",
+    "title": "〜に過ぎない / 〜にほかならない",
+    "meaning": "Chính là... (khẳng định chắc chắn)",
+    "structure": "Danh từ / mệnh đề + のは + danh từ + にほかならない",
+    "note": "Khẳng định mạnh mẽ nguyên nhân hoặc bản chất đích thực duy nhất của sự việc.",
+    "pattern": "に他ならない|にほかならない",
+    "examples": [
+      [
+        "成功できたのは、みんなの協力のおかげにほかならない。",
+        "Thành công được chính là nhờ sự hợp tác của mọi người."
+      ],
+      [
+        "この結果は努力の賜物に他ならない。",
+        "Kết quả này không gì khác chính là thành quả của sự nỗ lực."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wo-chuu-shin",
+    "level": "N2",
+    "title": "〜を中心にして / 〜を中心に",
+    "meaning": "Lấy... làm trung tâm",
+    "structure": "Danh từ + を中心に(して / とする)",
+    "note": "Chỉ yếu tố hạt nhân hoặc đối tượng chính trong một hoạt động/cấu trúc.",
+    "pattern": "を中心(?:に|として|とする)",
+    "examples": [
+      [
+        "学生を中心に新しいイベントを企画した。",
+        "Chúng tôi lên kế hoạch sự kiện mới lấy sinh viên làm trung tâm."
+      ],
+      [
+        "地球は太陽を中心に回っている。",
+        "Trái Đất quay quanh Mặt Trời."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wo-kake-ni",
+    "level": "N2",
+    "title": "〜を機に",
+    "meaning": "Nhân dịp..., lấy... làm bước ngoặt",
+    "structure": "Danh từ + を機に",
+    "note": "Biểu thị thời điểm hoặc sự kiện mang tính bước ngoặt để bắt đầu thay đổi mới.",
+    "pattern": "を機に",
+    "examples": [
+      [
+        "結婚を機に、新しい町へ引っ越した。",
+        "Nhân dịp kết hôn, tôi đã chuyển tới thành phố mới."
+      ],
+      [
+        "転職を機に英語を学び直している。",
+        "Lấy việc đổi việc làm cơ hội, tôi đang học lại tiếng Anh."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wo-sakai-ni",
+    "level": "N2",
+    "title": "〜を境に(して)",
+    "meaning": "Kể từ mốc... trở đi (thay đổi rõ rệt)",
+    "structure": "Danh từ chỉ thời điểm / sự kiện + を境に",
+    "note": "Đánh dấu ranh giới trước và sau một biến cố có sự khác biệt lớn.",
+    "pattern": "を境に",
+    "examples": [
+      [
+        "その事件を境に、彼の態度は一変した。",
+        "Kể từ vụ việc đó, thái độ anh ấy thay đổi hoàn toàn."
+      ],
+      [
+        "九月を境に、急に涼しくなった。",
+        "Từ mốc tháng Chín trở đi, trời bỗng mát mẻ hẳn."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-motozuku",
+    "level": "N2",
+    "title": "〜に基づく / 〜に基づいた",
+    "meaning": "Dựa trên cơ sở...",
+    "structure": "Danh từ + に基づく / に基づいた + danh từ",
+    "note": "Dạng định ngữ bổ nghĩa danh từ của mẫu 〜に基づいて.",
+    "pattern": "に基づ(?:く|いた)",
+    "examples": [
+      [
+        "事実に基づいた判断が必要だ。",
+        "Cần có phán đoán dựa trên sự thật."
+      ],
+      [
+        "これはデータに基づく予測である。",
+        "Đây là dự đoán dựa trên dữ liệu."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-o-jite",
+    "level": "N2",
+    "title": "〜に応じた",
+    "meaning": "Tương ứng với..., phù hợp theo...",
+    "structure": "Danh từ + に応じた + danh từ",
+    "note": "Dạng định ngữ của 〜に応じて khi bổ nghĩa trực tiếp cho danh từ.",
+    "pattern": "に応じた",
+    "examples": [
+      [
+        "年齢に応じた運動を心がけている。",
+        "Tôi chú ý tập thể dục phù hợp với độ tuổi."
+      ],
+      [
+        "予算に応じたプランをご提案します。",
+        "Chúng tôi sẽ đề xuất gói dịch vụ phù hợp với ngân sách."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-kagiru-best",
+    "level": "N2",
+    "title": "〜に限る (khuyên tốt nhất)",
+    "meaning": "Không gì bằng..., tốt nhất là...",
+    "structure": "Danh từ / động từ thể từ điển / ない + に限る",
+    "note": "Khẳng định theo ý kiến cá nhân rằng phương án đó là tối ưu nhất.",
+    "pattern": "に限る",
+    "examples": [
+      [
+        "暑い日は冷たいスイカに限る。",
+        "Ngày nóng thì không gì bằng dưa hấu mát lạnh."
+      ],
+      [
+        "風邪を引いた時は、早く寝るに限る。",
+        "Lúc bị cảm thì tốt nhất là đi ngủ sớm."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-tomonai",
+    "level": "N2",
+    "title": "〜に伴い / 〜に伴う",
+    "meaning": "Kèm theo..., đi cùng với...",
+    "structure": "Danh từ + に伴い / に伴う + danh từ",
+    "note": "Dùng trong báo cáo và văn viết để mô tả hệ quả phát sinh theo biến đổi chính.",
+    "pattern": "に伴(?:い|う)",
+    "examples": [
+      [
+        "人口の増加に伴い、住宅不足が深刻化した。",
+        "Cùng với dân số tăng, tình trạng thiếu nhà ở trở nên nghiêm trọng."
+      ],
+      [
+        "工事に伴う騒音をお詫びいたします。",
+        "Chúng tôi xin lỗi về tiếng ồn kèm theo thi công."
+      ]
+    ]
+  },
+  {
+    "id": "n2-te-koso-n2",
+    "level": "N2",
+    "title": "〜た上で",
+    "meaning": "Sau khi đã làm xong kỹ càng... rồi mới...",
+    "structure": "Động từ thể た / danh từ の + 上で",
+    "note": "Chỉ sự chuẩn bị hoặc kiểm tra cần thiết trước khi quyết định hành động tiếp theo.",
+    "pattern": "(?:た|の)上で",
+    "examples": [
+      [
+        "内容をよく確認した上でサインしてください。",
+        "Hãy ký sau khi đã kiểm tra kỹ nội dung."
+      ],
+      [
+        "十分な話し合いの上で結論を出した。",
+        "Chúng tôi đã đưa ra kết luận sau khi thảo luận kỹ càng."
+      ]
+    ]
+  },
+  {
+    "id": "n2-no-ue-de",
+    "level": "N2",
+    "title": "〜上での / 〜上の",
+    "meaning": "Về mặt..., xét trên phương diện...",
+    "structure": "Danh từ + 上(の / で)",
+    "note": "Dùng trong các cụm như 健康上の理由 (lý do sức khỏe), 仕事上の関係 (quan hệ công việc).",
+    "pattern": "(?:健康|仕事|法律|歴史|制度|契約|計算|理論|技術|運営)上の",
+    "examples": [
+      [
+        "健康上の理由で退職することにした。",
+        "Tôi quyết định nghỉ việc vì lý do sức khỏe."
+      ],
+      [
+        "契約上の問題がないか確認しています。",
+        "Tôi đang kiểm tra xem có vấn đề nào về mặt hợp đồng không."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-shitemo-n2",
+    "level": "N2",
+    "title": "〜にしても〜にしても",
+    "meaning": "Dù là... hay... thì cũng...",
+    "structure": "Aにしても + Bにしても",
+    "note": "Đưa ra hai khả năng đối lập nhưng đều dẫn đến cùng một nhận định chung.",
+    "pattern": "にしても[^。！？!?]{1,20}にしても",
+    "examples": [
+      [
+        "買うにしても借りるにしても、お金が必要だ。",
+        "Dù mua hay thuê thì cũng đều cần tiền."
+      ],
+      [
+        "勝つにしても負けるにしても、全力を尽くそう。",
+        "Dù thắng hay thua thì hãy cố gắng hết sức."
+      ]
+    ]
+  },
+  {
+    "id": "n2-ni-attate",
+    "level": "N2",
+    "title": "〜にあたる / 〜にあたり",
+    "meaning": "Tương ứng với...; nhân dịp...",
+    "structure": "Danh từ + にあたる / にあたり",
+    "note": "Dùng khi giải thích quan hệ tương đương hoặc mở đầu một cột mốc quan trọng.",
+    "pattern": "にあたる|にあたり",
+    "examples": [
+      [
+        "来年は創立五十周年にあたる。",
+        "Năm sau đúng vào dịp kỷ niệm 50 năm thành lập."
+      ],
+      [
+        "開会にあたり、会長からご挨拶があります。",
+        "Nhân dịp khai mạc, chủ tịch sẽ có lời phát biểu."
+      ]
+    ]
+  },
+  {
+    "id": "n2-wo-nuki-nishite",
+    "level": "N2",
+    "title": "〜抜きには",
+    "meaning": "Nếu thiếu đi... thì không thể...",
+    "structure": "Danh từ + 抜きには + phủ định",
+    "note": "Nhấn mạnh vai trò không thể thiếu của một yếu tố để thành công.",
+    "pattern": "(?:抜きには|ぬきには)",
+    "examples": [
+      [
+        "みんなの協力抜きには完成できなかった。",
+        "Nếu không có sự hợp tác của mọi người thì đã không thể hoàn thành."
+      ],
+      [
+        "基礎の練習抜きには上達しない。",
+        "Thiếu luyện tập cơ bản thì không thể tiến bộ."
+      ]
+    ]
+  },
+  {
+    "id": "n2-no-koto-dakara-n2",
+    "level": "N2",
+    "title": "〜ことだから",
+    "meaning": "Vì vốn dĩ tính cách là... nên chắc chắn...",
+    "structure": "Danh từ chỉ người + のことだから",
+    "note": "Suy đoán dựa trên tính cách hay thói quen vốn biết về một người quen.",
+    "pattern": "のことだから",
+    "examples": [
+      [
+        "真面目な田中さんのことだから、きっと時間通りに来る。",
+        "Với tính nghiêm túc của anh Tanaka thì chắc chắn sẽ đến đúng giờ."
+      ],
+      [
+        "忘れっぽい彼のことだから、また傘を置いてきたのだろう。",
+        "Với tính hay quên của anh ấy thì chắc lại để quên ô nữa rồi."
+      ]
+    ]
+  },
+  {
+    "id": "n2-naka-de-mo",
+    "level": "N2",
+    "title": "〜なかでも",
+    "meaning": "Trong số đó đặc biệt là...",
+    "structure": "Câu 1。なかでも、Câu 2。",
+    "note": "Chọn ra phần tử nổi bật nhất trong một nhóm đã nêu trước đó.",
+    "pattern": "なかでも|中でも",
+    "examples": [
+      [
+        "日本の季節はどれも美しいが、なかでも秋が好きだ。",
+        "Mùa nào ở Nhật cũng đẹp, nhưng đặc biệt nhất tôi thích mùa thu."
+      ],
+      [
+        "多くの応募者があった。中でも彼の企画が一番優れていた。",
+        "Có nhiều ứng viên, trong đó kế hoạch của anh ấy xuất sắc nhất."
+      ]
+    ]
+  },
+  {
+    "id": "n2-to-shite-mo-n2",
+    "level": "N2",
+    "title": "〜たところで",
+    "meaning": "Dù có làm... đi nữa thì cũng chẳng...",
+    "structure": "Động từ thể た + ところで",
+    "note": "Nhấn mạnh hành động phía trước là vô ích, không thay đổi được kết quả.",
+    "pattern": "[ただ]ところで",
+    "examples": [
+      [
+        "今から急いだところで、もう間に合わない。",
+        "Bây giờ có vội đi nữa thì cũng không kịp đâu."
+      ],
+      [
+        "後悔したところで、過去は変えられない。",
+        "Có hối hận đi chăng nữa cũng chẳng thay đổi được quá khứ."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ikanda",
+    "level": "N1",
+    "title": "〜いかんだ",
+    "meaning": "Hoàn toàn tùy thuộc vào...",
+    "structure": "Danh từ (+ の) + いかんだ / いかんによって",
+    "note": "Cách nói rất trang trọng khẳng định kết quả phụ thuộc trực tiếp vào một nhân tố.",
+    "pattern": "いかん(?:だ|である|によっては|によって)",
+    "examples": [
+      [
+        "結果は君の努力いかんだ。",
+        "Kết quả tùy thuộc hoàn toàn vào nỗ lực của cậu."
+      ],
+      [
+        "対応いかんによっては、状況が大きく変わる。",
+        "Tùy vào cách ứng phó mà tình hình sẽ thay đổi lớn."
+      ]
+    ]
+  },
+  {
+    "id": "n1-kagiri-da",
+    "level": "N1",
+    "title": "〜限りだ",
+    "meaning": "Vô cùng..., hết sức... (cảm xúc cực đại)",
+    "structure": "Tính từ い / な + 限りだ",
+    "note": "Dùng trong văn viết trang trọng để diễn đạt niềm vui, nỗi buồn hoặc sự đáng tiếc tột độ.",
+    "pattern": "(?:嬉しい|うれしい|悲しい|寂しい|残念な|心強い|喜ばしい|うらやましい)限りだ",
+    "examples": [
+      [
+        "皆様にお会いできて、嬉しい限りです。",
+        "Được gặp mọi người tôi vô cùng vui mừng."
+      ],
+      [
+        "このような事態になり、残念な限りだ。",
+        "Xảy ra cơ sự thế này thật đáng tiếc khôn cùng."
+      ]
+    ]
+  },
+  {
+    "id": "n1-kuse-shite",
+    "level": "N1",
+    "title": "〜くせして",
+    "meaning": "Thế mà lại còn... (trách móc, mỉa mai)",
+    "structure": "Thể thường / danh từ + の / tính từ な + な + くせして",
+    "note": "Sắc thái khẩu ngữ mạnh hơn và gay gắt hơn 〜くせに.",
+    "pattern": "くせして",
+    "examples": [
+      [
+        "自分ではやらないくせして、文句ばかり言う。",
+        "Bản thân chẳng làm thế mà lại cứ phàn nàn."
+      ],
+      [
+        "何も知らないくせして、偉そうに話すな。",
+        "Không biết gì thì đừng có nói giọng bề trên."
+      ]
+    ]
+  },
+  {
+    "id": "n1-tari-tomo",
+    "level": "N1",
+    "title": "〜たりとも",
+    "meaning": "Ngay cả một... nhỏ nhất cũng không...",
+    "structure": "Lượng từ nhỏ nhất + たりとも + phủ định",
+    "note": "Nhấn mạnh mức độ tuyệt đối không khoan nhượng dù chỉ một giây, một đồng.",
+    "pattern": "たりとも",
+    "examples": [
+      [
+        "一秒たりとも無駄にできない。",
+        "Ngay cả một giây cũng không thể lãng phí."
+      ],
+      [
+        "一円たりともごまかすことは許されない。",
+        "Không được phép gian lận dù chỉ một yên."
+      ]
+    ]
+  },
+  {
+    "id": "n1-te-kara-to-iu-mono",
+    "level": "N1",
+    "title": "〜てからというもの",
+    "meaning": "Kể từ sau khi... thì hẳn nhiên mọi thứ...",
+    "structure": "Động từ thể て + からというもの",
+    "note": "Nhấn mạnh sự thay đổi hoàn toàn và liên tục kể từ một mốc sự kiện quan trọng.",
+    "pattern": "[てで]からというもの",
+    "examples": [
+      [
+        "子どもが生まれてからというもの、生活が一変した。",
+        "Kể từ khi có con, cuộc sống tôi thay đổi hoàn toàn."
+      ],
+      [
+        "日本に来てからというもの、毎日が新しい発見だ。",
+        "Kể từ khi sang Nhật, ngày nào cũng là một khám phá mới."
+      ]
+    ]
+  },
+  {
+    "id": "n1-te-shikarubeki-da",
+    "level": "N1",
+    "title": "〜てしかるべきだ",
+    "meaning": "Lẽ đương nhiên là phải..., xứng đáng được...",
+    "structure": "Động từ thể て / danh từ で + しかるべきだ",
+    "note": "Thể hiện nhận định chuẩn mực rằng điều gì đó hoàn toàn hợp lý và nên xảy ra.",
+    "pattern": "[てで]しかるべきだ",
+    "examples": [
+      [
+        "これだけの成果を出したのだから、評価されてしかるべきだ。",
+        "Đã đạt thành tích thế này thì đương nhiên xứng đáng được đánh giá cao."
+      ],
+      [
+        "責任者は公の場で謝罪してしかるべきだ。",
+        "Người phụ trách lẽ ra phải công khai xin lỗi."
+      ]
+    ]
+  },
+  {
+    "id": "n1-de-are",
+    "level": "N1",
+    "title": "〜であれ〜であれ",
+    "meaning": "Cho dù là... hay là...",
+    "structure": "Danh từ A + であれ + B + であれ",
+    "note": "Dạng văn viết trang trọng của 〜でも〜でも.",
+    "pattern": "であれ",
+    "examples": [
+      [
+        "理由が何であれ、約束を破ってはいけない。",
+        "Dù lý do là gì đi nữa, không được phá vỡ lời hứa."
+      ],
+      [
+        "大人であれ子どもであれ、ルールは守るべきだ。",
+        "Dù là người lớn hay trẻ con đều phải tuân thủ quy tắc."
+      ]
+    ]
+  },
+  {
+    "id": "n1-to-areba",
+    "level": "N1",
+    "title": "〜とあれば",
+    "meaning": "Nếu thật sự là vì... thì...",
+    "structure": "Thể thường / danh từ + とあれば",
+    "note": "Sẵn sàng làm mọi điều đặc biệt nếu hoàn cảnh hoặc lý do đó có thật.",
+    "pattern": "とあれば",
+    "examples": [
+      [
+        "家族のためとあれば、どんな苦労もいとわない。",
+        "Nếu là vì gia đình thì gian khổ nào tôi cũng không ngại."
+      ],
+      [
+        "お客様のご要望とあれば、喜んでお引き受けします。",
+        "Nếu là yêu cầu của quý khách thì chúng tôi sẵn lòng nhận."
+      ]
+    ]
+  },
+  {
+    "id": "n1-to-iedomo",
+    "level": "N1",
+    "title": "〜といえども",
+    "meaning": "Cho dù là... đi chăng nữa",
+    "structure": "Danh từ / thể thường + といえども",
+    "note": "Cách nói cổ điển, trang trọng tương đương 〜といっても.",
+    "pattern": "といえども|と言えども",
+    "examples": [
+      [
+        "プロといえども、時にはミスをする。",
+        "Cho dù là chuyên nghiệp đi chăng nữa thì đôi lúc vẫn mắc lỗi."
+      ],
+      [
+        "どんなに忙しくといえども、食事は抜くべきではない。",
+        "Dù bận tới đâu cũng không nên bỏ bữa."
+      ]
+    ]
+  },
+  {
+    "id": "n1-to-iu-ka",
+    "level": "N1",
+    "title": "〜というか〜というか",
+    "meaning": "Không biết nên gọi là... hay là...",
+    "structure": "A + というか + B + というか",
+    "note": "Đang phân vân tìm từ ngữ diễn tả chính xác cảm nhận phức tạp.",
+    "pattern": "というか[^。！？!?]{1,18}というか",
+    "examples": [
+      [
+        "彼は不思議というか、独特な感性を持っている。",
+        "Anh ấy có cảm quan phải nói là kỳ lạ hay độc đáo gì đó."
+      ],
+      [
+        "嬉しいというか、ホッとしたというか、複雑な気持ちだ。",
+        "Vừa vui vừa nhẹ nhõm, tâm trạng thật khó tả."
+      ]
+    ]
+  },
+  {
+    "id": "n1-to-shitara",
+    "level": "N1",
+    "title": "〜としたところで",
+    "meaning": "Giả sử có... đi chăng nữa thì",
+    "structure": "Thể thường + としたところで",
+    "note": "Đưa ra giả định để phủ định giá trị hoặc tác động của nó.",
+    "pattern": "としたところで",
+    "examples": [
+      [
+        "今から出発したところで、開演には間に合わないだろう。",
+        "Giả sử có xuất phát ngay bây giờ thì cũng chẳng kịp giờ khai mạc."
+      ],
+      [
+        "反論したところで、彼の意見は変わらない。",
+        "Dù có phản bác thì ý kiến anh ta cũng chẳng đổi."
+      ]
+    ]
+  },
+  {
+    "id": "n1-tomo-naku",
+    "level": "N1",
+    "title": "〜ともなく / 〜ともなしに",
+    "meaning": "Một cách vô thức, chẳng có chủ đích rõ ràng",
+    "structure": "Động từ thể từ điển + ともなく / ともなしに",
+    "note": "Thường đi với các từ chỉ hành vi thụ động như 見る, 聞く, 歩く.",
+    "pattern": "ともなく|ともなしに",
+    "examples": [
+      [
+        "見ることもなくテレビをつけていた。",
+        "Tôi cứ bật tivi thế thôi chứ không chủ đích xem."
+      ],
+      [
+        "どこへ行くともなく、街をぶらぶら歩いた。",
+        "Tôi đi lang thang khắp phố chẳng định đi đâu cả."
+      ]
+    ]
+  },
+  {
+    "id": "n1-nai-mademo",
+    "level": "N1",
+    "title": "〜ないまでも",
+    "meaning": "Tuy chưa tới mức... nhưng ít ra...",
+    "structure": "Động từ thể ない + までも",
+    "note": "Hạ thấp tiêu chuẩn mong muốn xuống mức thực tế hơn.",
+    "pattern": "ないまでも",
+    "examples": [
+      [
+        "優勝はできないまでも、入賞はしたい。",
+        "Dù chưa tới mức vô địch thì ít nhất tôi cũng muốn đạt giải."
+      ],
+      [
+        "毎日とは言わないまでも、週に一度は運動してほしい。",
+        "Không cần mỗi ngày nhưng ít ra mong bạn tập thể dục một tuần một lần."
+      ]
+    ]
+  },
+  {
+    "id": "n1-nagara-ni",
+    "level": "N1",
+    "title": "〜ながらに",
+    "meaning": "Ngay từ lúc..., vẫn giữ nguyên trạng thái...",
+    "structure": "Danh từ / động từ thể từ điển + ながらに",
+    "note": "Trang trọng, thường gặp trong các cụm cố định như 生まれながらに (bẩm sinh), 涙ながらに (vừa khóc vừa...).",
+    "pattern": "ながらに",
+    "examples": [
+      [
+        "彼女は生まれながらに音楽の才能を持っている。",
+        "Cô ấy có tài năng âm nhạc bẩm sinh."
+      ],
+      [
+        "涙ながらに感謝の言葉を述べた。",
+        "Anh ấy vừa rơi nước mắt vừa nói lời cảm ơn."
+      ]
+    ]
+  },
+  {
+    "id": "n1-nara-madashimo",
+    "level": "N1",
+    "title": "〜ならまだしも",
+    "meaning": "Nếu là... thì còn chấp nhận được, đằng này...",
+    "structure": "Danh từ / thể thường + ならまだしも",
+    "note": "Phê phán mạnh hơn rằng tình huống thực tế còn tệ hơn nhiều so với mức có thể tha thứ.",
+    "pattern": "ならまだしも",
+    "examples": [
+      [
+        "一度や二度ならまだしも、毎回遅刻されては困る。",
+        "Một hai lần thì còn chấp nhận được, đằng này lần nào cũng đi muộn."
+      ],
+      [
+        "新人ならまだしも、ベテランがそんなミスをするとは。",
+        "Người mới thì còn hiểu, chứ người có kinh nghiệm mà mắc lỗi đó."
+      ]
+    ]
+  },
+  {
+    "id": "n1-nari-nari",
+    "level": "N1",
+    "title": "〜なり〜なり",
+    "meaning": "Hoặc là... hoặc là... (đưa ra lựa chọn tiêu biểu)",
+    "structure": "Danh từ / động từ thể từ điển + なり〜なり",
+    "note": "Đưa ra một vài ví dụ đề xuất để người nghe tự chọn.",
+    "pattern": "なり[^。！？!?]{1,18}なり",
+    "examples": [
+      [
+        "電話するなりメールするなりして、早めに連絡ください。",
+        "Gọi điện hay nhắn email gì cũng được, hãy liên lạc sớm nhé."
+      ],
+      [
+        "バスなり電車なりで向かえばすぐ着く。",
+        "Đi bằng xe buýt hay tàu điện gì thì cũng tới nhanh thôi."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-atte",
+    "level": "N1",
+    "title": "〜にあって",
+    "meaning": "Trong hoàn cảnh / thời đại đặc biệt...",
+    "structure": "Danh từ + にあって",
+    "note": "Nhấn mạnh tính đặc thù của giai đoạn, thời cuộc hoặc hoàn cảnh đó.",
+    "pattern": "にあって(?!の)",
+    "examples": [
+      [
+        "どんな困難な状況にあっても、希望を捨てなかった。",
+        "Dù ở trong hoàn cảnh khó khăn nào cũng không đánh mất hy vọng."
+      ],
+      [
+        "激動の時代にあって、冷静な判断が求められる。",
+        "Trong thời đại biến động, cần có sự phán đoán bình tĩnh."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-itatte-wa",
+    "level": "N1",
+    "title": "〜に至っては",
+    "meaning": "Thậm chí đến mức / trường hợp... thì thật tệ...",
+    "structure": "Danh từ + に至っては",
+    "note": "Nêu trường hợp cực đoan nhất ở cuối chuỗi liệt kê để nhấn mạnh sự thất vọng.",
+    "pattern": "に至っては",
+    "examples": [
+      [
+        "店のサービスは悪い。店長に至っては挨拶すらしない。",
+        "Dịch vụ quán đã tệ, thậm chí đến cửa hàng trưởng còn chẳng chào."
+      ],
+      [
+        "事態は深刻で、一部では休業に至ってはいる。",
+        "Tình hình nghiêm trọng đến mức một số nơi đã phải đóng cửa."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-tsuke-ni-tsuke",
+    "level": "N1",
+    "title": "〜につけ〜につけ",
+    "meaning": "Dù lúc... hay lúc... (đều)",
+    "structure": "Aにつけ + Bにつけ",
+    "note": "Đặt hai trạng thái đối lập song song để khẳng định kết quả không đổi.",
+    "pattern": "につけ[^。！？!?]{1,18}につけ",
+    "examples": [
+      [
+        "良いにつけ悪いにせよ、結果を受け止めるしかない。",
+        "Dù tốt hay xấu cũng đành phải chấp nhận kết quả."
+      ],
+      [
+        "晴れるにつけ雨の降るにつけ、彼は毎日走る。",
+        "Dù nắng hay mưa anh ấy đều chạy bộ mỗi ngày."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-matsuwaru",
+    "level": "N1",
+    "title": "〜にまつわる",
+    "meaning": "Liên quan mật thiết, xoay quanh...",
+    "structure": "Danh từ + にまつわる + danh từ",
+    "note": "Thường dùng với câu chuyện, truyền thuyết, tin đồn hoặc kỷ niệm (vd: 〜にまつわる話).",
+    "pattern": "にまつわる",
+    "examples": [
+      [
+        "この神社にまつわる古い伝説がある。",
+        "Có một truyền thuyết cổ liên quan đến ngôi đền này."
+      ],
+      [
+        "学生時代にまつわる思い出を語り合った。",
+        "Chúng tôi kể nhau nghe những kỷ niệm xoay quanh thời sinh viên."
+      ]
+    ]
+  },
+  {
+    "id": "n1-nimo-mashite",
+    "level": "N1",
+    "title": "〜にもまして",
+    "meaning": "Hơn cả..., càng vượt trội hơn...",
+    "structure": "Danh từ + にもまして",
+    "note": "Dùng để nhấn mạnh mức độ hiện tại vượt xa mốc so sánh (vd: 以前にもまして).",
+    "pattern": "にもまして",
+    "examples": [
+      [
+        "今年の夏は例年にもまして暑い。",
+        "Mùa hè năm nay nóng hơn cả mọi năm."
+      ],
+      [
+        "以前にもまして日本語が上達しましたね。",
+        "Tiếng Nhật của bạn tiến bộ hơn trước nhiều rồi đấy."
+      ]
+    ]
+  },
+  {
+    "id": "n1-no-itari",
+    "level": "N1",
+    "title": "〜の至り",
+    "meaning": "Vô cùng..., đến tột đỉnh... (rất trang trọng)",
+    "structure": "Danh từ cảm xúc / đánh giá + の至り",
+    "note": "Thường gặp trong các diễn văn lễ nghi như 光栄の至り, 恐縮の至り, 痛恨の至り.",
+    "pattern": "の至り",
+    "examples": [
+      [
+        "このような賞をいただき、光栄の至りです。",
+        "Nhận được giải thưởng này thật là vinh hạnh tột cùng."
+      ],
+      [
+        "お待たせしてしまい、恐縮の至りです。",
+        "Để quý khách phải chờ lâu, tôi vô cùng áy náy."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ba-koso",
+    "level": "N1",
+    "title": "〜ばこそ",
+    "meaning": "Chính vì... nên mới...",
+    "structure": "Động từ thể ば + こそ",
+    "note": "Nhấn mạnh nguyên nhân cốt lõi dẫn đến hành động hoặc thái độ ở vế sau.",
+    "pattern": "ばこそ",
+    "examples": [
+      [
+        "あなたを信頼していればこそ、この仕事を任せるのです。",
+        "Chính vì tin tưởng bạn nên tôi mới giao công việc này."
+      ],
+      [
+        "愛していればこそ、時には厳しく注意する。",
+        "Chính vì yêu thương nên đôi lúc mới nhắc nhở nghiêm khắc."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ba-sore-made",
+    "level": "N1",
+    "title": "〜ばそれまでだ",
+    "meaning": "Nếu làm... thì coi như chấm hết / hết chuyện",
+    "structure": "Động từ thể ば + それまでだ",
+    "note": "Khẳng định nếu điều xấu xảy ra thì mọi công sức sẽ tan thành mây khói.",
+    "pattern": "ばそれまでだ",
+    "examples": [
+      [
+        "健康を失えば、それまでだ。",
+        "Nếu đánh mất sức khỏe thì coi như hết."
+      ],
+      [
+        "諦めてしまえばそれまでだが、続ければ道は開ける。",
+        "Bỏ cuộc là hết, nhưng tiếp tục thì đường sẽ mở ra."
+      ]
+    ]
+  },
+  {
+    "id": "n1-beshi",
+    "level": "N1",
+    "title": "〜べし",
+    "meaning": "Phải..., nên... (cổ điển / khẩu hiệu)",
+    "structure": "Động từ thể từ điển + べし (する → すべし)",
+    "note": "Cách nói cổ điển của 〜べきだ, hay xuất hiện trên biển báo, châm ngôn, bài xã luận.",
+    "pattern": "べし(?=$|[。！？!?])",
+    "examples": [
+      [
+        "一度決めたことはやり抜くべし。",
+        "Một khi đã quyết định thì phải làm tới cùng."
+      ],
+      [
+        "過ちを犯したならば、素直に謝るべし。",
+        "Nếu đã phạm lỗi thì nên thành thật xin lỗi."
+      ]
+    ]
+  },
+  {
+    "id": "n1-made-da",
+    "level": "N1",
+    "title": "〜までだ / 〜までのことだ",
+    "meaning": "Chỉ cần làm... là xong thôi (dứt khoát)",
+    "structure": "Động từ thể từ điển / た + までだ",
+    "note": "Bày tỏ thái độ chấp nhận đơn giản, không còn lựa chọn nào khác nên cứ làm thế.",
+    "pattern": "までのことだ|(?<!ここ)(?<!そこ)(?<!あそこ)までだ",
+    "examples": [
+      [
+        "もし失敗したら、また最初からやり直すまでだ。",
+        "Nếu thất bại thì cứ làm lại từ đầu thôi."
+      ],
+      [
+        "嫌いなら食べないまでだ。",
+        "Nếu không thích thì đừng ăn nữa là xong."
+      ]
+    ]
+  },
+  {
+    "id": "n1-nga-tame",
+    "level": "N1",
+    "title": "〜んがため(に)",
+    "meaning": "Nhằm mục đích..., để đạt được... (văn viết)",
+    "structure": "Động từ thể ない bỏ ない + んがため(に) (する → せんがため)",
+    "note": "Thể hiện mục đích mạnh mẽ mang sắc thái cổ điển, trang trọng.",
+    "pattern": "んがため",
+    "examples": [
+      [
+        "夢を叶えんがため、彼は日々努力を重ねた。",
+        "Để thực hiện ước mơ, anh ấy không ngừng nỗ lực mỗi ngày."
+      ],
+      [
+        "事実を隠さんとする動きが見られた。",
+        "Có dấu hiệu cho thấy sự cố gắng che giấu sự thật."
+      ]
+    ]
+  },
+  {
+    "id": "n1-naradewa",
+    "level": "N1",
+    "title": "〜ならでは",
+    "meaning": "Chỉ có ở... mới có được (đặc trưng độc đáo)",
+    "structure": "Danh từ + ならではの + danh từ / ならではだ",
+    "note": "Ca ngợi nét đặc sắc riêng biệt mà không nơi nào hay ai khác có được.",
+    "pattern": "ならでは",
+    "examples": [
+      [
+        "京都ならではの伝統的な街並みを楽しんだ。",
+        "Tôi đã tận hưởng vẻ đẹp phố cổ đặc trưng chỉ có ở Kyoto."
+      ],
+      [
+        "職人ならではの繊細な技術が光る。",
+        "Kỹ thuật tinh xảo chỉ người thợ lành nghề mới có."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-terashite",
+    "level": "N1",
+    "title": "〜に照らして",
+    "meaning": "Chiếu theo..., căn cứ đối chiếu với...",
+    "structure": "Danh từ (luật lệ, tiêu chuẩn, kinh nghiệm) + に照らして",
+    "note": "Đánh giá hoặc xử lý sự việc bằng cách so chiếu với quy chuẩn đã đặt ra.",
+    "pattern": "に照らし(?:て|合わせ)",
+    "examples": [
+      [
+        "規則に照らして厳正に処分する。",
+        "Xử lý nghiêm minh chiếu theo đúng quy định."
+      ],
+      [
+        "過去の経験に照らして考えると、成功の見込みは高い。",
+        "Chiếu theo kinh nghiệm trước đây thì triển vọng thành công cao."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-shirime-ni",
+    "level": "N1",
+    "title": "〜を尻目に",
+    "meaning": "Phớt lờ, không thèm để mắt tới...",
+    "structure": "Danh từ + を尻目に",
+    "note": "Thản nhiên tiến bước hoặc hành động mà mặc kệ sự phản đối hay lo lắng của xung quanh.",
+    "pattern": "を尻目に",
+    "examples": [
+      [
+        "周囲の批判を尻目に、彼は計画を推し進めた。",
+        "Phớt lờ lời chỉ trích xung quanh, anh ấy vẫn đẩy mạnh kế hoạch."
+      ],
+      [
+        "ライバルを尻目にトップに立った。",
+        "Vượt mặt các đối thủ để đứng vị trí số một."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-tate-ni",
+    "level": "N1",
+    "title": "〜を盾に(して)",
+    "meaning": "Viện cớ..., lấy... làm lá chắn",
+    "structure": "Danh từ (quyền lực, luật lệ) + を盾に",
+    "note": "Lợi dụng địa vị, quy định hoặc yếu điểm của người khác để ép buộc làm theo ý mình.",
+    "pattern": "を盾に",
+    "examples": [
+      [
+        "地位を盾にして部下に無理を強いるのはよくない。",
+        "Lấy chức vụ làm lá chắn để ép cấp dưới là không tốt."
+      ],
+      [
+        "契約を盾に高額な違約金を請求された。",
+        "Bị dựa vào hợp đồng đòi khoản tiền phạt rất lớn."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-ii-koto-ni",
+    "level": "N1",
+    "title": "〜をいいことに",
+    "meaning": "Lợi dụng chuyện... để (làm điều xấu)",
+    "structure": "Danh từ / thể thường + の + をいいことに",
+    "note": "Sắc thái phê phán ai đó trục lợi từ sơ hở hoặc hoàn cảnh thuận lợi.",
+    "pattern": "をいいことに",
+    "examples": [
+      [
+        "親が甘いのをいいことに、好き放題している。",
+        "Lợi dụng bố mẹ chiều chuộng nên cứ làm bừa."
+      ],
+      [
+        "誰も見ていないのをいいことに、ごみを捨てた。",
+        "Lợi dụng không ai nhìn thấy nên đã vứt rác bừa bãi."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-kaerimizu",
+    "level": "N1",
+    "title": "〜を顧みず",
+    "meaning": "Bất chấp, không màng tới...",
+    "structure": "Danh từ + を顧みず",
+    "note": "Không để tâm tới nguy hiểm hay lợi ích cá nhân để thực hiện lý tưởng.",
+    "pattern": "を顧みず",
+    "examples": [
+      [
+        "危険を顧みず、川に落ちた子どもを助けた。",
+        "Không màng nguy hiểm, anh ấy đã cứu đứa bé rơi xuống sông."
+      ],
+      [
+        "自分の体調を顧みず働き続けた。",
+        "Làm việc liên tục không màng tới sức khỏe bản thân."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-hittou-ni",
+    "level": "N1",
+    "title": "〜を筆頭に",
+    "meaning": "Đứng đầu là..., dẫn đầu bởi...",
+    "structure": "Danh từ + を筆頭に",
+    "note": "Nêu tên nhân vật hoặc tổ chức tiêu biểu giữ vị trí dẫn đầu trong một nhóm.",
+    "pattern": "を筆頭に",
+    "examples": [
+      [
+        "社長を筆頭に、社員全員がボランティアに参加した。",
+        "Đứng đầu là giám đốc, toàn thể nhân viên đều tham gia tình nguyện."
+      ],
+      [
+        "東京を筆頭に、大都市でデジタル化が進んでいる。",
+        "Dẫn đầu là Tokyo, quá trình số hóa đang tiến triển ở các đô thị lớn."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-mote-shitemo",
+    "level": "N1",
+    "title": "〜をもってしても",
+    "meaning": "Ngay cả với... đi nữa cũng không thể...",
+    "structure": "Danh từ + をもってしても",
+    "note": "Nhấn mạnh độ khó cực hạn khi ngay cả người/công cụ ưu tú nhất cũng bó tay.",
+    "pattern": "をもってしても",
+    "examples": [
+      [
+        "最新の技術をもってしても、この予測は困難だ。",
+        "Ngay cả với công nghệ mới nhất thì việc dự đoán này vẫn khó."
+      ],
+      [
+        "彼女の実力をもってしても、この試験は厳しかった。",
+        "Ngay cả với thực lực của cô ấy thì kỳ thi này vẫn rất cam go."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-mae-nishite",
+    "level": "N1",
+    "title": "〜を前にして",
+    "meaning": "Đứng trước (tình huống / cột mốc)...",
+    "structure": "Danh từ + を前にして / を前に",
+    "note": "Diễn tả tâm trạng hoặc hành động ngay sát trước một sự kiện quan trọng.",
+    "pattern": "を前に(?:して)?",
+    "examples": [
+      [
+        "本番を前にして、緊張が高まっている。",
+        "Ngay trước giờ biểu diễn chính, sự căng thẳng tăng cao."
+      ],
+      [
+        "現実を前に、言葉が出なかった。",
+        "Đứng trước hiện thực, tôi không thốt nên lời."
+      ]
+    ]
+  },
+  {
+    "id": "n1-to-sumu",
+    "level": "N1",
+    "title": "〜てすむ",
+    "meaning": "Chỉ cần... là giải quyết xong / thoát khỏi...",
+    "structure": "Động từ thể て / danh từ で + すむ",
+    "note": "Nhấn mạnh hậu quả nhẹ nhàng hơn dự tính (thường đi với phủ định てすまない).",
+    "pattern": "[てで](?:すむ|すまない|すんだ|すみました)",
+    "examples": [
+      [
+        "軽いけがですんで本当によかった。",
+        "May mà chỉ bị thương nhẹ là xong."
+      ],
+      [
+        "謝るだけですむ問題ではない。",
+        "Đây không phải vấn đề chỉ xin lỗi là xong đâu."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-shite-mo-formal",
+    "level": "N1",
+    "title": "〜にして",
+    "meaning": "Ngay ở mức độ/thời điểm...; vừa... vừa...",
+    "structure": "Danh từ / tính từ / động từ + にして",
+    "note": "Chỉ sự hiếm có (phải đến người cỡ đó mới làm nổi) hoặc đồng thời mang hai phẩm chất.",
+    "pattern": "(?:にして初めて|にしては珍しい|にして)",
+    "examples": [
+      [
+        "彼にして初めて成し遂げられた偉業だ。",
+        "Phải là người như anh ấy mới có thể đạt được kỳ tích đó."
+      ],
+      [
+        "この作品は美しくにして力強い。",
+        "Tác phẩm này vừa đẹp lại vừa mạnh mẽ."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-itaru",
+    "level": "N1",
+    "title": "〜に至る",
+    "meaning": "Dẫn đến kết cục..., đạt tới mức...",
+    "structure": "Danh từ / động từ thể từ điển + に至る / に至った",
+    "note": "Thường tóm tắt quá trình dài dẫn tới một tình huống nghiêm trọng hoặc cột mốc.",
+    "pattern": "に至(?:る|った|り)",
+    "examples": [
+      [
+        "話し合いがまとまらず、交渉決裂に至った。",
+        "Không đạt được thỏa thuận nên đã dẫn đến đổ vỡ đàm phán."
+      ],
+      [
+        "ここに至るまで、多くの困難があった。",
+        "Cho tới khi đạt được đến đây đã trải qua bao khó khăn."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-nukini",
+    "level": "N1",
+    "title": "〜をさておき",
+    "meaning": "Gạt bỏ... sang một bên (văn viết)",
+    "structure": "Danh từ + をさておき",
+    "note": "Biến thể nhấn mạnh hơn của 〜はさておき.",
+    "pattern": "をさておき",
+    "examples": [
+      [
+        "自身の利益をさておき、人々を救うことに尽力した。",
+        "Gạt lợi ích bản thân sang một bên, anh ấy dốc sức cứu giúp mọi người."
+      ],
+      [
+        "形式をさておき、まずは実質的な議論を始めましょう。",
+        "Gác hình thức sang một bên, hãy bắt đầu thảo luận thực chất trước."
+      ]
+    ]
+  },
+  {
+    "id": "n1-zushite",
+    "level": "N1",
+    "title": "〜ずして",
+    "meaning": "Mà không làm gì (rất trang trọng / văn chương)",
+    "structure": "Động từ thể ない bỏ ない + ずして (する → せずして)",
+    "note": "Cách nói cổ điển của 〜ずに, hay dùng trong châm ngôn và bình luận.",
+    "pattern": "ずして",
+    "examples": [
+      [
+        "努力せずして成功は得られない。",
+        "Không nỗ lực thì không thể đạt được thành công."
+      ],
+      [
+        "戦わずして勝つのが最善だ。",
+        "Chiến thắng mà không cần giao chiến là điều tốt nhất."
+      ]
+    ]
+  },
+  {
+    "id": "n1-ni-tariru",
+    "level": "N1",
+    "title": "〜に足る",
+    "meaning": "Xứng đáng để...",
+    "structure": "Danh từ / động từ thể từ điển + に足る",
+    "note": "Khẳng định giá trị đủ tiêu chuẩn để tin cậy, khen ngợi hoặc tôn trọng.",
+    "pattern": "に足る",
+    "examples": [
+      [
+        "彼は信頼に足る人物だ。",
+        "Anh ấy là người đáng để tin tưởng."
+      ],
+      [
+        "検討に足る素晴らしい提案だ。",
+        "Đó là đề xuất tuyệt vời đáng để xem xét."
+      ]
+    ]
+  },
+  {
+    "id": "n1-wo-koete",
+    "level": "N1",
+    "title": "〜をものともせずに",
+    "meaning": "Chẳng hề nao núng trước...",
+    "structure": "Danh từ + をものともせずに / をものともせず",
+    "note": "Ca ngợi tinh thần kiên cường vượt qua nghịch cảnh lớn.",
+    "pattern": "をものともせ(?:ずに|ず)",
+    "examples": [
+      [
+        "猛吹雪をものともせずに、登山隊は頂上を目指した。",
+        "Không ngại bão tuyết dữ dội, đội leo núi vẫn hướng tới đỉnh."
+      ],
+      [
+        "けがをものともせず試合に出た。",
+        "Bất chấp chấn thương vẫn ra sân thi đấu."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-osoreirimasuga",
+    "level": "Kính ngữ",
+    "title": "恐れ入りますが",
+    "meaning": "Tôi rất xin lỗi làm phiền nhưng...",
+    "structure": "恐れ入りますが + lời nhờ / đề nghị lịch sự",
+    "note": "Câu mở đầu cực kỳ lịch sự trong môi trường công sở và dịch vụ khách hàng.",
+    "pattern": "恐れ入りますが",
+    "examples": [
+      [
+        "恐れ入りますが、お名前を伺ってもよろしいでしょうか。",
+        "Xin lỗi làm phiền, tôi có thể xin tên quý khách được không ạ?"
+      ],
+      [
+        "恐れ入りますが、少々お待ちください。",
+        "Xin lỗi làm phiền, vui lòng chờ một lát ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-moushiwake",
+    "level": "Kính ngữ",
+    "title": "申し訳ございません",
+    "meaning": "Tôi vô cùng xin lỗi ạ",
+    "structure": "申し訳ございません / 申し訳ございませんでした",
+    "note": "Cách xin lỗi trang trọng nhất trong kinh doanh và chăm sóc khách hàng.",
+    "pattern": "申し訳ございません",
+    "examples": [
+      [
+        "大変お待たせして、申し訳ございません。",
+        "Vô cùng xin lỗi vì đã để quý khách chờ lâu ạ."
+      ],
+      [
+        "ご迷惑をおかけし、申し訳ございませんでした。",
+        "Chúng tôi thành thật xin lỗi vì đã gây phiền hà ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-shouchi",
+    "level": "Kính ngữ",
+    "title": "承知いたしました / かしこまりました",
+    "meaning": "Tôi đã rõ / vâng ạ (rất lịch sự)",
+    "structure": "承知いたしました / かしこまりました",
+    "note": "Dùng để xác nhận đã tiếp nhận yêu cầu của cấp trên hoặc khách hàng (tránh dùng 了解しました với cấp trên).",
+    "pattern": "承知いたし(?:ました|ます)|かしこまりました",
+    "examples": [
+      [
+        "承知いたしました。すぐに対応いたします。",
+        "Tôi đã rõ ạ. Tôi sẽ xử lý ngay."
+      ],
+      [
+        "かしこまりました。少々お待ちくださいませ。",
+        "Vâng ạ. Xin quý khách vui lòng chờ một chút."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-osashitsukae",
+    "level": "Kính ngữ",
+    "title": "お差し支えなければ",
+    "meaning": "Nếu không có gì bất tiện ạ...",
+    "structure": "お差し支えなければ + lời nhờ / câu hỏi",
+    "note": "Thể hiện sự tôn trọng riêng tư và lịch sự tối đa trước khi hỏi hoặc nhờ.",
+    "pattern": "お差し支えなければ|差し支えなければ",
+    "examples": [
+      [
+        "お差し支えなければ、ご住所をお教えいただけますか。",
+        "Nếu không bất tiện, quý khách có thể cho biết địa chỉ không ạ?"
+      ],
+      [
+        "差し支えなければ、理由をお聞かせください。",
+        "Nếu không ngại xin hãy cho tôi biết lý do ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-omatase",
+    "level": "Kính ngữ",
+    "title": "お待たせいたしました",
+    "meaning": "Xin lỗi đã để quý khách chờ lâu ạ",
+    "structure": "お待たせいたしました",
+    "note": "Câu chào tiêu chuẩn khi phục vụ quay lại bàn hoặc bắt máy sau khi giữ máy.",
+    "pattern": "お待たせいたし(?:ました|ます)",
+    "examples": [
+      [
+        "大変お待たせいたしました。ご注文のお品です。",
+        "Xin lỗi đã để quý khách chờ lâu. Đây là món quý khách gọi ạ."
+      ],
+      [
+        "お電話お待たせいたしました。",
+        "Xin lỗi đã để quý khách chờ máy ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-shitsurei",
+    "level": "Kính ngữ",
+    "title": "失礼いたします",
+    "meaning": "Tôi xin phép ạ (khi vào phòng / cúp máy / về)",
+    "structure": "失礼いたします / 失礼いたしました",
+    "note": "Dùng linh hoạt khi bước vào phòng họp, kết thúc cuộc gọi hoặc xin lỗi nhẹ.",
+    "pattern": "失礼いたし(?:ます|ました)",
+    "examples": [
+      [
+        "お先に失礼いたします。",
+        "Tôi xin phép về trước ạ."
+      ],
+      [
+        "それでは、失礼いたします。",
+        "Vậy tôi xin phép (cúp máy / rời đi) ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-gosashuu",
+    "level": "Kính ngữ",
+    "title": "ご査収のほど",
+    "meaning": "Xin vui lòng kiểm nhận (tài liệu đính kèm)",
+    "structure": "ご査収のほどよろしくお願いいたします",
+    "note": "Cụm từ chuyên dụng trong email công việc Nhật khi gửi hóa đơn, báo cáo, hợp đồng.",
+    "pattern": "ご査収",
+    "examples": [
+      [
+        "資料を添付いたしましたので、ご査収のほどよろしくお願いいたします。",
+        "Tôi đã đính kèm tài liệu, kính mong anh/chị vui lòng kiểm nhận ạ."
+      ],
+      [
+        "請求書をご査収くださいませ。",
+        "Xin vui lòng kiểm tra hóa đơn ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-gokentou",
+    "level": "Kính ngữ",
+    "title": "ご検討のほど",
+    "meaning": "Kính mong anh/chị xem xét ạ",
+    "structure": "ご検討のほどよろしくお願いいたします",
+    "note": "Thường đặt ở cuối email đề xuất phương án hoặc báo giá trong công việc.",
+    "pattern": "ご検討のほど",
+    "examples": [
+      [
+        "お見積書を送付いたします。ご検討のほどよろしくお願いいたします。",
+        "Tôi xin gửi báo giá. Kính mong quý công ty xem xét ạ."
+      ],
+      [
+        "前向きにご検討のほどお願い申し上げます。",
+        "Mong quý vị xem xét theo hướng tích cực ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-gokyouji",
+    "level": "Kính ngữ",
+    "title": "ご教示いただけますでしょうか",
+    "meaning": "Xin vui lòng chỉ dẫn / cho tôi biết ạ",
+    "structure": "〜をご教示いただけますでしょうか",
+    "note": "Cách hỏi xin thông tin hoặc chỉ bảo chuyên môn rất trang trọng.",
+    "pattern": "ご教示",
+    "examples": [
+      [
+        "設定方法をご教示いただけますでしょうか。",
+        "Xin vui lòng hướng dẫn giúp tôi cách thiết lập được không ạ?"
+      ],
+      [
+        "詳細についてご教示いただけますと幸いです。",
+        "Nếu được anh/chị chỉ rõ chi tiết thì tôi rất cảm kích ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-gotsugou",
+    "level": "Kính ngữ",
+    "title": "ご都合はいかがでしょうか",
+    "meaning": "Lịch trình của quý vị có thuận tiện không ạ?",
+    "structure": "Thời gian + のご都合はいかがでしょうか",
+    "note": "Câu chuẩn mực khi hẹn lịch họp hoặc phỏng vấn với đối tác.",
+    "pattern": "ご都合はいかが",
+    "examples": [
+      [
+        "来週の火曜日はご都合はいかがでしょうか。",
+        "Thứ Ba tuần sau anh/chị có thuận tiện không ạ?"
+      ],
+      [
+        "午後の時間帯のご都合はいかがでしょうか。",
+        "Khung giờ buổi chiều có tiện cho quý khách không ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "keigo-gobusata",
+    "level": "Kính ngữ",
+    "title": "ご無沙汰しております",
+    "meaning": "Lâu rồi không liên lạc / gặp lại anh/chị ạ",
+    "structure": "ご無沙汰しております",
+    "note": "Lời chào mở đầu khi liên lạc lại với cấp trên hoặc khách hàng sau thời gian dài.",
+    "pattern": "ご無沙汰しております",
+    "examples": [
+      [
+        "大変ご無沙汰しております。お変わりありませんか。",
+        "Lâu lắm rồi không gặp anh/chị. Anh/chị vẫn khỏe chứ ạ?"
+      ],
+      [
+        "ご無沙汰しておりますが、皆様お元気でしょうか。",
+        "Đã lâu không liên lạc, mọi người vẫn khỏe cả chứ ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "keigo-ome-ni-kakaru",
+    "level": "Kính ngữ",
+    "title": "お目にかかる (khiêm nhường ngữ)",
+    "meaning": "Được diện kiến / được gặp (ai đó)",
+    "structure": "Người + に + お目にかかる / お目にかかります",
+    "note": "Khiêm nhường ngữ của 会う, dùng khi nói bản thân gặp người trên hoặc khách hàng.",
+    "pattern": "お目にかか(?:る|ります|れ|った|りました)",
+    "examples": [
+      [
+        "本日はお目にかかれて大変光栄です。",
+        "Hôm nay được diện kiến ngài thật là vinh hạnh lớn ạ."
+      ],
+      [
+        "またお目にかかれる日を楽しみにしております。",
+        "Tôi rất mong chờ ngày được gặp lại quý vị ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-haiken",
+    "level": "Kính ngữ",
+    "title": "拝見する (khiêm nhường ngữ)",
+    "meaning": "Xin phép xem / đọc (của người trên)",
+    "structure": "Tài liệu / email + を + 拝見する / 拝見いたしました",
+    "note": "Khiêm nhường ngữ của 見る dùng khi xem tài liệu, tác phẩm, email của đối tác.",
+    "pattern": "拝見(?:する|します|した|しました|いたし)",
+    "examples": [
+      [
+        "メールを拝見いたしました。",
+        "Tôi đã đọc email của anh/chị rồi ạ."
+      ],
+      [
+        "企画書を拝見させていただきます。",
+        "Tôi xin phép được xem bản đề xuất ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-goran-ni-naru",
+    "level": "Kính ngữ",
+    "title": "ご覧になる (tôn kính ngữ)",
+    "meaning": "Xem / nhìn (hành động của người trên)",
+    "structure": "Danh từ + を + ご覧になる / ご覧ください",
+    "note": "Tôn kính ngữ của 見る. Dạng yêu cầu lịch sự là ご覧ください.",
+    "pattern": "ご覧にな(?:る|ります|った|られました)|ご覧ください",
+    "examples": [
+      [
+        "こちらのパンフレットをご覧ください。",
+        "Xin quý khách vui lòng xem tờ giới thiệu này ạ."
+      ],
+      [
+        "社長は資料をご覧になっています。",
+        "Giám đốc đang xem tài liệu ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-nasaru",
+    "level": "Kính ngữ",
+    "title": "なさる (tôn kính ngữ)",
+    "meaning": "Làm (hành động của người trên)",
+    "structure": "Danh từ (〜を) + なさる / なさいます / なさいました",
+    "note": "Tôn kính ngữ của する.",
+    "pattern": "なさ(?:る|います|いました|って|い)",
+    "examples": [
+      [
+        "週末はどのようにお過ごしになりますか / 何をなさいますか。",
+        "Cuối tuần ngài dự định làm gì ạ?"
+      ],
+      [
+        "どちらへご旅行なさいますか。",
+        "Quý khách định đi du lịch ở đâu ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "keigo-sashiageru",
+    "level": "Kính ngữ",
+    "title": "差し上げる (khiêm nhường ngữ)",
+    "meaning": "Xin gửi / biếu / tặng (cho người trên)",
+    "structure": "Vật + を + 差し上げる / 差し上げます",
+    "note": "Khiêm nhường ngữ của あげる, hạ thấp hành động cho/gửi của bản thân.",
+    "pattern": "差し上げ(?:る|ます|た|ました|て)",
+    "examples": [
+      [
+        "後ほど資料をお送りして差し上げます。",
+        "Lát nữa tôi xin phép gửi tài liệu ạ."
+      ],
+      [
+        "お土産を差し上げたいと思います。",
+        "Tôi xin phép gửi tặng món quà nhỏ ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-itadakereba-saiwai",
+    "level": "Kính ngữ",
+    "title": "〜いただければ幸いです",
+    "meaning": "Nếu được... thì tôi vô cùng cảm kích ạ",
+    "structure": "お / ご + danh từ / động từ thể て + いただければ幸いです",
+    "note": "Cách kết thúc lời đề nghị rất lịch sự và mềm mại trong email kinh doanh.",
+    "pattern": "いただければ幸い(?:です|に存じます)",
+    "examples": [
+      [
+        "ご確認いただければ幸いです。",
+        "Nếu anh/chị xác nhận giúp thì tôi vô cùng cảm kích ạ."
+      ],
+      [
+        "ご返信いただければ幸いです。",
+        "Rất mong nhận được phản hồi của anh/chị ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-to-zonjimasu",
+    "level": "Kính ngữ",
+    "title": "〜と存じます",
+    "meaning": "Tôi xin nghĩ là / tôi cho rằng (khiêm nhường)",
+    "structure": "Mệnh đề thể thường + と存じます",
+    "note": "Khiêm nhường ngữ trang trọng thay thế cho 〜と思います.",
+    "pattern": "と存じます",
+    "examples": [
+      [
+        "大変良い機会だと存じます。",
+        "Tôi nghĩ đây là một cơ hội vô cùng tốt ạ."
+      ],
+      [
+        "問題ないかと存じます。",
+        "Tôi cho rằng không có vấn đề gì đâu ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-shidai-de-gozaimasu",
+    "level": "Kính ngữ",
+    "title": "〜次第でございます",
+    "meaning": "Là tình hình / lý do như vậy đấy ạ",
+    "structure": "Động từ / danh từ + 次第でございます",
+    "note": "Dùng ở cuối phần giải thích nguyên nhân hoặc báo cáo trang trọng.",
+    "pattern": "次第でございます",
+    "examples": [
+      [
+        "以上の理由により、ご連絡申し上げた次第でございます。",
+        "Vì các lý do trên nên tôi xin phép liên hệ báo cáo ạ."
+      ],
+      [
+        "現在確認を進めている次第でございます。",
+        "Hiện tại chúng tôi đang tiến hành xác nhận ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-kanemasu",
+    "level": "Kính ngữ",
+    "title": "〜かねます",
+    "meaning": "Tôi e rằng khó có thể làm được ạ",
+    "structure": "Thân động từ thể ます + かねます",
+    "note": "Cách từ chối rất lịch sự trong môi trường công sở và chăm sóc khách hàng.",
+    "pattern": "かねます|かねません",
+    "examples": [
+      [
+        "そのご要望にはお応えかねます。",
+        "Chúng tôi e rằng khó có thể đáp ứng yêu cầu đó ạ."
+      ],
+      [
+        "個人情報はお教えいたしかねます。",
+        "Thông tin cá nhân chúng tôi xin phép không thể cung cấp ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-onegai-itashimasu",
+    "level": "Kính ngữ",
+    "title": "よろしくお願いいたします",
+    "meaning": "Rất mong nhận được sự giúp đỡ của anh/chị ạ",
+    "structure": "(どうぞ)よろしくお願いいたします",
+    "note": "Câu kết thúc chuẩn mực nhất trong giao tiếp công việc và email tiếng Nhật.",
+    "pattern": "よろしくお願いいたします",
+    "examples": [
+      [
+        "引き続きどうぞよろしくお願いいたします。",
+        "Từ nay vẫn rất mong tiếp tục nhận được sự giúp đỡ của anh/chị ạ."
+      ],
+      [
+        "ご確認のほどよろしくお願いいたします。",
+        "Rất mong anh/chị vui lòng kiểm tra giúp ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-o-negaemasuka",
+    "level": "Kính ngữ",
+    "title": "お〜願えますか / ご〜願います",
+    "meaning": "Xin vui lòng giúp tôi...",
+    "structure": "お / ご + thân động từ / danh từ + 願います / 願えますか",
+    "note": "Hay dùng trên thông báo ga tàu, trung tâm thương mại và email công vụ.",
+    "pattern": "(?:お|ご)[぀-ヿ一-鿿]{1,6}願(?:います|えますか|えますでしょうか)",
+    "examples": [
+      [
+        "少々お待ち願います。",
+        "Xin vui lòng chờ một lát ạ."
+      ],
+      [
+        "こちらの書類にご記入願えますか。",
+        "Xin vui lòng điền vào tài liệu này giúp tôi được không ạ?"
+      ]
+    ]
+  },
+  {
+    "id": "keigo-kudasaru",
+    "level": "Kính ngữ",
+    "title": "くださる / 〜てくださる (tôn kính ngữ)",
+    "meaning": "(Người trên) trao cho / làm giúp cho tôi",
+    "structure": "Động từ thể て + くださる / くださいます / くださいました",
+    "note": "Tôn kính ngữ của くれる.",
+    "pattern": "くださ(?:る|います|いました|って)",
+    "examples": [
+      [
+        "部長が丁寧に教えてくださいました。",
+        "Trưởng phòng đã tận tình chỉ bảo cho tôi ạ."
+      ],
+      [
+        "お越しくださり、ありがとうございます。",
+        "Xin cảm ơn quý khách đã ghé thăm ạ."
+      ]
+    ]
+  },
+  {
+    "id": "keigo-haichou",
+    "level": "Kính ngữ",
+    "title": "拝聴する / 拝読する (khiêm nhường ngữ)",
+    "meaning": "Xin được lắng nghe / xin phép đọc kỹ",
+    "structure": "Bài phát biểu + を拝聴する / 書籍・お手紙 + を拝読する",
+    "note": "Khiêm nhường ngữ trang trọng hơn 聞く và 読む trong hội nghị, văn thư.",
+    "pattern": "(?:拝聴|拝読)(?:する|します|した|しました|いたし)",
+    "examples": [
+      [
+        "先生の貴重なお話を拝聴いたしました。",
+        "Tôi đã được lắng nghe những chia sẻ quý báu của thầy ạ."
+      ],
+      [
+        "ご著書を楽しく拝読いたしました。",
+        "Tôi đã rất vui được đọc cuốn sách của ngài ạ."
       ]
     ]
   }

@@ -267,7 +267,7 @@ export default function DecksPage({ id, go }) {
                 <Layers size={24} aria-hidden="true" />
               </span>
               <h2>Chưa có bộ thẻ nào</h2>
-              <p>Tạo bộ đầu tiên hoặc lưu từ vựng khi tra từ điển.</p>
+              <p>Tạo bộ đầu tiên hoặc lưu từ vựng, ngữ pháp khi tra từ điển.</p>
               <button className="decks-open" onClick={() => go("search")}>
                 <Search size={17} aria-hidden="true" /> Tra từ điển
               </button>
@@ -334,6 +334,16 @@ export default function DecksPage({ id, go }) {
                               Từ gốc
                             </button>
                           )}
+                          {card.grammarSlug && (
+                            <button
+                              className="decks-tool"
+                              onClick={() =>
+                                go("grammarDetail", card.grammarSlug)
+                              }
+                            >
+                              Ngữ pháp gốc
+                            </button>
+                          )}
                           <button
                             className="decks-tool decks-remove"
                             aria-label={`Xóa thẻ ${card.front}`}
@@ -358,7 +368,8 @@ export default function DecksPage({ id, go }) {
                   </span>
                   <h2>Chưa có thẻ trong bộ</h2>
                   <p>
-                    Lưu từ khi tra từ điển hoặc dùng nút Thêm thẻ để tự tạo.
+                    Lưu từ vựng hoặc ngữ pháp khi tra từ điển, hoặc dùng nút
+                    Thêm thẻ để tự tạo.
                   </p>
                   <button className="decks-open" onClick={() => go("search")}>
                     <Search size={17} aria-hidden="true" /> Tra từ điển

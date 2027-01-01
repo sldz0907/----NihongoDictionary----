@@ -8,7 +8,6 @@ import { readHistory, writeHistory, prependHistory } from "./guestHistory";
 import "./SearchPage.css";
 
 export default function SearchPage({
-  mode,
   query,
   setQuery,
   direction,
@@ -31,7 +30,7 @@ export default function SearchPage({
     const c = new AbortController();
     setEntries([]);
     setHistoryError("");
-    if (!historyReady || mode !== "search") return () => c.abort();
+    if (!historyReady) return () => c.abort();
     if (!userId) {
       setEntries(readHistory().filter((e) => e.kind === "word"));
       return () => c.abort();
@@ -46,7 +45,7 @@ export default function SearchPage({
           setHistoryError("Chưa tải được lịch sử. Hãy tải lại trang.");
       });
     return () => c.abort();
-  }, [userId, historyReady, mode]);
+  }, [userId, historyReady]);
   async function remove(key) {
     try {
       if (userId) await api.deleteHistory(key?.replace(/^word:/, ""));
@@ -70,42 +69,8 @@ export default function SearchPage({
   return (
     <div className="dictionary-page" data-mobile-panel={panel}>
       <h1>Tra từ điển</h1>
-      <DictionaryTabs active={mode} go={go} />
-      {mode === "kanjiLookup" ? (
-        <section className="panel kanji-lookup-panel">
-          <h2>Tra Hán tự</h2>
-          <form
-            className="kanji-lookup-form"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const char = new FormData(e.currentTarget)
-                .get("character")
-                ?.trim();
-              if (char && [...char].length === 1) go("kanji", char);
-            }}
-          >
-            <label className="kanji-lookup-input-wrap">
-              <span>Chữ Hán</span>
-              <input
-                aria-label="Chữ Hán cần tra"
-                name="character"
-                required
-                maxLength={2}
-                placeholder="例：日"
-              />
-            </label>
-            <div className="kanji-lookup-actions">
-              <button className="primary">Xem chữ Hán</button>
-              <button type="button" className="secondary" onClick={onDraw}>
-                <Pencil size={15} />
-                Vẽ Kanji
-              </button>
-            </div>
-          </form>
-        </section>
-      ) : (
-        <>
-          <div className="search-panel">
+      <DictionaryTabs active="search" go={go} />
+      <div className="search-panel">
             <div className="search-tabs" role="group" aria-label="Chiều tra">
               <button
                 className={direction === "ja" ? "selected" : ""}
@@ -285,8 +250,6 @@ export default function SearchPage({
               {historyError}
             </p>
           )}
-        </>
-      )}
     </div>
   );
 }

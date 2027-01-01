@@ -8,9 +8,9 @@ public sealed class LearningError(int status,string code,string message):Excepti
 public sealed record DeckInput(string Name,string? Description);
 public sealed record Deck(Guid Id,string Name,string Description,int Cards,int Due,DateTimeOffset CreatedAt);
 public sealed record CardInput(string Front,string? Reading,string Back,string? Example,string? Translation,
-    Guid? EntryId=null,Guid? SenseId=null,Guid? ExampleId=null,Guid? WrittenFormId=null,Guid? ReadingFormId=null,long? Version=null);
+    Guid? EntryId=null,Guid? SenseId=null,Guid? ExampleId=null,Guid? WrittenFormId=null,Guid? ReadingFormId=null,long? Version=null,string? GrammarSlug=null);
 public sealed record Card(Guid Id,Guid DeckId,string Front,string Reading,string Back,string Example,string Translation,
-    Guid? EntryId,Guid? SenseId,long Version,DateTimeOffset DueAt,int Repetitions,int IntervalDays,double Ease,bool Learning);
+    Guid? EntryId,Guid? SenseId,long Version,DateTimeOffset DueAt,int Repetitions,int IntervalDays,double Ease,bool Learning,string? GrammarSlug=null);
 public sealed record ReviewInput(int Grade,long Version,Guid RequestId,bool Revealed);
 public sealed record Schedule(int Repetitions,int IntervalDays,double Ease,DateTimeOffset DueAt,bool Learning);
 public sealed record ReviewResult(Guid CardId,int Grade,long Version,Schedule Schedule,bool Replayed=false);

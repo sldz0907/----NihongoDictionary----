@@ -1695,9 +1695,21 @@ def _strip_vi(text: str) -> str:
     return stripped.lower().replace("đ", "d").replace("~", "").replace("〜", "").replace("～", "").strip()
 
 
+def _title_key(level: str, title: str) -> tuple[str, str]:
+    cleaned = title.lower()
+    for ch in ("~", "〜", "～", " ", "\t", "\u3000"):
+        cleaned = cleaned.replace(ch, "")
+    return (level, cleaned)
+
+
+def _is_ascii_slug(slug: str) -> bool:
+    return all(ord(c) < 128 for c in slug)
+
+
 def build_seed() -> list[dict]:
     from extra_grammar_catalog import EXTRA_CATALOG
     from extra_grammar_n1_plus import EXTRA_GRAMMAR_N1_PLUS
+    from extra_grammar_diverse import EXTRA_GRAMMAR_DIVERSE
 
     existing = json.loads(FRONTEND_GRAMMAR.read_text(encoding="utf-8"))
     by_id: dict[str, dict] = {}
@@ -1709,7 +1721,7 @@ def build_seed() -> list[dict]:
         by_id[item["id"]] = item
         items.append(item)
 
-    for entry in [*EXTRA_GRAMMAR, *EXTRA_CATALOG, *EXTRA_GRAMMAR_N1_PLUS]:
+    for entry in [*EXTRA_GRAMMAR, *EXTRA_CATALOG, *EXTRA_GRAMMAR_N1_PLUS, *EXTRA_GRAMMAR_DIVERSE]:
         item = dict(entry)
         item.setdefault("lemmaRule", "")
         if entry["id"] in by_id:
@@ -1719,7 +1731,27 @@ def build_seed() -> list[dict]:
             items.append(item)
         by_id[entry["id"]] = item
 
-    return items
+    # Fix variable-width lookbehind in pre-existing 'nagara' so Python `re` and JS `/u` both accept it.
+    for item in items:
+        if item.get("id") == "nagara" and item.get("pattern") == r"(?<!残念|我|昔|僭越|勝手|失礼)ながら(?=[^。！？!?\n])":
+            item["pattern"] = r"(?<!残念)(?<!我)(?<!昔)(?<!僭越)(?<!勝手)(?<!失礼)ながら(?=[^。！？!?\n])"
+
+    # Deduplicate exact (level, normalized title) duplicates while preserving
+    # canonical/original slugs and preferring ASCII slugs over non-ASCII ones.
+    deduped: list[dict] = []
+    seen_titles: dict[tuple[str, str], int] = {}
+    for item in items:
+        key = _title_key(item["level"], item["title"])
+        if key not in seen_titles:
+            seen_titles[key] = len(deduped)
+            deduped.append(item)
+        else:
+            existing_idx = seen_titles[key]
+            existing_item = deduped[existing_idx]
+            if not _is_ascii_slug(existing_item["id"]) and _is_ascii_slug(item["id"]):
+                deduped[existing_idx] = item
+
+    return deduped
 
 
 def main() -> None:
@@ -1787,6 +1819,10 @@ def main() -> None:
                         search_text,
                     ),
                 )
+            cur.execute(
+                "DELETE FROM dictionary.grammar_points WHERE slug <> ALL(%s)",
+                ([it["id"] for it in items],),
+            )
         conn.commit()
     print(f"Seeded {len(items)} grammar points into dictionary.grammar_points.")
 

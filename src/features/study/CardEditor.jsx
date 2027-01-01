@@ -10,7 +10,7 @@ export default function CardEditor({ value, onChange }) {
     <div className="study-form">
       {[
         ["front", "Mặt trước · từ / mẫu ngữ pháp", 500],
-        ["reading", "Cách đọc", 500],
+        ["reading", "Cách đọc / cấu trúc", 500],
         ["back", "Mặt sau · nghĩa / giải thích", 10000],
         ["example", "Câu ví dụ tiếng Nhật", 3000],
         ["translation", "Nghĩa câu ví dụ", 3000],

@@ -13,7 +13,7 @@ public sealed class PostgresLearningStore(NpgsqlDataSource db,IDictionaryStore d
     internal static readonly JsonSerializerOptions Json=new(JsonSerializerDefaults.Web);
     private const string CardJson="""
         jsonb_build_object('id',c.id,'deckId',c.deck_id,'front',c.front,'reading',c.reading,'back',c.back,'example',c.example,'translation',c.translation,
-        'entryId',c.entry_id,'senseId',c.sense_id,'version',c.version,'dueAt',s.due_at,'repetitions',s.repetitions,'intervalDays',s.interval_days,'ease',s.ease,'learning',s.learning)
+        'entryId',c.entry_id,'senseId',c.sense_id,'grammarSlug',c.source_snapshot->>'grammarSlug','version',c.version,'dueAt',s.due_at,'repetitions',s.repetitions,'intervalDays',s.interval_days,'ease',s.ease,'learning',s.learning)
         """;
     internal static void Args(NpgsqlCommand c,params (string,object?)[] args){foreach(var (key,value) in args)c.Parameters.AddWithValue(key,value??DBNull.Value);}
     private static async Task<T?> Read<T>(NpgsqlCommand c,CancellationToken ct){var value=await c.ExecuteScalarAsync(ct);return value is string text?JsonSerializer.Deserialize<T>(text,Json):default;}
@@ -59,7 +59,10 @@ public sealed class PostgresLearningStore(NpgsqlDataSource db,IDictionaryStore d
         await using var owner=db.CreateCommand("SELECT 1 FROM study.decks WHERE id=@deck AND user_id=@user");Args(owner,("deck",deck),("user",user));if(await owner.ExecuteScalarAsync(ct) is null)throw new LearningError(404,"DECK_NOT_FOUND","Không tìm thấy bộ thẻ.");
         await using var cmd=db.CreateCommand($"SELECT coalesce(jsonb_agg(row),'[]')::text FROM (SELECT {CardJson} row FROM study.cards c JOIN study.card_schedules s ON s.card_id=c.id WHERE c.user_id=@user AND c.deck_id=@deck ORDER BY c.created_at DESC,c.id LIMIT @size OFFSET @offset) q");Args(cmd,("user",user),("deck",deck),("size",size),("offset",(page-1)*size));return await Read<Card[]>(cmd,ct)??[];
     }
-    private static string Identity(Guid? entry,Guid? sense,string front,string reading,string back)=>entry is not null?$"dictionary:{entry}:{sense}":"manual:"+Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new[]{front,reading,back}))));
+    private static string Identity(Guid? entry,Guid? sense,string? grammarSlug,string front,string reading,string back)=>
+        entry is not null ? $"dictionary:{entry}:{sense}" :
+        !string.IsNullOrWhiteSpace(grammarSlug) ? $"grammar:{grammarSlug.Trim()}" :
+        "manual:"+Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new[]{front,reading,back}))));
     private static async Task Capacity(Guid deck,int additional,NpgsqlConnection c,NpgsqlTransaction tx,CancellationToken ct)
     {
         await using var cmd=new NpgsqlCommand("SELECT count(*) FROM study.cards WHERE deck_id=@deck",c,tx);Args(cmd,("deck",deck));if((long)(await cmd.ExecuteScalarAsync(ct))!+additional>5000)throw new LearningError(400,"CARD_LIMIT","Một bộ tối đa 5.000 thẻ.");
@@ -67,12 +70,13 @@ public sealed class PostgresLearningStore(NpgsqlDataSource db,IDictionaryStore d
     private async Task<bool> Insert(Guid user,Guid deck,Guid id,CardInput input,string snapshot,NpgsqlConnection c,NpgsqlTransaction tx,CancellationToken ct,bool skipDuplicate=false)
     {
         string front=StudyValidation.Required(input.Front,500,"Mặt trước"),reading=StudyValidation.Optional(input.Reading,500,"Cách đọc"),back=StudyValidation.Required(input.Back,10000,"Mặt sau");
+        string grammarSlug=StudyValidation.Optional(input.GrammarSlug,120,"Mã ngữ pháp");
         await using var cmd=new NpgsqlCommand("""
             INSERT INTO study.cards(id,user_id,deck_id,front,reading,back,example,translation,entry_id,sense_id,source_snapshot,identity_key)
             VALUES(@id,@user,@deck,@front,@reading,@back,@example,@translation,@entry,@sense,@snapshot,@key)
             """+(skipDuplicate?" ON CONFLICT(deck_id,identity_key) DO NOTHING":""),c,tx);
         Args(cmd,("id",id),("user",user),("deck",deck),("front",front),("reading",reading),("back",back),
-            ("example",StudyValidation.Optional(input.Example,3000,"Ví dụ")),("translation",StudyValidation.Optional(input.Translation,3000,"Nghĩa ví dụ")),("entry",input.EntryId),("sense",input.SenseId),("key",Identity(input.EntryId,input.SenseId,front,reading,back)));
+            ("example",StudyValidation.Optional(input.Example,3000,"Ví dụ")),("translation",StudyValidation.Optional(input.Translation,3000,"Nghĩa ví dụ")),("entry",input.EntryId),("sense",input.SenseId),("key",Identity(input.EntryId,input.SenseId,grammarSlug,front,reading,back)));
         cmd.Parameters.AddWithValue("snapshot",NpgsqlDbType.Jsonb,snapshot);
         if(await cmd.ExecuteNonQueryAsync(ct)==0)return false;
         await using var schedule=new NpgsqlCommand("INSERT INTO study.card_schedules(card_id,user_id,due_at) VALUES(@id,@user,@now)",c,tx);Args(schedule,("id",id),("user",user),("now",clock.GetUtcNow()));await schedule.ExecuteNonQueryAsync(ct);return true;
@@ -80,21 +84,25 @@ public sealed class PostgresLearningStore(NpgsqlDataSource db,IDictionaryStore d
     public async Task<Card> AddCard(Guid user,Guid deck,CardInput input,CancellationToken ct)
     {
         if((input.EntryId is null)!=(input.SenseId is null))throw new LearningError(400,"INVALID_SOURCE","Cần chọn cả mục từ và nghĩa.");
+        var grammarSlug=StudyValidation.Optional(input.GrammarSlug,120,"Mã ngữ pháp");
+        if(input.EntryId is not null && !string.IsNullOrEmpty(grammarSlug))throw new LearningError(400,"INVALID_SOURCE","Thẻ chỉ được gắn với mục từ hoặc ngữ pháp, không phải cả hai.");
         var snapshot="{}";
         if(input.EntryId is Guid entryId&&input.SenseId is Guid senseId){
             var entry=await dictionary.GetAsync(entryId,ct)??throw new LearningError(404,"ENTRY_NOT_FOUND","Mục từ không còn được công bố.");
             var sense=entry.Senses.FirstOrDefault(s=>s.Id==senseId)??throw new LearningError(400,"INVALID_SOURCE","Nghĩa không thuộc mục từ.");
             var preview=PreviewBuilder.Build(entry,sense,input.WrittenFormId,input.ReadingFormId,input.ExampleId)??throw new LearningError(400,"INVALID_SOURCE","Cách viết/cách đọc/ví dụ không thuộc nghĩa đã chọn.");
             snapshot=JsonSerializer.Serialize(new{preview,entry.Sources,entry.Kanji},Json);
+        } else if(!string.IsNullOrEmpty(grammarSlug)) {
+            snapshot=JsonSerializer.Serialize(new{kind="grammar",grammarSlug},Json);
         }
-        return await Mutate(user,async(c,tx)=>{await OwnDeck(user,deck,c,tx,ct);await Capacity(deck,1,c,tx,ct);var id=Guid.NewGuid();await Insert(user,deck,id,input,snapshot,c,tx,ct);return await GetCard(user,id,c,tx,ct);},ct);
+        return await Mutate(user,async(c,tx)=>{await OwnDeck(user,deck,c,tx,ct);await Capacity(deck,1,c,tx,ct);var id=Guid.NewGuid();await Insert(user,deck,id,input with{GrammarSlug=string.IsNullOrEmpty(grammarSlug)?null:grammarSlug},snapshot,c,tx,ct);return await GetCard(user,id,c,tx,ct);},ct);
     }
     public Task<Card> EditCard(Guid user,Guid id,CardInput input,Guid deck,CancellationToken ct)=>Mutate(user,async(c,tx)=>{
         var old=await GetCard(user,id,c,tx,ct);if(input.Version!=old.Version)throw new LearningError(409,"CARD_CHANGED","Thẻ đã thay đổi ở tab khác. Hãy tải lại.");
         await OwnDeck(user,deck,c,tx,ct);if(deck!=old.DeckId)await Capacity(deck,1,c,tx,ct);
         string front=StudyValidation.Required(input.Front,500,"Mặt trước"),reading=StudyValidation.Optional(input.Reading,500,"Cách đọc"),back=StudyValidation.Required(input.Back,10000,"Mặt sau");
         await using var cmd=new NpgsqlCommand("UPDATE study.cards SET deck_id=@deck,front=@front,reading=@reading,back=@back,example=@example,translation=@translation,identity_key=@key,version=version+1,updated_at=@now WHERE id=@id AND user_id=@user",c,tx);
-        Args(cmd,("id",id),("user",user),("deck",deck),("front",front),("reading",reading),("back",back),("example",StudyValidation.Optional(input.Example,3000,"Ví dụ")),("translation",StudyValidation.Optional(input.Translation,3000,"Nghĩa ví dụ")),("key",Identity(old.EntryId,old.SenseId,front,reading,back)),("now",clock.GetUtcNow()));await cmd.ExecuteNonQueryAsync(ct);return await GetCard(user,id,c,tx,ct);
+        Args(cmd,("id",id),("user",user),("deck",deck),("front",front),("reading",reading),("back",back),("example",StudyValidation.Optional(input.Example,3000,"Ví dụ")),("translation",StudyValidation.Optional(input.Translation,3000,"Nghĩa ví dụ")),("key",Identity(old.EntryId,old.SenseId,old.GrammarSlug,front,reading,back)),("now",clock.GetUtcNow()));await cmd.ExecuteNonQueryAsync(ct);return await GetCard(user,id,c,tx,ct);
     },ct);
     public Task<bool> DeleteCard(Guid user,Guid id,CancellationToken ct)=>Mutate(user,async(c,tx)=>{await GetCard(user,id,c,tx,ct);await using var cmd=new NpgsqlCommand("DELETE FROM study.cards WHERE id=@id AND user_id=@user",c,tx);Args(cmd,("id",id),("user",user));await cmd.ExecuteNonQueryAsync(ct);return true;},ct);
     public async Task<string> Export(Guid user,Guid deck,CancellationToken ct)
