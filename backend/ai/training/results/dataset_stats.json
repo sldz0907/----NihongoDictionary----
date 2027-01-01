@@ -3,51 +3,51 @@
   "raw_counts": {
     "sense_examples": 5768,
     "grammar_points": 872,
-    "corrections_single": 50,
-    "corrections_passage": 5,
-    "distilled_overrides": 983
+    "corrections_single": 83,
+    "corrections_passage": 8,
+    "distilled_overrides": 2901
   },
   "dropped_counts": {
-    "duplicate": 395
+    "duplicate": 398
   },
-  "unique_ja_groups": 6279,
+  "unique_ja_groups": 6311,
   "base_pairs": {
-    "train": 5655,
-    "val": 312,
-    "test": 312,
-    "total": 6279
+    "train": 5689,
+    "val": 311,
+    "test": 311,
+    "total": 6311
   },
   "chatml_examples": {
-    "train": 11821,
-    "val": 624,
-    "test": 624,
+    "train": 12026,
+    "val": 622,
+    "test": 622,
     "train_directions": {
-      "ja-vi": 6068,
-      "vi-ja": 5753
+      "ja-vi": 6175,
+      "vi-ja": 5851
     },
     "train_task_types": {
-      "single": 11506,
-      "passage": 315
+      "single": 11702,
+      "passage": 324
     },
-    "curated_passage_examples": 15,
+    "curated_passage_examples": 24,
     "synthetic_passage_examples": 300
   },
   "source_breakdown": {
     "train": {
-      "corrections": 49,
-      "distilled": 885,
+      "corrections": 81,
+      "distilled": 2611,
       "grammar_points": 765,
-      "sense_examples": 3956
+      "sense_examples": 2232
     },
     "val": {
-      "distilled": 49,
-      "grammar_points": 43,
-      "sense_examples": 220
+      "distilled": 145,
+      "grammar_points": 42,
+      "sense_examples": 124
     },
     "test": {
-      "distilled": 49,
-      "grammar_points": 43,
-      "sense_examples": 220
+      "distilled": 145,
+      "grammar_points": 42,
+      "sense_examples": 124
     }
   },
   "leakage_check": {

@@ -53,3 +53,39 @@
 {"type": "passage", "ja_sentences": ["今日のゆうがた、ヤンさんの友だちがあそびに来ます。", "ヤンさんはとりにくのりょうりとさかなのりょうりを作ります。", "れいぞうこの中にとりにくとさかながありませんから、ヤンさんはこれから買いものにでかけます。", "それから、ゆうびんきょくへ行って、きってを買います。"], "vi_sentences": ["Chiều tối hôm nay, bạn của anh Yan sẽ đến chơi.", "Anh Yan sẽ nấu món gà và món cá.", "Vì trong tủ lạnh không còn thịt gà và cá nên bây giờ anh Yan sẽ ra ngoài đi mua sắm.", "Sau đó, anh ấy sẽ ghé bưu điện để mua tem."], "source": "corrections"}
 {"type": "passage", "ja_sentences": ["田中さん、お忙しいところすみません。", "先ほどお願いした資料、ご確認いただけましたでしょうか。", "修正点があれば、本日中に教えていただけると助かります。"], "vi_sentences": ["Anh Tanaka ơi, xin lỗi đã làm phiền lúc anh đang bận.", "Tài liệu tôi nhờ lúc nãy, anh đã xem qua chưa ạ?", "Nếu có chỗ nào cần sửa thì nhờ anh báo giúp tôi trong hôm nay nhé."], "source": "corrections"}
 {"type": "passage", "ja_sentences": ["この薬は食後に飲んでください。", "1日3回、1回につき2錠です。", "眠くなることがあるので、運転の前には飲まないでください。"], "vi_sentences": ["Hãy uống thuốc này sau bữa ăn.", "Ngày 3 lần, mỗi lần 2 viên.", "Thuốc có thể gây buồn ngủ nên không uống trước khi lái xe."], "source": "corrections"}
+{"type": "single", "ja": "店主", "vi": "Chủ quán", "source": "corrections"}
+{"type": "single", "ja": "店長", "vi": "Quản lý cửa hàng", "source": "corrections"}
+{"type": "single", "ja": "スタッフ一同", "vi": "Toàn thể nhân viên", "source": "corrections"}
+{"type": "single", "ja": "営業時間", "vi": "Giờ mở cửa", "source": "corrections"}
+{"type": "single", "ja": "定休日", "vi": "Ngày nghỉ định kỳ", "source": "corrections"}
+{"type": "single", "ja": "全席禁煙", "vi": "Cấm hút thuốc toàn bộ chỗ ngồi", "source": "corrections"}
+{"type": "single", "ja": "禁煙", "vi": "Cấm hút thuốc", "source": "corrections"}
+{"type": "single", "ja": "立入禁止", "vi": "Cấm vào", "source": "corrections"}
+{"type": "single", "ja": "本日満席です。", "vi": "Hôm nay quán đã kín bàn rồi ạ.", "source": "corrections"}
+{"type": "single", "ja": "領収書を発行していただけますか。", "vi": "Anh/chị có thể xuất hóa đơn đỏ giúp tôi được không ạ?", "source": "corrections"}
+{"type": "single", "ja": "お会計はこちらで承ります。", "vi": "Xin mời quý khách thanh toán tại đây ạ.", "source": "corrections"}
+{"type": "single", "ja": "当店は予約優先となっております。", "vi": "Quán chúng tôi ưu tiên khách đã đặt bàn trước.", "source": "corrections"}
+{"type": "single", "ja": "お支払いは現金のみとなります。", "vi": "Quán chỉ nhận thanh toán bằng tiền mặt thôi ạ.", "source": "corrections"}
+{"type": "single", "ja": "準備中", "vi": "Đang chuẩn bị mở cửa", "source": "corrections"}
+{"type": "single", "ja": "営業中", "vi": "Đang mở cửa", "source": "corrections"}
+{"type": "single", "ja": "本日はお足元の悪い中、ご来店いただきありがとうございます。", "vi": "Cảm ơn quý khách đã ghé thăm quán dù hôm nay thời tiết không thuận lợi ạ.", "source": "corrections"}
+{"type": "single", "ja": "ご確認ありがとうございます。", "vi": "Cảm ơn anh/chị đã kiểm tra giúp ạ.", "source": "corrections"}
+{"type": "single", "ja": "ご迷惑をおかけして大変申し訳ございません。", "vi": "Thành thật xin lỗi vì đã gây phiền hà cho quý khách ạ.", "source": "corrections"}
+{"type": "single", "ja": "よろしくお願いいたします。", "vi": "Rất mong nhận được sự giúp đỡ của anh/chị.", "source": "corrections"}
+{"type": "single", "ja": "お手数ですが、もう一度お送りいただけますか。", "vi": "Phiền anh/chị có thể gửi lại một lần nữa giúp tôi được không ạ?", "source": "corrections"}
+{"type": "single", "ja": "承知いたしました。すぐに対応します。", "vi": "Tôi hiểu rồi ạ. Tôi sẽ xử lý ngay.", "source": "corrections"}
+{"type": "single", "ja": "申し訳ありませんが、電車が遅延しているため、15分ほど遅れます。", "vi": "Xin lỗi vì tàu điện bị trễ nên tôi sẽ đến muộn khoảng 15 phút.", "source": "corrections"}
+{"type": "single", "ja": "昨日お送りした資料の修正版を添付いたします。", "vi": "Tôi xin đính kèm bản chỉnh sửa của tài liệu đã gửi hôm qua ạ.", "source": "corrections"}
+{"type": "single", "ja": "今日は残業になるので、先に帰って大丈夫ですよ。", "vi": "Hôm nay tôi phải làm thêm giờ, bạn cứ về trước đi không sao đâu.", "source": "corrections"}
+{"type": "single", "ja": "念のため、もう一度確認しておきますね。", "vi": "Để cho chắc chắn thì tôi sẽ kiểm tra lại một lần nữa nhé.", "source": "corrections"}
+{"type": "single", "ja": "せっかく誘ってくれたのに、今日は行けなくてごめんね。", "vi": "Đã rủ mình mà hôm nay lại không đi được, xin lỗi cậu nhé.", "source": "corrections"}
+{"type": "single", "ja": "このアプリは写真の文字を読み取って、自然な日本語に訳せます。", "vi": "Ứng dụng này có thể đọc chữ trong ảnh và dịch sang tiếng Nhật tự nhiên.", "source": "corrections"}
+{"type": "single", "ja": "お薬は冷蔵庫に入れず、涼しいところで保管してください。", "vi": "Không để thuốc trong tủ lạnh, hãy bảo quản ở nơi thoáng mát.", "source": "corrections"}
+{"type": "single", "ja": "発熱が続く場合は、早めに病院を受診してください。", "vi": "Nếu cơn sốt vẫn kéo dài thì hãy đi khám sớm nhé.", "source": "corrections"}
+{"type": "single", "ja": "次の駅で降りて、北口から出てください。", "vi": "Hãy xuống ở ga tiếp theo và đi ra bằng cửa Bắc nhé.", "source": "corrections"}
+{"type": "single", "ja": "この道の突き当たりを左に曲がると、郵便局があります。", "vi": "Đi đến cuối đường này rồi rẽ trái sẽ thấy bưu điện.", "source": "corrections"}
+{"type": "single", "ja": "今度の土曜日に引っ越しを手伝ってもらえませんか。", "vi": "Thứ Bảy tới cậu có thể giúp mình chuyển nhà được không?", "source": "corrections"}
+{"type": "single", "ja": "発表の資料がまだ半分しか終わっていません。", "vi": "Tài liệu thuyết trình của mình vẫn mới làm xong được một nửa thôi.", "source": "corrections"}
+{"type": "passage", "ja_sentences": ["お客様へ", "本日は定休日です。", "明日は通常通り午前11時から営業いたします。", "皆様のご来店を心よりお待ちしております。", "店主"], "vi_sentences": ["Kính gửi quý khách,", "Hôm nay quán nghỉ định kỳ.", "Ngày mai quán sẽ mở cửa bình thường từ 11 giờ sáng.", "Rất hân hạnh được đón tiếp quý khách.", "Chủ quán"], "source": "corrections"}
+{"type": "passage", "ja_sentences": ["処方されたお薬は、食後に1回1錠ずつ飲んでください。", "もし発疹やかゆみが出たら、すぐに服用を中止してください。", "ご不明な点があれば、薬局までご連絡ください。"], "vi_sentences": ["Thuốc được kê đơn xin uống mỗi lần 1 viên sau bữa ăn.", "Nếu xuất hiện phát ban hoặc ngứa, hãy ngừng uống ngay lập tức.", "Nếu có điều gì chưa rõ, xin liên hệ nhà thuốc."], "source": "corrections"}
+{"type": "passage", "ja_sentences": ["佐藤様", "お忙しいところ恐れ入りますが、来週の会議の資料をご確認いただけますか。", "修正点があれば、金曜日までにお知らせいただけると助かります。", "よろしくお願いいたします。"], "vi_sentences": ["Kính gửi anh Sato,", "Xin lỗi vì làm phiền lúc anh đang bận, nhờ anh xem qua tài liệu cuộc họp tuần sau giúp tôi được không ạ?", "Nếu có chỗ nào cần chỉnh sửa thì nhờ anh báo lại trước thứ Sáu nhé.", "Rất mong nhận được sự hỗ trợ của anh."], "source": "corrections"}

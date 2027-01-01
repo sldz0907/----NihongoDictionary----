@@ -33,8 +33,21 @@ LANG_CODES = {
 _JA_SPLIT_RE = re.compile(r"(?<=[。！？!?])\s*|\n+")
 _VI_SPLIT_RE = re.compile(r"(?<=[.!?])\s+|\n+")
 _JP_CHAR_RE = re.compile(r"[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff々]")
+_LATIN_CHAR_RE = re.compile(r"[A-Za-zÀ-ỹà-ỹĐđ]")
 _CLAUSE_PUNCT_RE = re.compile(r"[。！？!?、，,]")
 _LEGAL_CONTEXT_RE = re.compile(r"[刑判決懲役裁判有罪罰]")
+_CJK_PUNCT_MAP = str.maketrans({
+    "。": ".",
+    "、": ",",
+    "！": "!",
+    "？": "?",
+    "「": '"',
+    "」": '"',
+    "『": '"',
+    "』": '"',
+    "（": "(",
+    "）": ")",
+})
 
 
 def split_sentences(text: str, direction: str) -> list[str]:
@@ -97,7 +110,16 @@ def _clean_vi_output(vi_text: str) -> str:
     out = re.sub(r"\s{2,}", " ", (vi_text or "")).strip()
     # Collapse accidental duplicated capitalized proper names (e.g. "Dương Dương" / "Jan Jan")
     out = re.sub(r"\b([A-ZĐÀ-Ỹ][a-zà-ỹ]{1,12})\s+\1\b", r"\1", out)
+    out = re.sub(r"\s+([.,!?;:])", r"\1", out)
     return out
+
+
+def _sanitize_vi_cjk_leak(vi_text: str) -> str:
+    out = (vi_text or "").translate(_CJK_PUNCT_MAP)
+    cjk_hits = _JP_CHAR_RE.findall(out)
+    if cjk_hits and len(cjk_hits) <= 2 and _LATIN_CHAR_RE.search(out):
+        out = _JP_CHAR_RE.sub("", out)
+    return _clean_vi_output(out)
 
 
 class KotobaTranslator:
@@ -146,6 +168,14 @@ class KotobaTranslator:
             return resolve_gguf_model_path() is not None
         return resolve_gguf_model_path() is not None
 
+    def _has_legacy_fallback(self, direction: str) -> bool:
+        if direction == "ja-vi":
+            return (
+                (FUGUMT_JA2EN_DIR.exists() and VINAI_EN2VI_DIR.exists())
+                or NLLB_DIR.exists()
+            )
+        return NLLB_DIR.exists()
+
     def active_engine(self) -> str:
         if TRANSLATOR_BACKEND != "legacy":
             gguf_path = resolve_gguf_model_path()
@@ -157,7 +187,9 @@ class KotobaTranslator:
             return "fugumt-vinai"
         if FUGUMT_JA2EN_DIR.exists() and VINAI_EN2VI_DIR.exists():
             return "fugumt-vinai (lazy)"
-        return "nllb-vinai"
+        if NLLB_DIR.exists():
+            return "nllb-200-ct2 (lazy)"
+        return "unavailable"
 
     def _ensure_gguf(self) -> bool:
         if self._gguf_ready:
@@ -204,7 +236,10 @@ class KotobaTranslator:
         if self._has_excessive_repetition(out):
             return False
         if direction == "ja-vi":
-            if len(_JP_CHAR_RE.findall(out)) > 2:
+            # Strictly 0 CJK/Kana characters allowed in Vietnamese output
+            if _JP_CHAR_RE.search(out):
+                return False
+            if len(src) >= 2 and not _LATIN_CHAR_RE.search(out):
                 return False
             if len(out) > max(len(src) * 14, 140):
                 return False
@@ -221,26 +256,39 @@ class KotobaTranslator:
         messages = build_chat_messages(text, direction=direction)
         prompt = format_qwen3_no_think(messages, add_generation_prompt=True)
         max_tokens = min(max(len(text) * 4 + 64, 96), 512)
-        try:
-            with self._lock:
-                resp = self._gguf.create_completion(
-                    prompt=prompt,
-                    max_tokens=max_tokens,
-                    temperature=0.05,
-                    repeat_penalty=1.12,
-                    stop=list(STOP_TOKENS),
+        best_effort: str | None = None
+        attempts = (
+            (0.05, 1.12),
+            (0.0, 1.18),
+        )
+        for temp, rep_penalty in attempts:
+            try:
+                with self._lock:
+                    resp = self._gguf.create_completion(
+                        prompt=prompt,
+                        max_tokens=max_tokens,
+                        temperature=temp,
+                        repeat_penalty=rep_penalty,
+                        stop=list(STOP_TOKENS),
+                    )
+                raw = resp["choices"][0]["text"]
+                cleaned = strip_qwen3_artifacts(raw)
+                if direction == "ja-vi":
+                    cleaned = _sanitize_vi_cjk_leak(cleaned)
+                if cleaned and best_effort is None:
+                    best_effort = cleaned
+                if self._passes_guardrail(text, cleaned, direction):
+                    return cleaned
+                logger.warning(
+                    "GGUF output rejected by guardrail (%s, temp=%s); retrying/falling back.",
+                    direction,
+                    temp,
                 )
-            raw = resp["choices"][0]["text"]
-            cleaned = strip_qwen3_artifacts(raw)
-            if direction == "ja-vi":
-                cleaned = _clean_vi_output(cleaned)
-            if not self._passes_guardrail(text, cleaned, direction):
-                logger.warning("GGUF output rejected by guardrail (%s); falling back.", direction)
-                return None
-            return cleaned
-        except Exception as exc:
-            logger.warning("GGUF single inference failed: %s", exc)
-            return None
+            except Exception as exc:
+                logger.warning("GGUF single inference failed (temp=%s): %s", temp, exc)
+        if not self._has_legacy_fallback(direction) and best_effort:
+            return best_effort
+        return None
 
     def _run_gguf_passage_aligned(
         self,
@@ -276,7 +324,7 @@ class KotobaTranslator:
                 return None
             cleaned_list: list[str] = []
             for src, item in zip(sentences, parsed):
-                out = _clean_vi_output(str(item))
+                out = _sanitize_vi_cjk_leak(str(item))
                 if not self._passes_guardrail(src, out, direction):
                     return None
                 cleaned_list.append(out)
@@ -780,6 +828,16 @@ class KotobaTranslator:
                 return [r for r in results if r is not None]
 
         pending_sents = [sentences[i] for i in pending_indices]
+
+        if not self._has_legacy_fallback(direction):
+            for idx, src in zip(pending_indices, pending_sents):
+                results[idx] = {
+                    "source": src,
+                    "text": src,
+                    "method": "unavailable",
+                    "confidence": 0.0,
+                }
+            return [r for r in results if r is not None]
 
         if direction == "ja-vi":
             normalized_ja = [self._normalize_hiragana_for_mt(s) for s in pending_sents]
