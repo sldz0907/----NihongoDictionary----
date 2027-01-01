@@ -24,7 +24,13 @@ async function readJsonOrThrow(response) {
     data = null;
   }
   if (!response.ok) {
-    if ([502, 503, 504].includes(response.status)) {
+    if (response.status === 504) {
+      throw new AiUnavailableError(
+        data?.error?.message ||
+          "Quá thời gian xử lý. Hãy chụp gần chữ hơn, cắt bớt viền ảnh hoặc thử lại.",
+      );
+    }
+    if ([502, 503].includes(response.status)) {
       throw new AiUnavailableError(
         data?.error?.message || "Dịch vụ AI đang tạm nghỉ.",
       );
@@ -117,7 +123,7 @@ export async function canvasToOcrBlob(file, turns = 0, cropRatio = 0) {
     const rot = ((turns % 4) + 4) % 4;
     const outW = rot % 2 === 1 ? sh : sw;
     const outH = rot % 2 === 1 ? sw : sh;
-    const maxEdge = 2000;
+    const maxEdge = 1600;
     const scale =
       Math.max(outW, outH) > maxEdge ? maxEdge / Math.max(outW, outH) : 1;
     const canvas = document.createElement("canvas");
@@ -137,7 +143,7 @@ export async function canvasToOcrBlob(file, turns = 0, cropRatio = 0) {
           else reject(new Error("Không thể chuẩn bị ảnh để nhận dạng."));
         },
         "image/jpeg",
-        0.92,
+        0.84,
       );
     });
   } finally {
@@ -147,7 +153,7 @@ export async function canvasToOcrBlob(file, turns = 0, cropRatio = 0) {
 
 export async function ocrRemote({ file, turns = 0, crop = 0, signal }) {
   const blob =
-    turns === 0 && crop === 0 && file.size <= 10 * 1024 * 1024
+    turns === 0 && crop === 0 && file.size <= 350 * 1024
       ? file
       : await canvasToOcrBlob(file, turns, crop);
   const form = new FormData();

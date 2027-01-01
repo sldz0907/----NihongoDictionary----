@@ -15,7 +15,7 @@ export default function CameraCapture({ onClose, onCapture, onChooseFile }) {
     active.current = true;
     navigator.mediaDevices
       .getUserMedia({
-        video: { facingMode: { ideal: "environment" }, width: { ideal: 1920 } },
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1600 } },
         audio: false,
       })
       .then((media) => {
@@ -46,7 +46,7 @@ export default function CameraCapture({ onClose, onCapture, onChooseFile }) {
     const canvas = document.createElement("canvas");
     const scale = Math.min(
       1,
-      1920 / Math.max(frame.videoWidth, frame.videoHeight),
+      1600 / Math.max(frame.videoWidth, frame.videoHeight),
     );
     canvas.width = Math.round(frame.videoWidth * scale);
     canvas.height = Math.round(frame.videoHeight * scale);
@@ -66,7 +66,7 @@ export default function CameraCapture({ onClose, onCapture, onChooseFile }) {
         else setError("Không lấy được khung hình từ camera. Hãy thử lại.");
       },
       "image/jpeg",
-      0.92,
+      0.84,
     );
   }
 

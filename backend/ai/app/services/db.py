@@ -1,12 +1,42 @@
 from __future__ import annotations
 
 import logging
+import re
+import socket
 import threading
+import time
 from typing import Any
+from urllib.parse import urlparse
 
 from app.config import resolve_db_dsn
 
 logger = logging.getLogger(__name__)
+
+
+def _parse_host_port(dsn: str) -> tuple[str, int] | None:
+    if not dsn:
+        return None
+    if dsn.startswith(("postgres://", "postgresql://")):
+        parsed = urlparse(dsn)
+        if parsed.hostname:
+            return parsed.hostname, parsed.port or 5432
+        return None
+    host_m = re.search(r"(?:^|\s)host=([^\s]+)", dsn)
+    port_m = re.search(r"(?:^|\s)port=(\d+)", dsn)
+    if not host_m:
+        return None
+    return host_m.group(1), int(port_m.group(1)) if port_m else 5432
+
+
+def _is_port_reachable(dsn: str, timeout: float = 0.4) -> bool:
+    hp = _parse_host_port(dsn)
+    if hp is None:
+        return True
+    try:
+        with socket.create_connection(hp, timeout=timeout):
+            return True
+    except OSError:
+        return False
 
 
 class DictionaryDb:
@@ -15,17 +45,27 @@ class DictionaryDb:
     def __init__(self) -> None:
         self._lock = threading.Lock()
         self._pool = None
+        self._retry_after = 0.0
         self._grammar_cache: list[dict[str, Any]] | None = None
 
     def _get_pool(self):
         if self._pool is not None:
             return self._pool
+        if time.monotonic() < self._retry_after:
+            return None
         with self._lock:
             if self._pool is not None:
                 return self._pool
+            if time.monotonic() < self._retry_after:
+                return None
             dsn = resolve_db_dsn()
             if not dsn:
                 logger.warning("No database DSN configured; DB lookup disabled.")
+                self._retry_after = time.monotonic() + 30.0
+                return None
+            if not _is_port_reachable(dsn, timeout=0.4):
+                logger.warning("Database port unreachable; pausing DB retries for 30s.")
+                self._retry_after = time.monotonic() + 30.0
                 return None
             from psycopg_pool import ConnectionPool
 
@@ -33,7 +73,8 @@ class DictionaryDb:
                 conninfo=dsn,
                 min_size=1,
                 max_size=4,
-                timeout=5.0,
+                timeout=2.0,
+                kwargs={"connect_timeout": 2},
                 open=True,
             )
             self._pool = pool

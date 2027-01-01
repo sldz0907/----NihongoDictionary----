@@ -5,6 +5,7 @@ import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -116,7 +117,7 @@ async def api_ocr(image: UploadFile = File(...)):
     if len(data) > 15 * 1024 * 1024:
         raise HTTPException(status_code=413, detail="Image exceeds 15 MB limit.")
     try:
-        return ocr_engine.recognize(data)
+        return await run_in_threadpool(ocr_engine.recognize, data)
     except Exception as exc:
         logger.exception("OCR failed")
         raise HTTPException(status_code=500, detail=f"OCR failed: {exc}") from exc

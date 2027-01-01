@@ -1161,7 +1161,7 @@ main {
 @media (max-width: 760px) {
   html {
     scroll-padding-top: calc(60px + env(safe-area-inset-top, 0px));
-    scroll-padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom, 0px));
   }
   .sidebar {
     width: min(276px, 84vw);
@@ -1225,8 +1225,9 @@ main {
   .text-login svg {
     display: none;
   }
-  main {
-    padding: 14px max(12px, env(safe-area-inset-right, 0px)) calc(86px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  main,
+  main.dictionary-main {
+    padding: 14px max(12px, env(safe-area-inset-right, 0px)) calc(112px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
   }
   .mobile-bottom-nav {
     position: fixed;

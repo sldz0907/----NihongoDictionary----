@@ -3,6 +3,25 @@
   padding-bottom: 36px;
 }
 
+@media (max-width: 760px) {
+  .dictionary-main {
+    padding-top: 12px;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom, 0px));
+  }
+  .dictionary-page h1 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+  }
+  .dictionary-page .search-panel {
+    padding: 0 12px 12px;
+    margin-bottom: 14px;
+  }
+  .dictionary-page .search-field {
+    margin-top: 10px;
+    padding: 8px 10px;
+  }
+}
+
 .dictionary-page h1 {
   font-size: var(--text-2xl);
   margin: 0 0 14px;

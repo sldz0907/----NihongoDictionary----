@@ -3,9 +3,11 @@ from __future__ import annotations
 import io
 import itertools
 import logging
+import os
 import re
 import statistics
 import threading
+import time
 from typing import Any
 
 import cv2
@@ -497,7 +499,7 @@ class JapaneseOcr:
                 "model_path": str(OCR_V5_REC_SERVER),
                 "rec_keys_path": str(OCR_V5_DICT),
                 "rec_img_shape": [3, 48, 320],
-                "rec_batch_num": 1,
+                "rec_batch_num": 4,
                 "intra_op_num_threads": max(1, CPU_INTRA_THREADS),
                 "inter_op_num_threads": 1,
                 "use_cuda": False,
@@ -512,41 +514,44 @@ class JapaneseOcr:
         return self._server_rec
 
     def _refine_low_conf_boxes(self, bgr: np.ndarray, boxes: list[dict[str, Any]]) -> list[dict[str, Any]]:
-        """Re-recognize ONLY weak boxes (0.45 <= conf < 0.90) using PP-OCRv5 server rec."""
+        """Re-recognize up to 4 weakest boxes (0.45 <= conf < 0.78) with a 4.5s budget."""
         if self._engine_name != "ppocrv5-ja":
+            return boxes
+        if os.getenv("KOTOBA_OCR_HYBRID_REFINE", "0").strip().lower() not in ("1", "true", "yes", "on"):
             return boxes
         weak = [
             b for b in boxes
-            if 0.45 <= b["confidence"] < 0.90
+            if 0.45 <= b["confidence"] < 0.78
             and len(b["text"].strip()) >= 2
             and _JP_CORE_RE.search(b["text"])
         ]
         if not weak:
             return boxes
+        weak.sort(key=lambda b: b["confidence"])
+        weak = weak[:4]
         server_rec = self._ensure_server_rec()
         if server_rec is None:
             return boxes
         h_img, w_img = bgr.shape[:2]
         pad = 4
-        crops: list[np.ndarray] = []
-        valid_weak: list[dict[str, Any]] = []
+        deadline = time.perf_counter() + 4.5
         for b in weak:
+            if time.perf_counter() >= deadline:
+                logger.info("Hybrid server rec budget reached; skipping remaining crops.")
+                break
             x1 = max(0, int(b["x1"]) - pad)
             y1 = max(0, int(b["y1"]) - pad)
             x2 = min(w_img, int(b["x2"]) + pad)
             y2 = min(h_img, int(b["y2"]) + pad)
             if x2 - x1 < 8 or y2 - y1 < 8:
                 continue
-            crops.append(bgr[y1:y2, x1:x2])
-            valid_weak.append(b)
-        if not crops:
-            return boxes
-        try:
-            with self._lock:
-                rec_out, _ = server_rec(crops)
-            for b, (cand_text, cand_score) in zip(valid_weak, rec_out):
-                cand_text = str(cand_text).strip()
-                cand_score = float(cand_score)
+            crop = bgr[y1:y2, x1:x2]
+            try:
+                with self._lock:
+                    rec_out, _ = server_rec([crop])
+                if not rec_out:
+                    continue
+                cand_text, cand_score = str(rec_out[0][0]).strip(), float(rec_out[0][1])
                 if cand_text and _JP_CORE_RE.search(cand_text) and cand_score > b["confidence"]:
                     logger.info(
                         "Hybrid server rec upgraded '%s' (%.3f) -> '%s' (%.3f)",
@@ -554,8 +559,8 @@ class JapaneseOcr:
                     )
                     b["text"] = cand_text
                     b["confidence"] = round(cand_score, 4)
-        except Exception as exc:
-            logger.debug("Hybrid server rec crop pass failed: %s", exc)
+            except Exception as exc:
+                logger.debug("Hybrid server rec crop pass failed: %s", exc)
         return boxes
 
     def _ensure_loaded(self) -> None:
@@ -621,12 +626,12 @@ class JapaneseOcr:
         h, w = bgr.shape[:2]
         min_edge = min(h, w)
         max_edge = max(h, w)
-        if min_edge < 900 and max_edge < 1800:
-            scale = min(2.0, 1100.0 / max(1, min_edge), 2000.0 / max(1, max_edge))
+        if min_edge < 800 and max_edge < 1600:
+            scale = min(2.0, 1000.0 / max(1, min_edge), 1600.0 / max(1, max_edge))
             if scale > 1.08:
                 bgr = cv2.resize(bgr, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_CUBIC)
-        elif max_edge > 2200:
-            scale = 2200.0 / max_edge
+        elif max_edge > 1600:
+            scale = 1600.0 / max_edge
             bgr = cv2.resize(bgr, (int(w * scale), int(h * scale)), interpolation=cv2.INTER_AREA)
 
         gray = cv2.cvtColor(bgr, cv2.COLOR_BGR2GRAY)

@@ -900,6 +900,55 @@
     text-align: center;
   }
 
+  .page-title-row {
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+
+  .page-title-actions {
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  .page-title-actions .translation-mode-toggle {
+    flex: 1 1 auto;
+    width: auto;
+  }
+
+  .page-title-actions > .secondary {
+    flex-shrink: 0;
+  }
+
+  .language-page h1 {
+    font-size: 1.45rem;
+    margin-bottom: 10px;
+  }
+
+  .page-title-row h1 {
+    margin-bottom: 0;
+  }
+
+  .language-page .language-panel {
+    padding: 16px 14px;
+    gap: 12px;
+  }
+
+  .language-panel textarea {
+    flex: 0 0 auto;
+    height: 136px;
+    min-height: 112px;
+    max-height: 260px;
+  }
+
+  .ocr-empty {
+    padding: 22px 14px;
+  }
+
+  .language-photo-link {
+    width: 100%;
+  }
+
   .language-grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
