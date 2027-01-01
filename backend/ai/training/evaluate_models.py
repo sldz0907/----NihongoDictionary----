@@ -1,9 +1,8 @@
-"""Evaluate Legacy (FuguMT+VinAI / NLLB-200) vs Fine-tuned Kotoba GGUF LoRA model.
+"""Evaluate Kotoba's fine-tuned local GGUF translation model (`Qwen3-1.7B QLoRA`).
 
 Usage (from Kotoba/backend/ai):
-    .venv/Scripts/python.exe training/evaluate_models.py --engine legacy --max-samples 80
-    .venv/Scripts/python.exe training/evaluate_models.py --engine gguf --gguf-path models/kotoba-javi-gguf/kotoba-javi-qwen3-1.7b-q4_k_m.gguf
-    .venv/Scripts/python.exe training/evaluate_models.py --engine both --max-samples 80
+    .venv/Scripts/python.exe training/evaluate_models.py --max-samples 80
+    .venv/Scripts/python.exe training/evaluate_models.py --gguf-path models/kotoba-javi-gguf/kotoba-javi-qwen3-1.7b-q4_k_m.gguf
 """
 
 from __future__ import annotations
@@ -71,14 +70,8 @@ def _load_env_local(path: Path) -> None:
 
 
 def _load_test_pairs(path: Path, max_samples: int) -> list[dict[str, str]]:
-    rows = []
-    for raw in path.read_text(encoding="utf-8").splitlines():
-        line = raw.strip()
-        if not line:
-            continue
-        rows.append(json.loads(line))
+    rows = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     if max_samples > 0 and len(rows) > max_samples:
-        # Deterministic uniform sampling so small subsets cover the whole split
         step = len(rows) / max_samples
         rows = [rows[int(i * step)] for i in range(max_samples)]
     return rows
@@ -110,11 +103,7 @@ def _score_direction(
     }
 
 
-def _run_engine_eval(
-    engine_name: str,
-    pairs: list[dict[str, str]],
-    batch_size: int,
-) -> dict[str, Any]:
+def _run_gguf_eval(pairs: list[dict[str, str]], batch_size: int) -> dict[str, Any]:
     from app.services.translator import translator
 
     ja_inputs = [p["ja"] for p in pairs]
@@ -122,73 +111,41 @@ def _run_engine_eval(
     vi_inputs = [p["vi"] for p in pairs]
     ja_refs = [p["ja"] for p in pairs]
 
-    # Warmup single call so model load time is excluded from inference latency
-    _ = translator.translate_batch(
-        ["こんにちは。"],
-        direction="ja-vi",
-        use_db_cache=False,
-        force_backend=engine_name,
-    )
-    _ = translator.translate_batch(
-        ["Xin chào."],
-        direction="vi-ja",
-        use_db_cache=False,
-        force_backend=engine_name,
-    )
+    # Warmup call so lazy model loading is excluded from latency
+    _ = translator.translate_batch(["こんにちは。"], direction="ja-vi", use_db_cache=False)
 
-    # JA -> VI
     t0 = time.perf_counter()
     ja_vi_hyps: list[str] = []
     for i in range(0, len(ja_inputs), batch_size):
         chunk = ja_inputs[i : i + batch_size]
-        res = translator.translate_batch(
-            chunk,
-            direction="ja-vi",
-            use_db_cache=False,
-            force_backend=engine_name,
-        )
+        res = translator.translate_batch(chunk, direction="ja-vi", use_db_cache=False)
         ja_vi_hyps.extend(r["text"] for r in res)
-    t_ja_vi = time.perf_counter() - t0
-    metrics_ja_vi = _score_direction(ja_vi_hyps, vi_refs, "ja-vi", t_ja_vi)
+    metrics_ja_vi = _score_direction(ja_vi_hyps, vi_refs, "ja-vi", time.perf_counter() - t0)
 
-    # VI -> JA
     t1 = time.perf_counter()
     vi_ja_hyps: list[str] = []
     for i in range(0, len(vi_inputs), batch_size):
         chunk = vi_inputs[i : i + batch_size]
-        res = translator.translate_batch(
-            chunk,
-            direction="vi-ja",
-            use_db_cache=False,
-            force_backend=engine_name,
-        )
+        res = translator.translate_batch(chunk, direction="vi-ja", use_db_cache=False)
         vi_ja_hyps.extend(r["text"] for r in res)
-    t_vi_ja = time.perf_counter() - t1
-    metrics_vi_ja = _score_direction(vi_ja_hyps, ja_refs, "vi-ja", t_vi_ja)
+    metrics_vi_ja = _score_direction(vi_ja_hyps, ja_refs, "vi-ja", time.perf_counter() - t1)
 
-    # Qualitative hard cases
     hard_ja_vi = []
     for label, src in HARD_CASES_JA_VI:
-        res = translator.translate_batch(
-            [src], direction="ja-vi", use_db_cache=False, force_backend=engine_name
-        )[0]
+        res = translator.translate_batch([src], direction="ja-vi", use_db_cache=False)[0]
         hard_ja_vi.append({"label": label, "source": src, "output": res["text"], "method": res["method"]})
 
     hard_vi_ja = []
     for label, src in HARD_CASES_VI_JA:
-        res = translator.translate_batch(
-            [src], direction="vi-ja", use_db_cache=False, force_backend=engine_name
-        )[0]
+        res = translator.translate_batch([src], direction="vi-ja", use_db_cache=False)[0]
         hard_vi_ja.append({"label": label, "source": src, "output": res["text"], "method": res["method"]})
 
     t_p = time.perf_counter()
-    passage_res = translator.translate_batch(
-        HARD_PASSAGE_JA, direction="ja-vi", use_db_cache=False, force_backend=engine_name
-    )
+    passage_res = translator.translate_batch(HARD_PASSAGE_JA, direction="ja-vi", use_db_cache=False)
     passage_time_s = round(time.perf_counter() - t_p, 2)
 
     return {
-        "engine": engine_name,
+        "engine": translator.active_engine(),
         "ja_vi": metrics_ja_vi,
         "vi_ja": metrics_vi_ja,
         "hard_ja_vi": hard_ja_vi,
@@ -207,7 +164,9 @@ def _run_engine_eval(
     }
 
 
-def _to_markdown(reports: list[dict[str, Any]]) -> str:
+def _to_markdown(report: dict[str, Any]) -> str:
+    jv = report["ja_vi"]
+    vj = report["vi_ja"]
     lines = [
         "# Kotoba Translation Evaluation Report",
         "",
@@ -215,39 +174,26 @@ def _to_markdown(reports: list[dict[str, Any]]) -> str:
         "",
         "| Engine | Direction | Samples | BLEU | chrF++ | Defect Rate | Avg Latency |",
         "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |",
+        f"| `{report['engine']}` | JA→VI | {jv['samples']} | **{jv['bleu']}** | **{jv['chrf_pp']}** | {jv['cjk_leak_rate_pct']}% CJK leak | {jv['avg_latency_ms']} ms/sent |",
+        f"| `{report['engine']}` | VI→JA | {vj['samples']} | **{vj['bleu']}** | **{vj['chrf_pp']}** | {vj['missing_jp_rate_pct']}% no-JP | {vj['avg_latency_ms']} ms/sent |",
+        "",
+        "## Qualitative Hard Cases",
+        "",
+        "### JA → VI",
     ]
-    for r in reports:
-        jv = r["ja_vi"]
-        vj = r["vi_ja"]
-        lines.append(
-            f"| `{r['engine']}` | JA→VI | {jv['samples']} | **{jv['bleu']}** | **{jv['chrf_pp']}** | "
-            f"{jv['cjk_leak_rate_pct']}% CJK leak | {jv['avg_latency_ms']} ms/sent |"
-        )
-        lines.append(
-            f"| `{r['engine']}` | VI→JA | {vj['samples']} | **{vj['bleu']}** | **{vj['chrf_pp']}** | "
-            f"{vj['missing_jp_rate_pct']}% no-JP | {vj['avg_latency_ms']} ms/sent |"
-        )
-
-    for r in reports:
-        lines.extend(["", f"## Qualitative Hard Cases — `{r['engine']}`", ""])
-        lines.append("### JA → VI")
-        for item in r["hard_ja_vi"]:
-            lines.append(f"- **`{item['label']}`** ({item['method']}): `{item['source']}` → {item['output']}")
-        lines.append("")
-        lines.append("### VI → JA")
-        for item in r["hard_vi_ja"]:
-            lines.append(f"- **`{item['label']}`** ({item['method']}): `{item['source']}` → {item['output']}")
-        lines.append("")
-        lines.append(f"### 8-Sentence Passage (`忘年会のお客様へ`, {r['hard_passage']['time_s']}s)")
-        for idx, item in enumerate(r["hard_passage"]["items"], start=1):
-            lines.append(f"{idx}. `{item['source']}` → {item['output']}")
-
+    for item in report["hard_ja_vi"]:
+        lines.append(f"- **`{item['label']}`** ({item['method']}): `{item['source']}` → {item['output']}")
+    lines.extend(["", "### VI → JA"])
+    for item in report["hard_vi_ja"]:
+        lines.append(f"- **`{item['label']}`** ({item['method']}): `{item['source']}` → {item['output']}")
+    lines.extend(["", f"### 8-Sentence Passage (`忘年会のお客様へ`, {report['hard_passage']['time_s']}s)"])
+    for idx, item in enumerate(report["hard_passage"]["items"], start=1):
+        lines.append(f"{idx}. `{item['source']}` → {item['output']}")
     return "\n".join(lines) + "\n"
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Benchmark Kotoba legacy vs fine-tuned GGUF translators")
-    parser.add_argument("--engine", choices=("legacy", "gguf", "both"), default="legacy")
+    parser = argparse.ArgumentParser(description="Benchmark Kotoba fine-tuned GGUF translator")
     parser.add_argument("--gguf-path", type=str, default=None)
     parser.add_argument("--test-file", type=str, default=str(DATA_DIR / "test_pairs.jsonl"))
     parser.add_argument("--max-samples", type=int, default=80)
@@ -263,17 +209,13 @@ def main() -> None:
         raise FileNotFoundError(f"Test split not found: {test_path}. Run build_dataset.py first.")
 
     pairs = _load_test_pairs(test_path, args.max_samples)
-    engines = ["legacy", "gguf"] if args.engine == "both" else [args.engine]
-    reports = [_run_engine_eval(eng, pairs, args.batch_size) for eng in engines]
+    report = _run_gguf_eval(pairs, args.batch_size)
 
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
-    stem = f"eval_{args.engine}"
-    json_path = RESULTS_DIR / f"{stem}.json"
-    md_path = RESULTS_DIR / f"{stem}.md"
-
-    payload = {"reports": reports} if len(reports) > 1 else reports[0]
-    json_path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
-    md_text = _to_markdown(reports)
+    json_path = RESULTS_DIR / "eval_gguf.json"
+    md_path = RESULTS_DIR / "eval_gguf.md"
+    json_path.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
+    md_text = _to_markdown(report)
     md_path.write_text(md_text, encoding="utf-8")
     print(md_text)
     print(f"Saved: {json_path} and {md_path}")

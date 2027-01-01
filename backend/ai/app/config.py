@@ -7,13 +7,6 @@ from pathlib import Path
 
 AI_ROOT = Path(__file__).resolve().parent.parent
 MODELS_DIR = AI_ROOT / "models"
-NLLB_DIR = Path(os.getenv("KOTOBA_NLLB_DIR", str(MODELS_DIR / "nllb-200-ct2")))
-FUGUMT_JA2EN_DIR = Path(
-    os.getenv("KOTOBA_FUGUMT_JA2EN_DIR", str(MODELS_DIR / "fugumt-ja-en-ct2"))
-)
-VINAI_EN2VI_DIR = Path(
-    os.getenv("KOTOBA_VINAI_EN2VI_DIR", str(MODELS_DIR / "vinai-en2vi-ct2"))
-)
 OCR_DIR = Path(os.getenv("KOTOBA_OCR_DIR", str(MODELS_DIR / "ocr")))
 OCR_V5_DET = OCR_DIR / "ppocrv5_mobile_det.onnx"
 OCR_V5_REC_MOBILE = OCR_DIR / "ppocrv5_mobile_rec.onnx"
@@ -23,7 +16,6 @@ OCR_V5_DICT = OCR_DIR / "ppocrv5_dict.txt"
 KOTOBA_LLM_GGUF_DIR = Path(
     os.getenv("KOTOBA_LLM_GGUF_DIR", str(MODELS_DIR / "kotoba-javi-gguf"))
 )
-TRANSLATOR_BACKEND = os.getenv("KOTOBA_TRANSLATOR_BACKEND", "auto").strip().lower()
 
 
 def resolve_gguf_model_path() -> Path | None:

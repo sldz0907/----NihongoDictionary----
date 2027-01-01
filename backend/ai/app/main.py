@@ -8,7 +8,7 @@ from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-from app.config import ALLOWED_ORIGINS, TRANSLATOR_BACKEND, resolve_gguf_model_path
+from app.config import ALLOWED_ORIGINS, resolve_gguf_model_path
 from app.services.analyzer import analyzer
 from app.services.db import db
 from app.services.ocr import ocr_engine
@@ -27,13 +27,8 @@ def _warmup_models() -> None:
         ("analyzer", analyzer._ensure_loaded),
         ("ocr", ocr_engine._ensure_loaded),
     ]
-    if TRANSLATOR_BACKEND != "legacy" and resolve_gguf_model_path() is not None:
+    if resolve_gguf_model_path() is not None:
         steps.append(("kotoba-gguf", translator._ensure_gguf))
-    else:
-        steps.extend([
-            ("fugumt", translator._ensure_fugu),
-            ("vinai", translator._ensure_vinai),
-        ])
     for name, fn in steps:
         try:
             fn()

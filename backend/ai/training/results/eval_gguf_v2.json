@@ -1,0 +1,143 @@
+{
+  "engine": "gguf",
+  "ja_vi": {
+    "samples": 80,
+    "bleu": 25.47,
+    "chrf_pp": 41.76,
+    "cjk_leak_rate_pct": 0.0,
+    "total_time_s": 105.56,
+    "avg_latency_ms": 1319.5
+  },
+  "vi_ja": {
+    "samples": 80,
+    "bleu": 29.76,
+    "chrf_pp": 22.47,
+    "missing_jp_rate_pct": 0.0,
+    "total_time_s": 104.96,
+    "avg_latency_ms": 1312.1
+  },
+  "hard_ja_vi": [
+    {
+      "label": "pro_drop",
+      "source": "あまり気にせず話せる日本人として活用してください",
+      "output": "Hãy cứ thoải mái trò chuyện như một người Nhật mà tôi không cần quan tâm đến tiếng Anh của bạn nhé.",
+      "method": "kotoba-javi-lora-gguf"
+    },
+    {
+      "label": "polite_notice",
+      "source": "ただし、お会計だけは忘れないでください。",
+      "output": "Tuy nhiên, xin quý khách đừng quên thanh toán hóa đơn nhé.",
+      "method": "kotoba-javi-lora-gguf"
+    },
+    {
+      "label": "reading_yan",
+      "source": "ヤンさんのうちは町の中のべんりなところにあります。",
+      "output": "Nhà của anh Yan nằm ở một vị trí thuận tiện trong thị trấn.",
+      "method": "kotoba-javi-lora-gguf"
+    },
+    {
+      "label": "business",
+      "source": "お忙しいところ恐れ入りますが、ご確認のほどよろしくお願いいたします。",
+      "output": "Xin lỗi vì làm phiền lúc anh/chị đang bận, nhờ anh/chị kiểm tra giúp ạ.",
+      "method": "kotoba-javi-lora-gguf"
+    },
+    {
+      "label": "medicine",
+      "source": "食後に1日3回、1錠ずつ水またはぬるま湯で服用してください。",
+      "output": "Uống sau bữa ăn, ngày 3 lần, mỗi lần 1 viên với nước hoặc nước ấm.",
+      "method": "kotoba-javi-lora-gguf"
+    }
+  ],
+  "hard_vi_ja": [
+    {
+      "label": "casual_invite",
+      "source": "Hôm nay trời mát quá, tối nay chúng ta đi ăn ramen gần ga nhé?",
+      "output": "今日は寒いですね。今夜、駅の近くのラーメンに行きませんか？",
+      "method": "kotoba-javi-lora-gguf"
+    },
+    {
+      "label": "apology_late",
+      "source": "Xin lỗi vì tàu điện bị trễ nên tôi sẽ đến muộn khoảng 15 phút.",
+      "output": "ごめんね、電車が遅れましたから、15分ほど遅れます。",
+      "method": "kotoba-javi-lora-gguf"
+    },
+    {
+      "label": "student_app",
+      "source": "Ứng dụng từ điển này đọc được chữ tiếng Nhật trong ảnh rất tiện lợi.",
+      "output": "この辞書アプリは写しの日本語を読み取って、意味や使い方を教えてくれます。",
+      "method": "kotoba-javi-lora-gguf"
+    }
+  ],
+  "hard_passage": {
+    "time_s": 11.56,
+    "items": [
+      {
+        "source": "忘年会のお客様へ",
+        "output": "Kính gửi quý khách tham dự tiệc tất niên",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "今年も一年、お疲れ様でした。",
+        "output": "Cuộc sống năm nay của quý khách đã vất vả nhiều rồi.",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "辛かったことも、嫌な思い出も、来年まで持ち越さないでください。",
+        "output": "Những chuyện khó khăn hay những kỷ niệm không vui, xin quý khách đừng mang sang năm mới.",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "全部忘れて帰ってください。",
+        "output": "Hãy quên hết tất cả rồi về nhé.",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "ただし、お会計だけは忘れないでください。",
+        "output": "Tuy nhiên, quý khách đừng quên thanh toán hóa đơn nhé.",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "去年、3人忘れました。",
+        "output": "Năm ngoái đã có 3 vị khách quên mất mình đấy.",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "おかげで私は、去年の嫌な思い出を今年まで持ち越しています。",
+        "output": "Nhờ vậy mà tôi vẫn đang phải mang theo những kỷ niệm không vui của năm ngoái sang tận năm nay đây.",
+        "method": "kotoba-javi-lora-gguf"
+      },
+      {
+        "source": "店主",
+        "output": "Chủ quán",
+        "method": "kotoba-javi-lora-gguf"
+      }
+    ]
+  },
+  "sample_predictions_ja_vi": [
+    {
+      "ja": "僕には警察よりも何よりもみんながいてくれることの方が心強いのですよ。",
+      "ref": "Đối với tôi, việc có mọi người ở bên còn đáng tin cậy hơn cả cảnh sát hay bất cứ thứ gì khác.",
+      "hyp": "Tôi cảm thấy hạnh phúc hơn rất nhiều khi có mọi người quanh mình."
+    },
+    {
+      "ja": "母に誕生日のプレゼントを送りました。",
+      "ref": "Tôi đã gửi quà sinh nhật cho mẹ.",
+      "hyp": "Tôi đã gửi một món quà cho mẹ ngày sinh nhật."
+    },
+    {
+      "ja": "この文は現在完了形です。haveは動詞ではなく、助動詞。",
+      "ref": "Câu này ở thì hiện tại hoàn thành. 'have' không phải là động từ mà là trợ động từ.",
+      "hyp": "Câu này hiện đang ở trạng thái hoàn thành."
+    },
+    {
+      "ja": "黒い靴下を二足買いました。",
+      "ref": "Tôi đã mua hai đôi tất màu đen.",
+      "hyp": "Tôi đã mua hai đôi giày lót màu đen."
+    },
+    {
+      "ja": "好きな食べ物は何ですか。",
+      "ref": "Món ăn bạn thích là gì?",
+      "hyp": "Bạn thích món ăn nào?"
+    }
+  ]
+}

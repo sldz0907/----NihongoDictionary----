@@ -1,15 +1,12 @@
 import { execFileSync, spawn } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
 import { connect } from "node:net";
-import { homedir } from "node:os";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
-const state =
-  process.env.KOTOBA_DEV_STATE ||
-  join(homedir(), "Documents", "ChatGPT", "Từ điển Việt- Nhật", ".kotoba-dev");
+const state = process.env.KOTOBA_DEV_STATE || join(root, ".kotoba-dev");
 const api = join(root, "backend", "src", "Kotoba.Api");
 const aiDir = join(root, "backend", "ai");
 const aiPython =
